@@ -1,0 +1,41 @@
+# Örnek ev kuralı / example house rule
+#
+# Etkinleştirmek için kale.toml içinde / to enable it, in kale.toml:
+#   [house]
+#   rules_dir = "/etc/kale/rules.d"
+#
+# Ağırlıklar desibeldir: +10 dB hipotezi on kat olası kılar, -10 dB on kat olasılıksız.
+# Weights are decibels: +10 dB makes the hypothesis ten times more likely, -10 dB ten times less.
+# Bütün halkalar tamamlanır ve toplam 10 dB'ye ulaşırsa alarm verilir.
+# The alarm is raised once every link is complete and the sum reaches 10 dB.
+
+[[rule]]
+id = "EV-001"
+title = { tr = "Boş evde açılan pencere ve yabancı cihaz", en = "Window opened in an empty house next to a stranger's device" }
+why = { tr = "Evde kimse yokken bir giriş noktası açıldı ve aynı dakikalarda ağa tanınmayan bir cihaz katıldı.", en = "Nobody is home, an entry point was opened, and an unknown device joined the network within the same minutes." }
+severity = "high"
+scope = "site"       # "site": bütün ev / the whole house, "device": tek cihaz / a single device
+window_s = 600       # Halkalar bu süre içinde bir araya gelmeli / links must meet within this time
+prior_db = -24.0     # Kanıt yokken / without any evidence
+
+[[rule.stage]]
+id = "opening"
+label = { tr = "Açılan giriş noktası", en = "Opened entry point" }
+clause = [{ event = "contact", perimeter = true, eq = { open = true }, db = 12.0 }]
+
+[[rule.stage]]
+id = "stranger"
+label = { tr = "Tanınmayan cihaz", en = "Unknown device" }
+clause = [{ event = "rogue_device", eq = { inventory = false }, db = 12.0 }]
+
+[[rule.context]]
+label = { tr = "Evde kimse yok", en = "Nobody is home" }
+db = 14.0
+when = { type = "not", of = { type = "occupied" } }
+
+[[rule.response]]
+action = "capture_clip"
+auto = true
+[[rule.response]]
+action = "notify"
+auto = true

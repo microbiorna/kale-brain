@@ -1,0 +1,20 @@
+[package]
+name = "kale-testkit"
+description = "In-process stand-ins for the services KALE-BRAIN talks to. Used by tests only."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+axum.workspace = true
+base64.workspace = true
+futures-util.workspace = true
+openh264.workspace = true
+parking_lot.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,36 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please leave out keys, addresses and pictures of people. For a security problem, do not open an issue: see [SECURITY.md](https://github.com/microbiorna/kale-brain/blob/main/SECURITY.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: "`kaled --version`, or `/api/health`"
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How is it installed?
+      options: [Unraid, Docker, systemd, From the source code]
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log
+      description: "`docker logs kale-brain`, without the sign-in link"
+      render: text

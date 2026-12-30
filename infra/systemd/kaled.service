@@ -1,0 +1,55 @@
+# KALE-BRAIN without Docker. Install with:
+#   sudo useradd --system --home-dir /var/lib/kale --shell /usr/sbin/nologin kale
+#   sudo install -m 0755 target/release/kaled /usr/local/bin/kaled
+#   sudo mkdir -p /etc/kale/secrets /usr/share/kale/dashboard
+#   sudo cp -r apps/dashboard/dist/. /usr/share/kale/dashboard/
+#   sudo cp config/kale.example.toml /etc/kale/kale.toml      (then edit it)
+#   sudo cp infra/systemd/kaled.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now kaled
+[Unit]
+Description=KALE-BRAIN local cyber-physical security brain
+Documentation=file:///usr/share/doc/kale/
+After=network-online.target nftables.service
+Wants=network-online.target
+
+[Service]
+User=kale
+Group=kale
+ExecStart=/usr/local/bin/kaled --config /etc/kale/kale.toml run
+Environment=KALE_DATA_DIR=/var/lib/kale
+Environment=KALE_DASHBOARD_DIR=/usr/share/kale/dashboard
+StateDirectory=kale
+StateDirectoryMode=0700
+# systemd hands over the secrets without making them readable for the service user on disk.
+# In kale.toml they are "file:/run/credentials/kaled.service/mqtt_password" and so on.
+# Delete the lines of secrets you do not use, a missing file would keep the service from starting.
+LoadCredential=mqtt_password:/etc/kale/secrets/mqtt_password
+LoadCredential=ha_token:/etc/kale/secrets/ha_token
+LoadCredential=camera_password:/etc/kale/secrets/camera_password
+Restart=always
+RestartSec=3
+
+# Raw sockets to see the network, firewall rules to act on it, and nothing else.
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK AF_PACKET
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

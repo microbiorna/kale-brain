@@ -1,0 +1,243 @@
+# KALE-BRAIN örnek yapılandırması / example configuration
+#
+# Kopyalayın:            cp config/kale.example.toml config/kale.toml
+# Denetleyin:            kaled --config config/kale.toml check-config
+# Çalıştırın / run:      kaled --config config/kale.toml run
+#
+# Gizli değerler dosyada durmak zorunda değil / secrets may live elsewhere:
+#   password = "env:MQTT_PASSWORD"              ortam değişkeni / environment variable
+#   password = "file:/run/secrets/mqtt"         dosyanın ilk satırı / first line of a file
+
+[server]
+listen = "0.0.0.0:5253"
+data_dir = "/var/lib/kale"
+dashboard_dir = "/usr/share/kale/dashboard"
+# Paneli açtığınız özel alan adları. localhost, IP adresleri, *.local, *.lan zaten kabul edilir.
+# Extra host names for the dashboard. localhost, IP addresses, *.local and *.lan always work.
+allowed_hosts = []
+# "off", "self-signed" veya/or { files = { cert = "...", key = "..." } }
+tls = "self-signed"
+
+[house]
+timezone = "Europe/Istanbul"
+night_start_hour = 23
+night_end_hour = 6
+# Kimin evde olduğu, owner alanı yazılmış telefonlardan veya Home Assistant'taki person varlıklarından
+# anlaşılır. Hiçbiri yoksa seçilen ev modu geçerlidir.
+# Who is home follows from phones with an owner or person entities in Home Assistant. Without
+# either, the chosen house mode applies.
+# Telefon bu kadar sessiz kalırsa sahibi evden çıkmış sayılır.
+# After this much silence of a phone its owner is considered gone.
+presence_timeout_s = 900
+auto_mode = true
+# rules_dir = "/etc/kale/rules.d"
+
+# ── Kat planı / floor plan ── 1200 x 760 birimlik alan, rect = [sol, üst, sağ, alt]
+[[zones]]
+id = "garden"
+name = { tr = "Bahçe", en = "Garden" }
+kind = "outdoor"
+rect = [20, 20, 300, 740]
+[[zones]]
+id = "porch"
+name = { tr = "Ön Giriş", en = "Porch" }
+kind = "outdoor"
+rect = [300, 600, 1180, 740]
+[[zones]]
+id = "living"
+name = { tr = "Salon", en = "Living Room" }
+kind = "indoor"
+rect = [300, 330, 640, 600]
+[[zones]]
+id = "hall"
+name = { tr = "Hol", en = "Hall" }
+kind = "indoor"
+rect = [640, 330, 860, 600]
+# İç kapılar / doorways, duvar üzerindeki noktalar
+passages = [[640, 480], [720, 330]]
+[[zones]]
+id = "office"
+name = { tr = "Çalışma Odası", en = "Office" }
+kind = "indoor"
+rect = [560, 70, 820, 330]
+
+# ── Cihazlar / devices ── trust = "admin" olanlar hiçbir koşulda engellenmez.
+# Devices with trust = "admin" are never blocked. List your router, KALE itself and your own computer.
+[[devices]]
+id = "gateway"
+name = { tr = "Ağ Geçidi", en = "Gateway" }
+class = "router"
+zone = "office"
+mac = "74:83:c2:00:00:01"
+ip = "192.168.1.1"
+trust = "admin"
+position = [790, 112]
+[[devices]]
+id = "kale"
+name = { tr = "KALE Sunucusu", en = "KALE Server" }
+class = "server"
+zone = "office"
+ip = "192.168.1.5"
+mac = "b8:27:eb:00:00:05"
+trust = "admin"
+position = [700, 112]
+[[devices]]
+id = "phone-deniz"
+name = { tr = "Deniz'in Telefonu", en = "Deniz's Phone" }
+class = "phone"
+mac = "3c:22:fb:00:00:31"
+trust = "admin"
+owner = "Deniz"
+[[devices]]
+id = "nas"
+name = "NAS"
+class = "nas"
+zone = "office"
+mac = "00:11:32:00:00:10"
+ip = "192.168.1.10"
+position = [606, 112]
+[[devices]]
+id = "cam-door"
+name = { tr = "Kapı Kamerası", en = "Door Camera" }
+class = "ip_camera"
+zone = "porch"
+mac = "44:19:b6:00:00:41"
+ip = "192.168.1.41"
+perimeter = true
+position = [838, 628]
+[[devices]]
+id = "cam-living"
+name = { tr = "Salon Kamerası", en = "Living Room Camera" }
+class = "ip_camera"
+zone = "living"
+mac = "44:19:b6:00:00:43"
+ip = "192.168.1.43"
+position = [330, 362]
+[[devices]]
+id = "plug-coffee"
+name = { tr = "Kahve Makinesi Prizi", en = "Coffee Machine Plug" }
+class = "smart_plug"
+mac = "24:0a:c4:00:00:61"
+ip = "192.168.1.61"
+# Zigbee2MQTT'deki ad (friendly name) veya Home Assistant varlığı (entity id).
+[[devices]]
+id = "door-front"
+name = { tr = "Giriş Kapısı", en = "Front Door" }
+class = "contact_sensor"
+zone = "hall"
+perimeter = true
+aliases = ["Giriş Kapısı", "binary_sensor.front_door"]
+position = [750, 600]
+[[devices]]
+id = "lock-front"
+name = { tr = "Kapı Kilidi", en = "Door Lock" }
+class = "smart_lock"
+zone = "hall"
+perimeter = true
+aliases = ["Kapı Kilidi", "lock.front_door"]
+position = [792, 578]
+[[devices]]
+id = "motion-hall"
+name = { tr = "Hol Hareket Sensörü", en = "Hall Motion Sensor" }
+class = "motion_sensor"
+zone = "hall"
+aliases = ["Hol Hareket"]
+position = [838, 350]
+[[devices]]
+id = "siren"
+name = "Siren"
+class = "siren"
+zone = "hall"
+aliases = ["Siren", "siren.hall"]
+position = [662, 350]
+
+# ── Kameralar / cameras ── Alt akışı (sub-stream) kullanın, 640x360 yeterlidir.
+[[cameras]]
+device = "cam-door"
+rtsp = "rtsp://192.168.1.41/stream2"
+username = "kale"
+password = "file:/run/secrets/camera_password"
+fps = 4
+# Kapının görüntüdeki yeri, 0-1 arası kesirler: [x, y, genişlik, yükseklik]
+door = [0.64, 0.34, 0.13, 0.52]
+# Komşu penceresi gibi her zaman karartılacak alanlar / areas that are always black
+private_zones = [[0.0, 0.0, 0.15, 0.3]]
+[[cameras]]
+device = "cam-living"
+onvif = "http://192.168.1.43/onvif/device_service"
+username = "kale"
+password = "file:/run/secrets/camera_password"
+
+# ── Ağ / network ── KALE trafiği görebilmeli: router üzerinde, köprüde veya ayna (mirror) portunda.
+[network]
+# interface = "br0"
+# monitor_interface = "wlan1mon"
+lan = ["192.168.1.0/24"]
+gateway = "192.168.1.1"
+# Hiçbir cihaza ait olmayan adresler. Dokunan her cihaz şüphelidir.
+decoys = ["192.168.1.250"]
+# blocklist_file = "/etc/kale/blocklist.txt"
+# Tuzak servisler / decoy services
+# honeypot = ["0.0.0.0:2323", "0.0.0.0:8554"]
+[network.pinned]
+"192.168.1.1" = "74:83:c2:00:00:01"
+
+[wifi]
+ssids = ["EvAgi"]
+bssids = ["74:83:c2:00:00:02"]
+
+[mqtt]
+host = "192.168.1.5"
+port = 1883
+username = "kale"
+password = "file:/run/secrets/mqtt_password"
+zigbee_topic = "zigbee2mqtt"
+
+[home_assistant]
+url = "http://192.168.1.6:8123"
+token = "file:/run/secrets/ha_token"
+
+# ── Müdahale / enforcement ── "dry-run" hiçbir şeyi değiştirmez, yalnızca ne yapacağını gösterir.
+# Önce birkaç gün böyle çalıştırın / run like this for a few days first.
+[enforcement]
+driver = "dry-run"          # "nftables" | "iptables" | "none"
+# Güvenlik duvarı router'daysa / if the firewall is on the router:
+# command_prefix = ["ssh", "-o", "BatchMode=yes", "root@192.168.1.1"]
+[enforcement.policy]
+default_ttl_s = 1800
+max_auto_ttl_s = 3600
+max_auto_active = 5
+protected_ips = ["192.168.1.5"]
+# Engelden sonra yanıt vermeye devam etmesi gereken hedefler / must keep answering after a block
+health_targets = ["192.168.1.1:53"]
+# [enforcement.adguard]
+# url = "http://192.168.1.5:3000"
+# user = "admin"
+# password = "env:ADGUARD_PASSWORD"
+# [enforcement.unbound]
+# server = "192.168.1.1@8953"
+
+[notify]
+lang = "tr"
+# home_assistant_service = "mobile_app_pixel"
+# [notify.matrix]
+# homeserver = "http://192.168.1.5:8008"
+# room = "!ev:kale.local"
+# token = "file:/run/secrets/matrix_token"
+# [[notify.webhooks]]
+# url = "http://192.168.1.7:9000/kale"
+# secret = "env:WEBHOOK_SECRET"
+
+[vault]
+max_gb = 20
+# Parola verilirse anahtar diskte tutulmaz / with a passphrase the key is not kept on disk
+# passphrase = "env:KALE_VAULT_PASSPHRASE"
+
+# [vision.ollama]
+# url = "http://127.0.0.1:11434"
+# model = "qwen3.8:27b"
+
+# KALE yalnızca yerel ağa bağlanır. Buraya yazılan her ad bilinçli bir istisnadır.
+# KALE only connects to the local network. Every name listed here is a deliberate exception.
+[egress]
+allow = []

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>kale-brain</Name>
+  <Repository>ghcr.io/microbiorna/kale-brain:latest</Repository>
+  <Registry>https://github.com/microbiorna/kale-brain/pkgs/container/kale-brain</Registry>
+  <Network>host</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/microbiorna/kale-brain/issues</Support>
+  <Project>https://github.com/microbiorna/kale-brain</Project>
+  <ReadMe>https://github.com/microbiorna/kale-brain/blob/main/docs/en/installation.md#unraid</ReadMe>
+  <Overview>KALE-BRAIN reads your network, Zigbee sensors, cameras and locks together and tells you when several weak signals add up to a break-in, a leaking camera or a hijacked plug. It explains every alarm, keeps a signed log and makes no connections to the internet.
+
+It is safe to try: it starts in dry-run, which means that it writes down what it would have done and changes nothing. The container does not even get the permission to change a firewall.
+
+First start: it recognises your network, writes a configuration file with your router and this server already protected, and starts watching. The sign-in link is in the log of the container. Then add your own computer, Home Assistant, Zigbee2MQTT and cameras in kale.toml.
+
+On an ordinary server it sees sensors, cameras, broadcasts and the traffic of the server itself. To notice uploads and port scans between other devices it needs a mirror port or a place on the router.
+
+To look around first, set Profile to true: that starts a simulated house with attacks you can play.</Overview>
+  <Category>Security: HomeAutomation: Network:Management Network:Privacy</Category>
+  <WebUI>http://[IP]:[PORT:5253]</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/microbiorna/unraid-templates/main/kale-brain.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/microbiorna/unraid-templates/main/icons/kale-brain.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/microbiorna/kale-brain/main/docs/assets/hero-attack-chain.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/microbiorna/kale-brain/main/docs/assets/exfiltration-blocked.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/microbiorna/kale-brain/main/docs/assets/evidence-staircase.png</Screenshot>
+  <Beta>true</Beta>
+  <License>AGPL-3.0</License>
+  <ExtraSearchTerms>firewall ids intrusion quarantine zigbee zigbee2mqtt jamming camera frigate homeassistant alarm burglar nftables adguard</ExtraSearchTerms>
+  <ExtraParams>--restart=unless-stopped --user=0:0 --read-only --tmpfs /tmp --tmpfs /run --cap-drop=ALL --cap-add=NET_RAW --cap-add=DAC_OVERRIDE --cap-add=FOWNER --security-opt=no-new-privileges:true --memory=1g</ExtraParams>
+  <PostArgs>run</PostArgs>
+  <Config Name="Panel port" Target="5253" Default="5253" Mode="tcp" Description="Only used on a bridge network. On the host network, which KALE needs to see your house, the listen address below decides." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Configuration" Target="/etc/kale" Default="/mnt/user/appdata/kale-brain/config" Mode="rw" Description="Folder with kale.toml. It is written on the first start and never overwritten." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Secrets" Target="/run/secrets" Default="/mnt/user/appdata/kale-brain/secrets" Mode="ro" Description="One file with a single line per password, for example ha_token, mqtt_password or camera_password. kale.toml refers to them as file:/run/secrets/ha_token." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Data" Target="/var/lib/kale" Default="/mnt/user/appdata/kale-brain/data" Mode="rw" Description="Keys, log, learned behaviour and encrypted clips. Include it in your backup: without its keys the clips cannot be opened." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Profile" Target="KALE_DEMO" Default="false|true" Mode="" Description="false: your own house, in dry-run. true: a simulated house to try it out." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Listen address" Target="KALE_LISTEN" Default="0.0.0.0:5253" Mode="" Description="Change the number after the colon if another service on this server already uses port 5253." Type="Variable" Display="advanced" Required="true" Mask="false"/>
+  <Config Name="Write a first configuration" Target="KALE_INIT" Default="true|false" Mode="" Description="true: writes kale.toml if there is none. false: refuses to start without one." Type="Variable" Display="advanced" Required="true" Mask="false"/>
+  <Config Name="Key for the simulated house" Target="KALE_REQUIRE_AUTH" Default="true|false" Mode="" Description="Whether the simulated house asks for the key as well. Your own house always does." Type="Variable" Display="advanced" Required="true" Mask="false"/>
+  <Config Name="Configuration file" Target="KALE_CONFIG" Default="/etc/kale/kale.toml" Mode="" Description="Path inside the container." Type="Variable" Display="advanced" Required="true" Mask="false"/>
+</Container>

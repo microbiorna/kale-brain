@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/microbiorna/kale-brain/security/advisories/new
+    about: Report it privately, not as an issue
+  - name: Installation and usage
+    url: https://github.com/microbiorna/kale-brain/blob/main/docs/en/installation.md
+    about: Unraid, Docker, Home Assistant, MQTT, cameras

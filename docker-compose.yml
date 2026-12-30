@@ -1,0 +1,75 @@
+# Demo on the digital twin, nothing to configure:
+#   docker compose up -d            then open http://127.0.0.1:5253
+#
+# Your own house (Linux, Unraid), after filling in config/kale.toml:
+#   COMPOSE_PROFILES=live docker compose up -d
+#   COMPOSE_PROFILES=live,mqtt ...  with a broker, if you do not have one
+#
+# The default profile is set in .env.
+name: kale-brain
+
+x-kale: &kale
+  image: ${KALE_IMAGE:-kale-brain:local}
+  build:
+    context: .
+    dockerfile: infra/docker/Dockerfile
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: "3" }
+
+services:
+  demo:
+    <<: *kale
+    profiles: [demo]
+    command: [run, --demo]
+    environment:
+      KALE_LISTEN: 0.0.0.0:5253
+    # Only this machine can open the demo, because it asks for no key.
+    ports: ["127.0.0.1:${KALE_PORT:-5253}:5253"]
+    volumes: [demo-data:/var/lib/kale]
+    tmpfs: [/tmp]
+
+  kale:
+    <<: *kale
+    profiles: [live]
+    command: [run]
+    # KALE has to see the traffic of the house, so it lives in the host's network.
+    network_mode: host
+    # Root, but stripped: raw sockets, firewall rules and the files of its own volumes are all it
+    # can touch.
+    user: "0:0"
+    cap_add: [NET_ADMIN, NET_RAW, DAC_OVERRIDE, FOWNER]
+    environment:
+      KALE_CONFIG: /etc/kale/kale.toml
+    volumes:
+      - ./config:/etc/kale:ro
+      - ./config/secrets:/run/secrets:ro
+      - kale-data:/var/lib/kale
+    tmpfs: [/tmp, /run]
+
+  mosquitto:
+    image: kale-brain/mosquitto:local
+    build: infra/docker/mosquitto
+    profiles: [mqtt]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    # Enough to read the secret, hand it to the broker's own user and become that user.
+    cap_add: [CHOWN, DAC_OVERRIDE, SETGID, SETUID]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      MQTT_USER: ${MQTT_USER:-kale}
+    ports: ["${MQTT_BIND:-0.0.0.0}:1883:1883"]
+    volumes:
+      - ./config/secrets:/run/secrets:ro
+      - mosquitto-data:/var/lib/mosquitto
+    tmpfs: [/tmp, /run/mosquitto]
+
+volumes:
+  demo-data:
+  kale-data:
+  mosquitto-data:

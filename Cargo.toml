@@ -1,0 +1,91 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[workspace.dependencies]
+kale-core = { path = "crates/kale-core" }
+kale-egress = { path = "crates/kale-egress" }
+kale-net = { path = "crates/kale-net" }
+kale-physical = { path = "crates/kale-physical" }
+kale-engine = { path = "crates/kale-engine" }
+kale-sim = { path = "crates/kale-sim" }
+kale-testkit = { path = "crates/kale-testkit" }
+
+anyhow = "1.0"
+argon2 = "0.6"
+async-trait = "0.1"
+axum = { version = "0.8", features = ["ws"] }
+base64 = "0.23"
+blake3 = "1.8"
+bytes = "1.12"
+chacha20poly1305 = "0.11"
+clap = { version = "4.6", features = ["derive", "env"] }
+ed25519-dalek = "3.0"
+futures-util = "0.3"
+hex = "0.4"
+hkdf = "0.13"
+hmac = "0.13"
+# Carries its own time zone data, so that it does not depend on the machine it runs on.
+jiff = { version = "1", default-features = false, features = ["std", "tzdb-bundle-always"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+openh264 = "0.9"
+parking_lot = "0.12"
+pcap-file = "3.0"
+pnet_datalink = "0.35"
+proptest = "1.12"
+rand = "0.10"
+rand_chacha = "0.10"
+rcgen = "0.14"
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls"] }
+retina = "0.4"
+roxmltree = "0.21"
+rustfft = "6.4"
+serde = { version = "1.0", features = ["derive", "rc"] }
+serde_json = "1.0"
+sha2 = "0.11"
+tempfile = "3.27"
+thiserror = "2.0"
+tokio = { version = "1.55", features = ["rt-multi-thread", "macros", "net", "sync", "time", "process", "fs", "signal", "io-util"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["aws_lc_rs", "tls12"] }
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["connect", "handshake", "rustls-tls-native-roots"] }
+toml = "0.9"
+tower-http = { version = "0.7", features = ["fs", "set-header", "limit"] }
+tract-onnx = "0.23"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+url = "2.5"
+zeroize = "1.9"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+large_futures = "warn"
+needless_pass_by_value = "allow"
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 3
+debug = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = "symbols"

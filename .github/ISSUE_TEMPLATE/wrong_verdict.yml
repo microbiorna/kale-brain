@@ -1,0 +1,42 @@
+name: False alarm or missed attack
+description: KALE saw something that was harmless, or did not see something it should have
+labels: [detection]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is the most useful kind of report. Please leave out real names, addresses, keys and pictures of people.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong?
+      options: [It raised an alarm for something harmless, It wrote down an event that makes no sense, It missed something]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What really happened?
+      description: The harmless explanation, or the test you did.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What did KALE say?
+      description: The text of the event, or the evidence with its decibels from "Look into it".
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: "`kaled --version`, or `/api/health`"
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: place
+    attributes:
+      label: Where does KALE run?
+      options: [Any server on the network, A mirror port, The router or a bridge in front of it]
+    validations:
+      required: true

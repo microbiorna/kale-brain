@@ -1,0 +1,3 @@
+# The specs in e2e/ belong to Playwright.
+[test]
+root = "src"

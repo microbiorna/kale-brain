@@ -1,0 +1,54 @@
+[package]
+name = "kale-physical"
+description = "Sensors, radio environment, CPU vision, acoustic analysis and encrypted clip vault for KALE-BRAIN"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+kale-core.workspace = true
+kale-egress.workspace = true
+argon2.workspace = true
+async-trait.workspace = true
+base64.workspace = true
+blake3.workspace = true
+bytes.workspace = true
+chacha20poly1305.workspace = true
+futures-util.workspace = true
+getrandom = "0.4"
+hex.workspace = true
+hmac.workspace = true
+image.workspace = true
+openh264.workspace = true
+rand.workspace = true
+rand_chacha.workspace = true
+reqwest.workspace = true
+retina.workspace = true
+roxmltree.workspace = true
+rustfft.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha1 = "0.11"
+sha2.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-rustls.workspace = true
+tokio-tungstenite.workspace = true
+tracing.workspace = true
+tract-onnx.workspace = true
+url.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+kale-testkit.workspace = true
+axum.workspace = true
+parking_lot.workspace = true
+proptest.workspace = true
+prost = "0.14"
+rcgen.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

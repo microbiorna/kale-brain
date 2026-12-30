@@ -1,0 +1,705 @@
+{
+ "public_key": "89d6ddbcb19ef3a3cf351c35323bc438b733a6ceb95563ce9e43a113e5509979",
+ "entries": [
+  {
+   "seq": 0,
+   "ts": 1798501701724,
+   "sealed_at": 1798505298500,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-kitchen\",\"domain\":\"physical\",\"id\":1,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798501701724,\"zone\":\"kitchen\"}",
+   "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+   "hash": "00f29100972be3adeaa2b1bdd547922f23dfa488d8614f809dd0f3544352078e",
+   "sig": "677bcf7a2f6f9a5c8a86f46c11633f85b7fb750f11faf3d77757bb710b076ba65cf533adbe08c6a296279327bfc5467b8e424249b029eb083404635e91e22806"
+  },
+  {
+   "seq": 1,
+   "ts": 1798501709790,
+   "sealed_at": 1798505298500,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-living\",\"domain\":\"physical\",\"id\":2,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798501709790,\"zone\":\"living\"}",
+   "prev_hash": "00f29100972be3adeaa2b1bdd547922f23dfa488d8614f809dd0f3544352078e",
+   "hash": "3f6160b67d7335008744688e9fa621c91dc69a351e1dd6d1a67454efa23886e8",
+   "sig": "cbb4eabe638f832fc9d74c0ab0443aa01b86f557ab35c10a0f40865507949ce3a76b2d56a46e565c3356207839ee1ca477b7139101a585d065033d8c44d7eb0b"
+  },
+  {
+   "seq": 2,
+   "ts": 1798501709942,
+   "sealed_at": 1798505298500,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-hall\",\"domain\":\"physical\",\"id\":3,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798501709942,\"zone\":\"hall\"}",
+   "prev_hash": "3f6160b67d7335008744688e9fa621c91dc69a351e1dd6d1a67454efa23886e8",
+   "hash": "91bae92e75b621bb8cd2dd3b76a043724f3d9d153231053c8c2e833edcfb4228",
+   "sig": "5b5ccb12930b04695ac42c5652eeaae4ce919ba6fe1b09a66fa5d3458c7a667c2a00695cc76cb1463f286923601b9283f2a12eab8cfa7142fa4ccb2035f4bb04"
+  },
+  {
+   "seq": 3,
+   "ts": 1798501714297,
+   "sealed_at": 1798505298500,
+   "kind": "event",
+   "payload": "{\"device\":\"lock-front\",\"domain\":\"physical\",\"id\":4,\"kind\":{\"method\":\"unknown\",\"state\":\"locked\",\"type\":\"lock\",\"user\":null},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Locked\",\"tr\":\"Kilitlendi\"},\"ts\":1798501714297,\"zone\":\"hall\"}",
+   "prev_hash": "91bae92e75b621bb8cd2dd3b76a043724f3d9d153231053c8c2e833edcfb4228",
+   "hash": "7efdf5942893006fb10bf48f84ef02981edf0ce1776ec331f1c2afd36bbab707",
+   "sig": "eebd8eff1d43bb3f81a694d596c94bfa3d3fc9bbeee4458313eabdc49293b4196705b708d6791f42dfff0d22d5f266ae3b7f74d891c37c95afa98387b1091f0e"
+  },
+  {
+   "seq": 4,
+   "ts": 1798501721132,
+   "sealed_at": 1798505298500,
+   "kind": "event",
+   "payload": "{\"device\":\"door-front\",\"domain\":\"physical\",\"id\":5,\"kind\":{\"open\":false,\"type\":\"contact\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Closed\",\"tr\":\"Kapandı\"},\"ts\":1798501721132,\"zone\":\"hall\"}",
+   "prev_hash": "7efdf5942893006fb10bf48f84ef02981edf0ce1776ec331f1c2afd36bbab707",
+   "hash": "d778eeba877ebceba8d5b3a92bf64454e51677dcf1abaf37840f71c5f8290c0f",
+   "sig": "6491b57f8dc9c275723e577150bff462348ad2909d2b4533e211ebbcb821c775566e1b80e2cbad6eb4882e89725ef58c87417b70163d70b25fdbb9cf40234b08"
+  },
+  {
+   "seq": 5,
+   "ts": 1798501724321,
+   "sealed_at": 1798505298501,
+   "kind": "event",
+   "payload": "{\"device\":\"door-patio\",\"domain\":\"physical\",\"id\":6,\"kind\":{\"open\":false,\"type\":\"contact\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Closed\",\"tr\":\"Kapandı\"},\"ts\":1798501724321,\"zone\":\"living\"}",
+   "prev_hash": "d778eeba877ebceba8d5b3a92bf64454e51677dcf1abaf37840f71c5f8290c0f",
+   "hash": "ed28dd415f5e99bbf4c5b04107f9d61ce09274aee48e14f70e983b78ad7942ec",
+   "sig": "6f61a1b8c7616a32e170044ed51199796a5291f2dcbdd5aaa3892c0d696e757f7826f72fd4da3981732fc4ef80fd9c68383621ad24c1ce134e60e47d7f33080d"
+  },
+  {
+   "seq": 6,
+   "ts": 1798501729116,
+   "sealed_at": 1798505298501,
+   "kind": "event",
+   "payload": "{\"device\":\"window-living\",\"domain\":\"physical\",\"id\":7,\"kind\":{\"open\":false,\"type\":\"contact\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Closed\",\"tr\":\"Kapandı\"},\"ts\":1798501729116,\"zone\":\"living\"}",
+   "prev_hash": "ed28dd415f5e99bbf4c5b04107f9d61ce09274aee48e14f70e983b78ad7942ec",
+   "hash": "c62eaa67261ef2d2db6b966bf8534e973aa672f36e136a93f5e1cb6bc094951e",
+   "sig": "a7b256366ebb36d672795d431131d1fff6879c3ed2540225d219eb79fa331bbf32dcdbc551ae1566d8c563fa5a42bc38b366746635808e7f42f2194db00e4c0e"
+  },
+  {
+   "seq": 7,
+   "ts": 1798501737836,
+   "sealed_at": 1798505298501,
+   "kind": "event",
+   "payload": "{\"device\":\"window-kitchen\",\"domain\":\"physical\",\"id\":8,\"kind\":{\"open\":false,\"type\":\"contact\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Closed\",\"tr\":\"Kapandı\"},\"ts\":1798501737836,\"zone\":\"kitchen\"}",
+   "prev_hash": "c62eaa67261ef2d2db6b966bf8534e973aa672f36e136a93f5e1cb6bc094951e",
+   "hash": "bac104ea4685f855d56702fab245baba97b0fa1270c245adb8db9b105e57bec6",
+   "sig": "c518c3439c89a2f0f518689ef0afbd4284f8c765e7aca8f88bbfbf20b5c4a2e8b1c3c6e9d97d046c9d937897e425559135a43f604ca80acf51deb6d5c6fe410e"
+  },
+  {
+   "seq": 8,
+   "ts": 1798501738022,
+   "sealed_at": 1798505298501,
+   "kind": "event",
+   "payload": "{\"device\":\"window-kids\",\"domain\":\"physical\",\"id\":9,\"kind\":{\"open\":false,\"type\":\"contact\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Closed\",\"tr\":\"Kapandı\"},\"ts\":1798501738022,\"zone\":\"kids\"}",
+   "prev_hash": "bac104ea4685f855d56702fab245baba97b0fa1270c245adb8db9b105e57bec6",
+   "hash": "c59339a285ccf6754e59fe5bb4ff1dee16c5bc6a2d165c1b9f8597048343b3f9",
+   "sig": "bc958529ab54945a2e51d32a1b394863ee93103dbdbd92bfc7fd255d6533a48c25ea0480915d7c9ec0a8dd8be7ba5918c24d32f07ede3932d42c50ade73c0d00"
+  },
+  {
+   "seq": 9,
+   "ts": 1798501745589,
+   "sealed_at": 1798505298501,
+   "kind": "event",
+   "payload": "{\"device\":\"window-bedroom\",\"domain\":\"physical\",\"id\":10,\"kind\":{\"open\":false,\"type\":\"contact\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Closed\",\"tr\":\"Kapandı\"},\"ts\":1798501745589,\"zone\":\"bedroom\"}",
+   "prev_hash": "c59339a285ccf6754e59fe5bb4ff1dee16c5bc6a2d165c1b9f8597048343b3f9",
+   "hash": "7991a2b4b79a742791d53bdebb4764495247f71f919dd0cd76d7021a74dcd744",
+   "sig": "e61ce3db3a616bebf7319d0ac25705d29f24e615e24d23d73792c04a32e124c46b5ce6ae8dd1e091caaa8f7e1c5abb002ed335bc00343cd6e1ff6c8ccffa9a0b"
+  },
+  {
+   "seq": 10,
+   "ts": 1798505170779,
+   "sealed_at": 1798505298514,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-hall\",\"domain\":\"physical\",\"id\":11,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798505170779,\"zone\":\"hall\"}",
+   "prev_hash": "7991a2b4b79a742791d53bdebb4764495247f71f919dd0cd76d7021a74dcd744",
+   "hash": "b474c972609cf2c7bf05b4769b0c534e541fefecb63a82ee38bc575add68749e",
+   "sig": "39a4dec1b58cfd20a53f9bbbfbeddeddbe415de7c980e4c901cc07d717a9d09302832c855a1736af01bc394d36f21b6d9f9c9aa938ace9bd73924ab543df6b0a"
+  },
+  {
+   "seq": 11,
+   "ts": 1798505257779,
+   "sealed_at": 1798505298515,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-hall\",\"domain\":\"physical\",\"id\":12,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798505257779,\"zone\":\"hall\"}",
+   "prev_hash": "b474c972609cf2c7bf05b4769b0c534e541fefecb63a82ee38bc575add68749e",
+   "hash": "b859d1de10f498bfd71e7cb39526aa9cbfbea93862d4646fc9ae3bec9375fc6e",
+   "sig": "8e1286290f9643a6e0b4d52f46fb9ee14ff2541da12ad1c6da72554ee01aa5102d132671f16c16b4b4065b33e9e5e0d2da36e516155072f0eb92410dcfba2406"
+  },
+  {
+   "seq": 12,
+   "ts": 1798505468779,
+   "sealed_at": 1798505298720,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-kitchen\",\"domain\":\"physical\",\"id\":13,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798505468779,\"zone\":\"kitchen\"}",
+   "prev_hash": "b859d1de10f498bfd71e7cb39526aa9cbfbea93862d4646fc9ae3bec9375fc6e",
+   "hash": "92657667ecdafafe36149967bc9d7eaf9803d114aef8421ebe7f9d70a1bbef75",
+   "sig": "7d0fd774ba3f2bac39dd75c11752eabbac356ddd363c8ff148ebcebb70fee3713f09fa420d29c26a9efb05eb645e7c4904b26a8857e5c14f45ce0f3d5224f104"
+  },
+  {
+   "seq": 13,
+   "ts": 1798505554779,
+   "sealed_at": 1798505298720,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-kitchen\",\"domain\":\"physical\",\"id\":14,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798505554779,\"zone\":\"kitchen\"}",
+   "prev_hash": "92657667ecdafafe36149967bc9d7eaf9803d114aef8421ebe7f9d70a1bbef75",
+   "hash": "b5fb455bf106a6b40d9de8ae59f77831f773224f7c555eaa0c4904b8c7075429",
+   "sig": "6c589b2ad6a482c69a02e7ebe7d98e165381523b434f50fe5652af4925bfccf6ba38d3601f8b83052c2a55c0dcc93e928ed6e16de499dc2a4a01a7456e713b03"
+  },
+  {
+   "seq": 14,
+   "ts": 1798507601727,
+   "sealed_at": 1798505298725,
+   "kind": "event",
+   "payload": "{\"device\":\"cam-garden\",\"domain\":\"physical\",\"id\":15,\"kind\":{\"online\":false,\"reason\":\"restart\",\"type\":\"camera_stream\"},\"severity\":\"low\",\"source\":\"camera\",\"summary\":{\"en\":\"Camera stream lost: restart\",\"tr\":\"Kamera akışı koptu: yeniden başlatma\"},\"ts\":1798507601727,\"zone\":\"garden\"}",
+   "prev_hash": "b5fb455bf106a6b40d9de8ae59f77831f773224f7c555eaa0c4904b8c7075429",
+   "hash": "d4e6643a2e4d36d4f7f1025be2432b35b31e6f1c6607c3dc762239bf785fd6e6",
+   "sig": "521cdc7c96fabfb9c0c688747e4ca55e736e6b8d118c9139fe872d1a3bc1938b94bde84aaa2bf102da96eabe76ae07c548e62f8eb3abed4392697dd027d4e80d"
+  },
+  {
+   "seq": 15,
+   "ts": 1798507646727,
+   "sealed_at": 1798505298725,
+   "kind": "event",
+   "payload": "{\"device\":\"cam-garden\",\"domain\":\"physical\",\"id\":16,\"kind\":{\"online\":true,\"reason\":\"connected\",\"type\":\"camera_stream\"},\"severity\":\"info\",\"source\":\"camera\",\"summary\":{\"en\":\"Camera stream online\",\"tr\":\"Kamera akışı çevrimiçi\"},\"ts\":1798507646727,\"zone\":\"garden\"}",
+   "prev_hash": "d4e6643a2e4d36d4f7f1025be2432b35b31e6f1c6607c3dc762239bf785fd6e6",
+   "hash": "b8848aa6ea138c695b2059dfec5c52c6493f7f2fe517b4854038ae07befe46f4",
+   "sig": "3c241273d1de71521605c2b1ea2fde16ad33ef66525f0aca322c47e81dd8c5f71ed7187912e769714d4efc9a0d4cfd697b0e3bc7bb4b9824fb98f02d2306d902"
+  },
+  {
+   "seq": 16,
+   "ts": 1798511176991,
+   "sealed_at": 1798505298734,
+   "kind": "event",
+   "payload": "{\"device\":\"vibration-front\",\"domain\":\"physical\",\"id\":17,\"kind\":{\"intensity\":0.315,\"kind\":\"vibration\",\"type\":\"tamper\"},\"severity\":\"medium\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Vibration (intensity 32%)\",\"tr\":\"Titreşim (şiddet %32)\"},\"ts\":1798511176991,\"zone\":\"hall\"}",
+   "prev_hash": "b8848aa6ea138c695b2059dfec5c52c6493f7f2fe517b4854038ae07befe46f4",
+   "hash": "e04daee2da0eec2845c017cef53825c5113b9df53ecc5255d043bcd8c6382b9d",
+   "sig": "295fc5b73563efc35765c04d7e1202874291f564611934546cc2e3cc60c59fdf20e6aee14c3b0c022bfcaf4e86d324d6e4c5bbf3e2d79d93174a10e6e8604f06"
+  },
+  {
+   "seq": 17,
+   "ts": 1798511199991,
+   "sealed_at": 1798505298734,
+   "kind": "event",
+   "payload": "{\"device\":\"vibration-front\",\"domain\":\"physical\",\"id\":18,\"kind\":{\"intensity\":0.27,\"kind\":\"vibration\",\"type\":\"tamper\"},\"severity\":\"medium\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Vibration (intensity 27%)\",\"tr\":\"Titreşim (şiddet %27)\"},\"ts\":1798511199991,\"zone\":\"hall\"}",
+   "prev_hash": "e04daee2da0eec2845c017cef53825c5113b9df53ecc5255d043bcd8c6382b9d",
+   "hash": "cccebd3b163eb336ef0f67b962c824be63919321ccb4b2e85b760553ba1691c0",
+   "sig": "f53790c30d9d41e8b327cec3d23913a99bcb1d2487adb130a5d6e1197c0682173537066d3314a9d3c831a0ea983c465efc47b6208d5383e17b3247a938ed1a0b"
+  },
+  {
+   "seq": 18,
+   "ts": 1798511222991,
+   "sealed_at": 1798505298734,
+   "kind": "event",
+   "payload": "{\"device\":\"vibration-front\",\"domain\":\"physical\",\"id\":19,\"kind\":{\"intensity\":0.33,\"kind\":\"vibration\",\"type\":\"tamper\"},\"severity\":\"medium\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Vibration (intensity 33%)\",\"tr\":\"Titreşim (şiddet %33)\"},\"ts\":1798511222991,\"zone\":\"hall\"}",
+   "prev_hash": "cccebd3b163eb336ef0f67b962c824be63919321ccb4b2e85b760553ba1691c0",
+   "hash": "98c9ea9805b6dc10b9653fd6997f377ab6e4b4e8884d9d8ecbd97b4d1db180f0",
+   "sig": "a3b709e95c8dc2e0e04f96e79bfca86df9b8e40336a8a8487d65760be431fffaa37656e2a15e5f2ac53190c0826baddd9ce783c9dfef6c479866d5df46dfa303"
+  },
+  {
+   "seq": 19,
+   "ts": 1798516875890,
+   "sealed_at": 1798505298747,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-kitchen\",\"domain\":\"physical\",\"id\":20,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798516875890,\"zone\":\"kitchen\"}",
+   "prev_hash": "98c9ea9805b6dc10b9653fd6997f377ab6e4b4e8884d9d8ecbd97b4d1db180f0",
+   "hash": "780aa37d2ced91dc6b4bfc3a7b2b8e216de2eccfb7f8d5372ac845fc1086e702",
+   "sig": "8f00cfb5ff4c3a97b2cdc693d95057f48509ff973e7ef570f4c7b1d3536ebec1840085beffae8b766f4a0d80a04eef50ba13df260e45c51e310476a3da34d10f"
+  },
+  {
+   "seq": 20,
+   "ts": 1798516959890,
+   "sealed_at": 1798505298747,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-kitchen\",\"domain\":\"physical\",\"id\":21,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798516959890,\"zone\":\"kitchen\"}",
+   "prev_hash": "780aa37d2ced91dc6b4bfc3a7b2b8e216de2eccfb7f8d5372ac845fc1086e702",
+   "hash": "68c0ed46b82d479a3dc0900a89e910449b2c6b69c29a187a389c51c70f76e742",
+   "sig": "4f2375366054f77979958865882d004b5c01982498fd44f031c91170e3d799a0aba3aa9b9987baad09356abaadf59d8e3770c6a4af41cc165ded41bb2d5e4d08"
+  },
+  {
+   "seq": 21,
+   "ts": 1798517115890,
+   "sealed_at": 1798505298748,
+   "kind": "event",
+   "payload": "{\"device\":\"plug-coffee\",\"domain\":\"physical\",\"id\":22,\"kind\":{\"on\":true,\"type\":\"relay\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Relay on\",\"tr\":\"Röle açıldı\"},\"ts\":1798517115890,\"zone\":\"kitchen\"}",
+   "prev_hash": "68c0ed46b82d479a3dc0900a89e910449b2c6b69c29a187a389c51c70f76e742",
+   "hash": "104adf073967e55ee2ab5bad0e31c40fa1baed4882d9db50887778acfd3c8802",
+   "sig": "e49fd4fdae55511451e3ce58af1dbf98984dfc0f610b860ed789bcf7d4dfbfff1c66cb59356b6a8fcbe89170c5b2be74e0d7645cf058f331825743b96aae140f"
+  },
+  {
+   "seq": 22,
+   "ts": 1798517184890,
+   "sealed_at": 1798505298748,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-hall\",\"domain\":\"physical\",\"id\":23,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798517184890,\"zone\":\"hall\"}",
+   "prev_hash": "104adf073967e55ee2ab5bad0e31c40fa1baed4882d9db50887778acfd3c8802",
+   "hash": "1880316ea5185365eed485ab12c0e00f9f70bfc0fd4a627da7929d062c0e5d41",
+   "sig": "5684ad22a3694c98b61657a15b120ad52856e390a28f8d1443ef53e907e37d58127c5cc57c0eeb68e4fc6c40fc5a2e39c38e63a96c06d7336cd8d2943071ca0a"
+  },
+  {
+   "seq": 23,
+   "ts": 1798517232890,
+   "sealed_at": 1798505298748,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-hall\",\"domain\":\"physical\",\"id\":24,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798517232890,\"zone\":\"hall\"}",
+   "prev_hash": "1880316ea5185365eed485ab12c0e00f9f70bfc0fd4a627da7929d062c0e5d41",
+   "hash": "9f9be03674bb84edd93beba342321d37bb1bd1f4efdd0ecca52a7f2cc4023f1e",
+   "sig": "c9bcf5defcb317b03a3065d74afb421fc95fe2b6c268fc3aceb7ffe69f7bc96af8a2ce57defdc0ed19b28fa04d977d677dc46a7e17a585b6c6fb4f5fc5afe409"
+  },
+  {
+   "seq": 24,
+   "ts": 1798517408890,
+   "sealed_at": 1798505298749,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-kitchen\",\"domain\":\"physical\",\"id\":25,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798517408890,\"zone\":\"kitchen\"}",
+   "prev_hash": "9f9be03674bb84edd93beba342321d37bb1bd1f4efdd0ecca52a7f2cc4023f1e",
+   "hash": "d8386d7423f2ca1e3e4d361019b5a64879a4457a9bdf7313347fb18e31262537",
+   "sig": "635d5835e5b3a5b6f34c41a0bdc17d7a282559b58ef15f2f0958ca3df6a913ec1bf0fd11b2d77bc662098a76b707eb36a7a459dfc5cb9de81581a6a611f9c603"
+  },
+  {
+   "seq": 25,
+   "ts": 1798517472890,
+   "sealed_at": 1798505298749,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-kitchen\",\"domain\":\"physical\",\"id\":26,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798517472890,\"zone\":\"kitchen\"}",
+   "prev_hash": "d8386d7423f2ca1e3e4d361019b5a64879a4457a9bdf7313347fb18e31262537",
+   "hash": "2bfb13cc15efc1907899484ab1370d6cf2869c6e2954b711e4eeda1a39f8016a",
+   "sig": "970d155cbf0e6d4676ee76a3eb4c01cef8e74a44c9e7cdd623adfbc64c1f3ed384404904746e15826b5476d38acfb44863ee1e87b3397df261752a03dbb4110f"
+  },
+  {
+   "seq": 26,
+   "ts": 1798517688890,
+   "sealed_at": 1798505298750,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-living\",\"domain\":\"physical\",\"id\":27,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798517688890,\"zone\":\"living\"}",
+   "prev_hash": "2bfb13cc15efc1907899484ab1370d6cf2869c6e2954b711e4eeda1a39f8016a",
+   "hash": "898805af2218603bef280f5e01171c1f93c4655c27e5b9d00f77f178c6d1665d",
+   "sig": "d30062d563453f62c12ee4acd53330b4de47123c4293d59d0e5717848ca931144fe408a8c78497ab47db0e875bce00694850276b14d16d9af3e21e5a63d7b80f"
+  },
+  {
+   "seq": 27,
+   "ts": 1798517748890,
+   "sealed_at": 1798505298750,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-living\",\"domain\":\"physical\",\"id\":28,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798517748890,\"zone\":\"living\"}",
+   "prev_hash": "898805af2218603bef280f5e01171c1f93c4655c27e5b9d00f77f178c6d1665d",
+   "hash": "96b15575c52a7d60c82fdca806d3b41e7ae7001239ca86f0c2969618542c552a",
+   "sig": "59299c81daeea838c2a181456cae50c5599b489dca405de533d88ef1d5c06b169ee246d390d239acdce282d13480f288c03354883d3f54a55e8d962c5e11600b"
+  },
+  {
+   "seq": 28,
+   "ts": 1798517963890,
+   "sealed_at": 1798505298751,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-kitchen\",\"domain\":\"physical\",\"id\":29,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798517963890,\"zone\":\"kitchen\"}",
+   "prev_hash": "96b15575c52a7d60c82fdca806d3b41e7ae7001239ca86f0c2969618542c552a",
+   "hash": "ca47c4f1971298ff108720de5eba7235e531c5b13dc33dab1c3ab98de76affac",
+   "sig": "1590937d77b7cac03944aa3b1e6d7f7f91049279a3f8ddcddad65ac0895fd55f5cbf60d9843af1240a6b90efd9c2bd541c7451ed4338766fe1b796fb8fdf3500"
+  },
+  {
+   "seq": 29,
+   "ts": 1798517991890,
+   "sealed_at": 1798505298751,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-kitchen\",\"domain\":\"physical\",\"id\":30,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798517991890,\"zone\":\"kitchen\"}",
+   "prev_hash": "ca47c4f1971298ff108720de5eba7235e531c5b13dc33dab1c3ab98de76affac",
+   "hash": "5972856c5f95fdac886b22376b72990ce80b7f9d943a4ef50dce2102d8ec7aa8",
+   "sig": "82180a7a326822f9ef99c40aada7a93bc4d55f3348894aa9c595bddeffdc1f60eb9d5bc5a88f345650ef05383de18fc03fd21ce2137f1448b5157c069681a505"
+  },
+  {
+   "seq": 30,
+   "ts": 1798518068890,
+   "sealed_at": 1798505298752,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-kitchen\",\"domain\":\"physical\",\"id\":31,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798518068890,\"zone\":\"kitchen\"}",
+   "prev_hash": "5972856c5f95fdac886b22376b72990ce80b7f9d943a4ef50dce2102d8ec7aa8",
+   "hash": "154f8f93ba8f1371acf6a74b21f36cab35b8d09fb9048ca883bf038d82224d3a",
+   "sig": "fd4700171594d2eda6be66d36c6c3b69065394e73686123737c541486d70c1505f6db98b8017c3d35bb7952559db4552fabfabeb729509354433c0df77810009"
+  },
+  {
+   "seq": 31,
+   "ts": 1798518156890,
+   "sealed_at": 1798505298752,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-kitchen\",\"domain\":\"physical\",\"id\":32,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798518156890,\"zone\":\"kitchen\"}",
+   "prev_hash": "154f8f93ba8f1371acf6a74b21f36cab35b8d09fb9048ca883bf038d82224d3a",
+   "hash": "eed975bba80dd4091aad39c0c9065b6b0a3155d56e38c35698f285fb4e832a9b",
+   "sig": "4f522f63b5ef336514ad416a9420e04228967b043bd6343ba790fde5b06bae8f0acd5affdf760b6c76f00678c19d71d53633175095c463d7f6f628da3a37b805"
+  },
+  {
+   "seq": 32,
+   "ts": 1798518276890,
+   "sealed_at": 1798505298753,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-hall\",\"domain\":\"physical\",\"id\":33,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798518276890,\"zone\":\"hall\"}",
+   "prev_hash": "eed975bba80dd4091aad39c0c9065b6b0a3155d56e38c35698f285fb4e832a9b",
+   "hash": "8b2f8a15876c675f74e724e605fd7688d9e0cdeabce7ef8e30424aa68aa4aaf2",
+   "sig": "7a96f75c969e3eb92b8bf7f8750704df086db323c89e6ea9bc8f8f79867a1e77100536738e3c350db9304c15866b431fc34cc689b80103ac52954c3a8b69d10c"
+  },
+  {
+   "seq": 33,
+   "ts": 1798518299890,
+   "sealed_at": 1798505298753,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-hall\",\"domain\":\"physical\",\"id\":34,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798518299890,\"zone\":\"hall\"}",
+   "prev_hash": "8b2f8a15876c675f74e724e605fd7688d9e0cdeabce7ef8e30424aa68aa4aaf2",
+   "hash": "c0b890d99555be35077206de2ea0a1b59abd9a7bb8f0f897b0cc258dccdcd553",
+   "sig": "b12d25f18b720cd7bdd0238664079ed7be57533807e2845ecb3c669bd2baf9ec4de45219d908629f86e28378641ea0397e1fbf047b6df95727e66cdaf9045704"
+  },
+  {
+   "seq": 34,
+   "ts": 1798518375890,
+   "sealed_at": 1798505298753,
+   "kind": "event",
+   "payload": "{\"device\":\"plug-coffee\",\"domain\":\"physical\",\"id\":35,\"kind\":{\"on\":false,\"type\":\"relay\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Relay off\",\"tr\":\"Röle kapandı\"},\"ts\":1798518375890,\"zone\":\"kitchen\"}",
+   "prev_hash": "c0b890d99555be35077206de2ea0a1b59abd9a7bb8f0f897b0cc258dccdcd553",
+   "hash": "2d92fba132c5febccdbcc6ea6f70b4aaea58ecef550929dbc40793f503b37702",
+   "sig": "4bbb7f4f4fff893962ae06602987c3c2c2c8cd42c637d6839d0878e2f3025434f878144565ec91e9bbff26fbdf7117921f477798a954fa6fa5136fb9617b1f0c"
+  },
+  {
+   "seq": 35,
+   "ts": 1798518487890,
+   "sealed_at": 1798505298753,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-hall\",\"domain\":\"physical\",\"id\":36,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798518487890,\"zone\":\"hall\"}",
+   "prev_hash": "2d92fba132c5febccdbcc6ea6f70b4aaea58ecef550929dbc40793f503b37702",
+   "hash": "8fe96233ba7cfaec00a1e6a33f096596498fe8e4d2b484736dcb1ebbaed1bc5a",
+   "sig": "42b11a20cab1467836ab1c8e690cad61ff767ceb2905d0598ba07d4a5e42d4cc001693d930b052883fc9edda3034dd166de65ee4c406158f31f7017f281cae04"
+  },
+  {
+   "seq": 36,
+   "ts": 1798518540890,
+   "sealed_at": 1798505298754,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-hall\",\"domain\":\"physical\",\"id\":37,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798518540890,\"zone\":\"hall\"}",
+   "prev_hash": "8fe96233ba7cfaec00a1e6a33f096596498fe8e4d2b484736dcb1ebbaed1bc5a",
+   "hash": "aa2246b2b243f15c401a00c44bbe9c2fb190aa3cfab0346118f22aa342e85382",
+   "sig": "af7140f41d1a9b8a1db47e723da95c57d2ecb6e411b1bae9394b38b425e3858dffa733f6ee8c06efcbb1a63fffac0afe9991b0483430692d0a448e1efd44e50d"
+  },
+  {
+   "seq": 37,
+   "ts": 1798518624890,
+   "sealed_at": 1798505298754,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-living\",\"domain\":\"physical\",\"id\":38,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798518624890,\"zone\":\"living\"}",
+   "prev_hash": "aa2246b2b243f15c401a00c44bbe9c2fb190aa3cfab0346118f22aa342e85382",
+   "hash": "1c768dbb7c1c2e9f79ddf86fc049ba23e6194aa5e413bdbf98448fca22f56644",
+   "sig": "e81fb4385f3e76636b97ae9e78190edbde5bb8ca025e339ea75d63423c0c58a1493dad9d5a4a9a44e458012990d2c3c2c8d808e1a5b5bf1588497819da3d9106"
+  },
+  {
+   "seq": 38,
+   "ts": 1798518675890,
+   "sealed_at": 1798505298754,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-living\",\"domain\":\"physical\",\"id\":39,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798518675890,\"zone\":\"living\"}",
+   "prev_hash": "1c768dbb7c1c2e9f79ddf86fc049ba23e6194aa5e413bdbf98448fca22f56644",
+   "hash": "524adf6fa715c7cab6197c0c3723f77e8fe24688bd4c415496c9496129988fa1",
+   "sig": "77ce971f1d5d3d7542ca12c86bbf54c136b936443cf31568fd41683df0fc4393e568e348ed13bd327c6a3593a12d1d30aaf49a834c9fea9324993695979c9706"
+  },
+  {
+   "seq": 39,
+   "ts": 1798518818890,
+   "sealed_at": 1798505298755,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-hall\",\"domain\":\"physical\",\"id\":40,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798518818890,\"zone\":\"hall\"}",
+   "prev_hash": "524adf6fa715c7cab6197c0c3723f77e8fe24688bd4c415496c9496129988fa1",
+   "hash": "fb281d4adeb70f92042f635daf9cbf3df496734a4ab154055bfba24c1a5f47b8",
+   "sig": "f68dedf8fb9eadc82bdfbbe9b675e3c7c8105c7d484395a8e150c864e29422545ee3b361a9814b15a311de8a7fdf98b8b443862a7d9079f2d6b5727a76292208"
+  },
+  {
+   "seq": 40,
+   "ts": 1798518896890,
+   "sealed_at": 1798505298755,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-hall\",\"domain\":\"physical\",\"id\":41,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798518896890,\"zone\":\"hall\"}",
+   "prev_hash": "fb281d4adeb70f92042f635daf9cbf3df496734a4ab154055bfba24c1a5f47b8",
+   "hash": "d3465b93128295ebeef7079ea95b58eeda4acc06e0bb4f059ff5248db64955ef",
+   "sig": "9ebb99ed207a6106d9bf712baccd148dbd422ce9baf64fdcbc4d15d4e9555de19167e38b7f59bb6116f9fe1d50368fc4860923dac1eddc148d204bf4575fb20b"
+  },
+  {
+   "seq": 41,
+   "ts": 1798519107890,
+   "sealed_at": 1798505298756,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-hall\",\"domain\":\"physical\",\"id\":42,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798519107890,\"zone\":\"hall\"}",
+   "prev_hash": "d3465b93128295ebeef7079ea95b58eeda4acc06e0bb4f059ff5248db64955ef",
+   "hash": "bd42b3cf9810ebfb0708b2d9b87c54bb5e05cdd7ceb7cf9e7538518396bb3d60",
+   "sig": "f52a1c45eb80bfbf99576eb6e2a8303790615f36483e8178d9a0ae990dcad3809dfdf24b73e4b11be82d3502d8125a125b0869f21a6451c079bf4bd568661001"
+  },
+  {
+   "seq": 42,
+   "ts": 1798519190890,
+   "sealed_at": 1798505298756,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-hall\",\"domain\":\"physical\",\"id\":43,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798519190890,\"zone\":\"hall\"}",
+   "prev_hash": "bd42b3cf9810ebfb0708b2d9b87c54bb5e05cdd7ceb7cf9e7538518396bb3d60",
+   "hash": "084ec20e551b56cf12a1d8d9fb988320bdc9729c3f0b1c17f37ea7c74723ee46",
+   "sig": "d9e6e9cba66056919eef9c79f9fdd8860a56aca8d5e0f378a6a73c2bcfa645c2b296c6d64e507dec4c0463d35fc6b68ec041a2a746c36807259c7188e43f5007"
+  },
+  {
+   "seq": 43,
+   "ts": 1798519274890,
+   "sealed_at": 1798505298757,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-kitchen\",\"domain\":\"physical\",\"id\":44,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798519274890,\"zone\":\"kitchen\"}",
+   "prev_hash": "084ec20e551b56cf12a1d8d9fb988320bdc9729c3f0b1c17f37ea7c74723ee46",
+   "hash": "0d68ac1568a24d0ba77b808e8b66ae1a9bafda2eeebff241daabb0b0c146123e",
+   "sig": "633839d9f25142ee5d7ae247bd52f37a296d8098148edc424f4c9d907fcb7e765c4dc530595971c5b93a465d5e9b3a7ac8c49a1e793bb4a63e87a34ace6aeb02"
+  },
+  {
+   "seq": 44,
+   "ts": 1798519331890,
+   "sealed_at": 1798505298757,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-kitchen\",\"domain\":\"physical\",\"id\":45,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798519331890,\"zone\":\"kitchen\"}",
+   "prev_hash": "0d68ac1568a24d0ba77b808e8b66ae1a9bafda2eeebff241daabb0b0c146123e",
+   "hash": "1ac4738922f87b32123d3bbbe13f9db36689f6039806279eb3ee7be6082f3af9",
+   "sig": "932fb28b81a35cbaf86ebfd61ffa39618d779194564075d70a6591faf7ed96f9283e1b8afecc4e00dbd7bd216be7335de7329f92c404a9d0d0f28769730cde09"
+  },
+  {
+   "seq": 45,
+   "ts": 1798519675890,
+   "sealed_at": 1798505298758,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-living\",\"domain\":\"physical\",\"id\":46,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798519675890,\"zone\":\"living\"}",
+   "prev_hash": "1ac4738922f87b32123d3bbbe13f9db36689f6039806279eb3ee7be6082f3af9",
+   "hash": "7c76d3a75d02e848a44dc6680557e439cfda8b2ed31a3f62f333a14321831301",
+   "sig": "a3422d9e5dcbf390395e3ca6e5cb2e59c7e6bcda4e6835ead6179008b77a281f124e5e855f894b8a298284f6927d2e1f70e85b19712b48785d33c55db6e22001"
+  },
+  {
+   "seq": 46,
+   "ts": 1798519746890,
+   "sealed_at": 1798505298758,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-living\",\"domain\":\"physical\",\"id\":47,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798519746890,\"zone\":\"living\"}",
+   "prev_hash": "7c76d3a75d02e848a44dc6680557e439cfda8b2ed31a3f62f333a14321831301",
+   "hash": "b1fec09f915223cc38ce4d0c4b5331076bbfc435ea8f6b19f01cd38941501910",
+   "sig": "2870fbb8b5b645e9f18702a8d696b921778f61e0bea04d9aa7ae79aecee91c88dcef35c3cb01c8551d3a237c0f0c343744da807d08f5143e7b0ec7090172cf05"
+  },
+  {
+   "seq": 47,
+   "ts": 1798519885890,
+   "sealed_at": 1798505298759,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-hall\",\"domain\":\"physical\",\"id\":48,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798519885890,\"zone\":\"hall\"}",
+   "prev_hash": "b1fec09f915223cc38ce4d0c4b5331076bbfc435ea8f6b19f01cd38941501910",
+   "hash": "9a2a5fd19567f74f5e34debba81379b7db053a69d4b6034c1009184ad35bb9fe",
+   "sig": "c8d12f3c5050a76636e7e27741a7c61c0078cb62c6096abf4edd3a3d01f98993ae1aa050933aee0601518e7fe977fa9eb12cae93d4a16763feb76cd8f6f73d0f"
+  },
+  {
+   "seq": 48,
+   "ts": 1798519917890,
+   "sealed_at": 1798505298759,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-hall\",\"domain\":\"physical\",\"id\":49,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798519917890,\"zone\":\"hall\"}",
+   "prev_hash": "9a2a5fd19567f74f5e34debba81379b7db053a69d4b6034c1009184ad35bb9fe",
+   "hash": "86bc33df1b79e4988403bd794f64a379ccfecb9d1515ff796ea90338ac7f6aad",
+   "sig": "0fe2b5bed631576b7870abe970349170829db06989fc0e8087eff15db6921d27d12eebcd710eca3343bf34d3683d4feeecc7f036df3867ac6d9282f297b2d50f"
+  },
+  {
+   "seq": 49,
+   "ts": 1798520144890,
+   "sealed_at": 1798505298760,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-kitchen\",\"domain\":\"physical\",\"id\":50,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798520144890,\"zone\":\"kitchen\"}",
+   "prev_hash": "86bc33df1b79e4988403bd794f64a379ccfecb9d1515ff796ea90338ac7f6aad",
+   "hash": "b3b37bd2676dafdaf2d2eac83d2cd78c95ac3ffa8ad34d6b74293f85682aa69b",
+   "sig": "3220986179e4edb6dde4d59eba501faa50fa7f93148ec25c52d94485e79339bc231faa6ba9db1d4ce7ac7e8782e7b80866100a9dc631397d04ab5290a4cbe601"
+  },
+  {
+   "seq": 50,
+   "ts": 1798520205890,
+   "sealed_at": 1798505298760,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-kitchen\",\"domain\":\"physical\",\"id\":51,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798520205890,\"zone\":\"kitchen\"}",
+   "prev_hash": "b3b37bd2676dafdaf2d2eac83d2cd78c95ac3ffa8ad34d6b74293f85682aa69b",
+   "hash": "cc3420ddcb286c9910c97b89bceb296e671e2d495755e11ad95a96949047f2aa",
+   "sig": "3dd2ba8e42f78d62a147d9975c4886df8190d519ba8136ea0530b3ef4305410c4a68914cfc13628d4cb393a24a60540f2e1aafccc2b95018ce2af2ea9bc94309"
+  },
+  {
+   "seq": 51,
+   "ts": 1798520480890,
+   "sealed_at": 1798505298761,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-living\",\"domain\":\"physical\",\"id\":52,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798520480890,\"zone\":\"living\"}",
+   "prev_hash": "cc3420ddcb286c9910c97b89bceb296e671e2d495755e11ad95a96949047f2aa",
+   "hash": "73de22b3a3e6c6c8072f3cd20b1e5c50d8730d8739c01208c7e03e4b3299c5e6",
+   "sig": "90873d0989c14ecbed2c09d2df6715610e248017fccec3c96a047512d9bc59c1125a70f83b332efde965e3bfca4ec333cb9f913c6c29508f72065399555e6808"
+  },
+  {
+   "seq": 52,
+   "ts": 1798520500890,
+   "sealed_at": 1798505298761,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-living\",\"domain\":\"physical\",\"id\":53,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798520500890,\"zone\":\"living\"}",
+   "prev_hash": "73de22b3a3e6c6c8072f3cd20b1e5c50d8730d8739c01208c7e03e4b3299c5e6",
+   "hash": "b1ca39a84c497b8595cd9b0cebcf09606e43b27d8a67c297f65e9d59f3373d2d",
+   "sig": "712aa9645faccc44a63db33a94797e5eb6a9f6cf44d1649c85fd18001df6a01ab697895eb225e40d1179bf1863a5339b52448a19af7c3be4a3636a5e56017b03"
+  },
+  {
+   "seq": 53,
+   "ts": 1798520848890,
+   "sealed_at": 1798505298762,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-living\",\"domain\":\"physical\",\"id\":54,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798520848890,\"zone\":\"living\"}",
+   "prev_hash": "b1ca39a84c497b8595cd9b0cebcf09606e43b27d8a67c297f65e9d59f3373d2d",
+   "hash": "050bb8222892a80088fda8214f24264722c1243dc27711dbe690914dfb0750c5",
+   "sig": "e405e2e53283e4c24b774bd8ae38b3fd3aa69e1e1643b4350b7d772ca629be9b7f4abbb68938d9105c257efd8b549db312561395b9ba2ace81db0ea3acc1af01"
+  },
+  {
+   "seq": 54,
+   "ts": 1798520914890,
+   "sealed_at": 1798505298763,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-living\",\"domain\":\"physical\",\"id\":55,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798520914890,\"zone\":\"living\"}",
+   "prev_hash": "050bb8222892a80088fda8214f24264722c1243dc27711dbe690914dfb0750c5",
+   "hash": "7b132d9e0d286e7d2a47733b0868c91624df9b6bd336ed4db559dc8708a957f6",
+   "sig": "53e1f4a306b56dd14cf1497a3200e7619b336c2182d527814135ca16ad07e25d024fd287339dc74b71278c2cf846610937249609670518e47e1c5e5b350be904"
+  },
+  {
+   "seq": 55,
+   "ts": 1798521230890,
+   "sealed_at": 1798505298764,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-kitchen\",\"domain\":\"physical\",\"id\":56,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798521230890,\"zone\":\"kitchen\"}",
+   "prev_hash": "7b132d9e0d286e7d2a47733b0868c91624df9b6bd336ed4db559dc8708a957f6",
+   "hash": "8a6d3839a5273f0dd53cf70f92f22e0daa84ef8c94e938a5390810fdcc456929",
+   "sig": "0236aeafe876601a6a7726ac0589993f0a623befcff7692a52fbdcd7fa9c2aaba4619040a9e4019013faeea359d7bda204c861fdf958894264e645bc8466b402"
+  },
+  {
+   "seq": 56,
+   "ts": 1798521282890,
+   "sealed_at": 1798505298764,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-kitchen\",\"domain\":\"physical\",\"id\":57,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798521282890,\"zone\":\"kitchen\"}",
+   "prev_hash": "8a6d3839a5273f0dd53cf70f92f22e0daa84ef8c94e938a5390810fdcc456929",
+   "hash": "285d0cab7881921d795aebf9a9e66124f61039f42376b222028c0b31978ccf9c",
+   "sig": "cdc67a4de655a9886708a8a980ab24215abdc8b74f9d1c6c0c2199c3a957f36ed45131c0db19c5a594c266b4c44d31fc205bff85920e12eede12891082a8460e"
+  },
+  {
+   "seq": 57,
+   "ts": 1798521702955,
+   "sealed_at": 1798505298765,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-hall\",\"domain\":\"physical\",\"id\":58,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798521702955,\"zone\":\"hall\"}",
+   "prev_hash": "285d0cab7881921d795aebf9a9e66124f61039f42376b222028c0b31978ccf9c",
+   "hash": "d3f190408ee6b40658054035be78371b0a310bb50b48ef4de5de5529ac870544",
+   "sig": "12268606763de8b6570287f3dc6280ba6068d884171bcaf9fc1df6d909daa63f04f2171069d6012da32236b2120fe70dd58a2a0d5fafb04712faa55c49d78701"
+  },
+  {
+   "seq": 58,
+   "ts": 1798521728855,
+   "sealed_at": 1798505298778,
+   "kind": "event",
+   "payload": "{\"device\":\"door-front\",\"domain\":\"physical\",\"id\":59,\"kind\":{\"open\":true,\"type\":\"contact\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Opened\",\"tr\":\"Açıldı\"},\"ts\":1798521728855,\"zone\":\"hall\"}",
+   "prev_hash": "d3f190408ee6b40658054035be78371b0a310bb50b48ef4de5de5529ac870544",
+   "hash": "391a5e1a0302dd06a5f69e866bfbd7b325821aa7d394b9e75c96cc597b0b9795",
+   "sig": "0e9b8ae750230448f0b6059f9af0b34b451805312c995249304e98950d7574873062ed1ef2aeb455027194c4851d20866538017db092b271a0012bbc6a86b609"
+  },
+  {
+   "seq": 59,
+   "ts": 1798521729330,
+   "sealed_at": 1798505298780,
+   "kind": "event",
+   "payload": "{\"device\":\"lock-front\",\"domain\":\"physical\",\"id\":60,\"kind\":{\"method\":\"manual\",\"state\":\"unlocked\",\"type\":\"lock\",\"user\":\"#1\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Unlocked (from inside): #1\",\"tr\":\"Kilit açıldı (içeriden): #1\"},\"ts\":1798521729330,\"zone\":\"hall\"}",
+   "prev_hash": "391a5e1a0302dd06a5f69e866bfbd7b325821aa7d394b9e75c96cc597b0b9795",
+   "hash": "62cd55dca1b8c2328c94e5db28b1aa63a70edb2f8a18716aa07f1ca78ac54ee4",
+   "sig": "32aa69ac357470c9304131239d753a02a0fceddf5e897b94de9d47f5f67ef501d9be39274d05594d9c60cc7416ac1a9f3585a80743c3c076a11e3a9c89582109"
+  },
+  {
+   "seq": 60,
+   "ts": 1798521732955,
+   "sealed_at": 1798505298820,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-hall\",\"domain\":\"physical\",\"id\":61,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798521732955,\"zone\":\"hall\"}",
+   "prev_hash": "62cd55dca1b8c2328c94e5db28b1aa63a70edb2f8a18716aa07f1ca78ac54ee4",
+   "hash": "d33758ec398dd48eaa590ca971b3c9198fce24aed2a7528c56ded43a5184b563",
+   "sig": "d46dbdaee24122aec73c388a38c1cee121ba290a7076e8be72184a9036bb86b9e771d7d72153f92a3579545697f1de80c49ef9e86fdb82418e570ccb784c5e01"
+  },
+  {
+   "seq": 61,
+   "ts": 1798521737855,
+   "sealed_at": 1798505298837,
+   "kind": "event",
+   "payload": "{\"device\":\"door-front\",\"domain\":\"physical\",\"id\":62,\"kind\":{\"open\":false,\"type\":\"contact\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Closed\",\"tr\":\"Kapandı\"},\"ts\":1798521737855,\"zone\":\"hall\"}",
+   "prev_hash": "d33758ec398dd48eaa590ca971b3c9198fce24aed2a7528c56ded43a5184b563",
+   "hash": "5e0c073d9ea4595039e2d9025aabce68b17a3d9cab89018cee3d62cc9dd52385",
+   "sig": "c6a5c3af7921437bd21b2481c5337d787f29a5d3946c487dd22f06beba5d58fec5c54feda1a2a556df4cb6aff36a4841af2999599e549eb813d34af676703508"
+  },
+  {
+   "seq": 62,
+   "ts": 1798521740555,
+   "sealed_at": 1798505298845,
+   "kind": "event",
+   "payload": "{\"device\":\"cam-door\",\"domain\":\"physical\",\"id\":63,\"kind\":{\"confidence\":0.9110248801334234,\"engine\":\"kale-vision\",\"label\":\"person\",\"rationale\":{\"en\":\"2 s at the door\",\"tr\":\"kapı önünde 2 sn\"},\"situation\":\"visitor\",\"type\":\"camera_detection\"},\"severity\":\"info\",\"source\":\"vision\",\"summary\":{\"en\":\"Camera: person at the door (91%)\",\"tr\":\"Kamera: kapıya gelen kişi (%91)\"},\"ts\":1798521740555,\"zone\":\"porch\"}",
+   "prev_hash": "5e0c073d9ea4595039e2d9025aabce68b17a3d9cab89018cee3d62cc9dd52385",
+   "hash": "3a39ece89fc16e1097cccd0544e44379ef92bf102638e8a63dda95f617a49749",
+   "sig": "44d8d55c606e25c2221f04c47a0da8ba837a156a60252b041966f7039ac878def68b6f0182006ac2a13501b887e3288c89bb1ed65e6529a141895d8068a81e03"
+  },
+  {
+   "seq": 63,
+   "ts": 1798521740580,
+   "sealed_at": 1798505298845,
+   "kind": "event",
+   "payload": "{\"device\":\"lock-front\",\"domain\":\"physical\",\"id\":64,\"kind\":{\"method\":\"unknown\",\"state\":\"unlocked\",\"type\":\"lock\",\"user\":null},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Unlocked\",\"tr\":\"Kilit açıldı\"},\"ts\":1798521740580,\"zone\":\"hall\"}",
+   "prev_hash": "3a39ece89fc16e1097cccd0544e44379ef92bf102638e8a63dda95f617a49749",
+   "hash": "6a4cd6092bd05e86dd49eeae947381ade79d7579a6c988619b6cb641eeadf3c4",
+   "sig": "8bcf92be636bff7dd2b6f2786dd88c59a1daa6519ab541017a69e6fbf343c0b5573beb4abf6c6dc559ec190d00b1924c27d77a1f05d9392ddeb2c18f39126f0a"
+  },
+  {
+   "seq": 64,
+   "ts": 1798521740580,
+   "sealed_at": 1798505298845,
+   "kind": "checkpoint",
+   "payload": "{\"from\":0,\"root\":\"1aed45833344ad4c56522318aef9ea99ecc89fbfd0b69d6c454c5b6e477bec8f\",\"to\":63}",
+   "prev_hash": "6a4cd6092bd05e86dd49eeae947381ade79d7579a6c988619b6cb641eeadf3c4",
+   "hash": "fac865724b5233aa71164b966a6660c2eb2d51d62a068abd6f03d96ac11fb5f0",
+   "sig": "02e07d285b7e995a066afd2009fb99bc65171094500119ca1ccf4dd66f9c1b02fb8157e18836154bd74c5181196ee14eab4e042dd3a936ad7fb11f8c2909a90e"
+  },
+  {
+   "seq": 65,
+   "ts": 1798521747955,
+   "sealed_at": 1798505298857,
+   "kind": "event",
+   "payload": "{\"device\":\"lock-front\",\"domain\":\"physical\",\"id\":65,\"kind\":{\"method\":\"auto\",\"state\":\"locked\",\"type\":\"lock\",\"user\":null},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Locked (automatic)\",\"tr\":\"Kilitlendi (otomatik)\"},\"ts\":1798521747955,\"zone\":\"hall\"}",
+   "prev_hash": "fac865724b5233aa71164b966a6660c2eb2d51d62a068abd6f03d96ac11fb5f0",
+   "hash": "cee1b04ea4d53f9a3e3cce78899370504589b81e281d6e773e1b5f49723de08d",
+   "sig": "002197494b18b0f227e9e07003eb9e4daf1a98cfa87963a1b198402d90d968b58826e0a279c0d9adec8427d2969945686edd3434dd7dc7bd645157e46c2e6d09"
+  },
+  {
+   "seq": 66,
+   "ts": 1798521819084,
+   "sealed_at": 1798505298858,
+   "kind": "event",
+   "payload": "{\"device\":\"lock-front\",\"domain\":\"physical\",\"id\":66,\"kind\":{\"method\":\"unknown\",\"state\":\"locked\",\"type\":\"lock\",\"user\":null},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Locked\",\"tr\":\"Kilitlendi\"},\"ts\":1798521819084,\"zone\":\"hall\"}",
+   "prev_hash": "cee1b04ea4d53f9a3e3cce78899370504589b81e281d6e773e1b5f49723de08d",
+   "hash": "9783955915e44cb714c9a7e148ddfc62b82962bdfd2c07711ec08215d0b336b0",
+   "sig": "4167da82412f7ad6d970a1050f83d84c20c7c4e96ddf422d51c27d412aedaf77c678d58df167207505cc75918b2e7d362becc2fc2084dcbf517a829e3a35ca0d"
+  },
+  {
+   "seq": 67,
+   "ts": 1798522611275,
+   "sealed_at": 1798505298862,
+   "kind": "event",
+   "payload": "{\"domain\":\"physical\",\"id\":67,\"kind\":{\"home\":false,\"person\":\"Deniz\",\"type\":\"presence\",\"via\":\"wifi\"},\"severity\":\"info\",\"source\":\"presence\",\"summary\":{\"en\":\"Deniz left home\",\"tr\":\"Deniz evden çıktı\"},\"ts\":1798522611275}",
+   "prev_hash": "9783955915e44cb714c9a7e148ddfc62b82962bdfd2c07711ec08215d0b336b0",
+   "hash": "90cf36b879d2a2a59b631cc3a6709b4b280ef266c442d65cbc8b17f5f2de9e7e",
+   "sig": "b7cb0486d03b864efb03faed682803394aa46be69f007bfc1df55bcb224c37bac850643b6992b85b6e005885bb0c0f2bb7a5f4662fd1f673bb673d80ca31ba0e"
+  },
+  {
+   "seq": 68,
+   "ts": 1798524010425,
+   "sealed_at": 1798505298865,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-kitchen\",\"domain\":\"physical\",\"id\":68,\"kind\":{\"active\":true,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion detected\",\"tr\":\"Hareket algılandı\"},\"ts\":1798524010425,\"zone\":\"kitchen\"}",
+   "prev_hash": "90cf36b879d2a2a59b631cc3a6709b4b280ef266c442d65cbc8b17f5f2de9e7e",
+   "hash": "156b035dd3caedee468f62bbdb9ba7c3c0ced69749db0d96cf392f5c83ccc537",
+   "sig": "49b8d2042d34ff7c5ca9ffb2eecd600afadb64bfa8416dca2e87b8cd64192e98fe1287c5a33ee3d3c9b7cf6abd36f81f26b4882e9d09c406c34cc5456937bd07"
+  },
+  {
+   "seq": 69,
+   "ts": 1798524051425,
+   "sealed_at": 1798505298865,
+   "kind": "event",
+   "payload": "{\"device\":\"motion-kitchen\",\"domain\":\"physical\",\"id\":69,\"kind\":{\"active\":false,\"type\":\"motion\"},\"severity\":\"info\",\"source\":\"zigbee2mqtt\",\"summary\":{\"en\":\"Motion cleared\",\"tr\":\"Hareket sona erdi\"},\"ts\":1798524051425,\"zone\":\"kitchen\"}",
+   "prev_hash": "156b035dd3caedee468f62bbdb9ba7c3c0ced69749db0d96cf392f5c83ccc537",
+   "hash": "f3c2bdcf1f126498461f15f7285681e179c44e6103e662f33fde563a165f8c80",
+   "sig": "9a5e3943cb06a4529c70646c87f264c01c60e10e1de97ce4cbb32541849516d2496d7e1708a606095e32081f2e10451830a3db554cd6f2bbc347d92177f93801"
+  }
+ ]
+}

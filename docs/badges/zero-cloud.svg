@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="92" height="22" role="img" aria-label="cloud: zero">
+<title>cloud: zero</title>
+<clipPath id="r"><rect width="92" height="22" rx="4"/></clipPath>
+<g clip-path="url(#r)"><path fill="#164450" d="M0 0h47v22H0z"/><path fill="#dcd2bd" d="M47 0h45v22H47z"/></g>
+<g font-family="Verdana,'DejaVu Sans',Geneva,sans-serif" font-size="11"><text x="9" y="15" fill="#efe8d8" textLength="29">cloud</text><text x="56" y="15" fill="#08232a" font-weight="700" textLength="27">zero</text></g>
+</svg>

@@ -1,0 +1,116 @@
+# KALE-BRAIN
+#
+# Bu dosya ilk açılışta yazıldı. KALE bu hâliyle yalnızca izler, hiçbir cihazın bağlantısını kesmez.
+# This file was written on the first start. As it is, KALE only watches and cuts nobody off.
+#
+# Kullanacağınız satırların başındaki # işaretini silin ve konteyneri yeniden başlatın.
+# Remove the # in front of the lines you need and restart the container.
+#
+# Parolalar buraya yazılmaz. Her biri, secrets klasöründe tek satırlık bir dosyadır.
+# Passwords do not belong here. Each one is a file with a single line in the secrets folder.
+
+[server]
+# "self-signed" bağlantıyı şifreler; panelin adresi o zaman https:// ile başlar.
+# "self-signed" encrypts the connection; the address of the panel then starts with https://.
+tls = "off"
+
+[house]
+timezone = "@timezone@"
+night_start_hour = 23
+night_end_hour = 6
+
+# ── Asla engellenmeyecekler / never blocked ─────────────────────────────────────────────────────
+# trust = "admin" olan bir cihaza hiçbir kural dokunamaz. Kendi bilgisayarınızı mutlaka ekleyin.
+# No rule can touch a device with trust = "admin". Be sure to add your own computer.
+@admins@
+#[[devices]]
+#id = "my-computer"
+#name = { tr = "Bilgisayarım", en = "My computer" }
+#class = "laptop"
+#mac = "02:00:00:00:00:21"
+#trust = "admin"
+
+# ── Odalar / rooms ──────────────────────────────────────────────────────────────────────────────
+# Panel kat planını bu dikdörtgenlerden çizer: rect = [sol, üst, sağ, alt]. Planın tamamı 1200 x 760
+# birimdir, ortak kenarlar duvar olur. Cihazları odalara panelden yerleştirirsiniz.
+# The panel draws the floor plan from these rectangles: rect = [left, top, right, bottom]. The whole
+# plan is 1200 by 760 units, shared edges become walls. Put the devices into rooms in the panel.
+#[[zones]]
+#id = "living"
+#name = { tr = "Salon", en = "Living Room" }
+#kind = "indoor"
+#rect = [420, 140, 800, 420]
+#[[zones]]
+#id = "hall"
+#name = { tr = "Giriş", en = "Hall" }
+#kind = "indoor"
+#rect = [800, 140, 1000, 420]
+#passages = [[800, 300]]
+#[[zones]]
+#id = "garden"
+#name = { tr = "Bahçe", en = "Garden" }
+#kind = "outdoor"
+#rect = [420, 420, 1000, 640]
+
+# ── Ağ / network ────────────────────────────────────────────────────────────────────────────────
+# KALE yalnızca bu arayüzden geçeni görür: yayınlar ve bu makinenin trafiği. Diğer cihazların
+# birbiriyle trafiği için router üzerinde, köprüde ya da ayna (mirror) portunda durması gerekir.
+# KALE sees only what passes this interface: broadcasts and the traffic of this machine. For traffic
+# between other devices it has to stand on the router, on a bridge or on a mirror port.
+@network@
+
+# ── Müdahale / enforcement ──────────────────────────────────────────────────────────────────────
+# "dry-run" ne yapacağını yazar ve hiçbir şeyi değiştirmez. En az bir hafta böyle bırakın.
+# "dry-run" writes down what it would do and changes nothing. Leave it like this for a week or more.
+[enforcement]
+driver = "dry-run"
+
+# ── Home Assistant ──────────────────────────────────────────────────────────────────────────────
+# Anahtar: profil sayfanız, Güvenlik, uzun ömürlü erişim anahtarı. Dosya: secrets/ha_token
+# Key: your profile page, Security, long-lived access token. File: secrets/ha_token
+#[home_assistant]
+#url = "http://192.168.1.10:8123"
+#token = "file:/run/secrets/ha_token"
+
+# ── Zigbee2MQTT ─────────────────────────────────────────────────────────────────────────────────
+# Cihaz listesi kendiliğinden gelir. Parola dosyası: secrets/mqtt_password
+# The list of devices comes by itself. Password file: secrets/mqtt_password
+#[mqtt]
+#host = "192.168.1.10"
+#port = 1883
+#username = "kale"
+#password = "file:/run/secrets/mqtt_password"
+#zigbee_topic = "zigbee2mqtt"
+
+# ── Kamera / camera ─────────────────────────────────────────────────────────────────────────────
+# Alt akışı (sub-stream) kullanın: H.264 ya da MJPEG, 640x360 yeter. H.265 desteklenmez.
+# Use the sub-stream: H.264 or MJPEG, 640x360 is enough. H.265 is not supported.
+# door: kapının görüntüdeki yeri, 0 ile 1 arası [x, y, genişlik, yükseklik]
+# door: where the door is in the picture, from 0 to 1 [x, y, width, height]
+#[[devices]]
+#id = "cam-door"
+#name = { tr = "Kapı Kamerası", en = "Door Camera" }
+#class = "ip_camera"
+#ip = "192.168.1.41"
+#mac = "02:00:00:00:00:41"
+#perimeter = true
+#[[cameras]]
+#device = "cam-door"
+#rtsp = "rtsp://192.168.1.41/stream2"
+#username = "kale"
+#password = "file:/run/secrets/camera_password"
+#door = [0.64, 0.34, 0.13, 0.52]
+
+# ── Yerel görüntü-dil modeli / local vision-language model ──────────────────────────────────────
+# Kapıda ne olduğu belirsizse Ollama'ya da sorulur. Cevabı güveni değiştirir, kararı veremez.
+# If it is unclear what happens at the door, Ollama is asked too. It can change the confidence, not
+# the verdict. First: ollama pull qwen2.5vl:7b
+#[vision.ollama]
+#url = "http://192.168.1.10:11434"
+#model = "qwen2.5vl:7b"
+#timeout_s = 300
+
+# ── Bildirim / notification ─────────────────────────────────────────────────────────────────────
+#[notify]
+#lang = "tr"
+#home_assistant_service = "mobile_app_pixel"

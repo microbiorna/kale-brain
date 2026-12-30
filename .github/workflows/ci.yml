@@ -1,0 +1,99 @@
+# The gates of ./scripts/verify-all.sh, split so that the first answer comes quickly.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # A release has to pass the same gates.
+  workflow_call:
+  workflow_dispatch:
+  schedule:
+    # New advisories appear without anybody changing a line here.
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Debug information and incremental state only fill the disk of a machine that is thrown away.
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+
+jobs:
+  code:
+    name: Code, tests and panel (${{ matrix.machine }})
+    # Other forges read this folder as well. These jobs are written for GitHub's machines.
+    if: github.server_url == 'https://github.com'
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.5.0
+      - name: Toolchain from rust-toolchain.toml
+        run: |
+          # Not every image brings rustup.
+          [ -x ~/.cargo/bin/rustup ] || curl --proto '=https' -fsS https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+          echo ~/.cargo/bin >> "$GITHUB_PATH"
+          ~/.cargo/bin/rustup toolchain install
+      - name: Tools for the gates
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends shellcheck
+          cargo install cargo-audit --locked
+      - name: Libraries the browser needs
+        working-directory: apps/dashboard
+        run: |
+          bun install --frozen-lockfile
+          sudo env "PATH=$PATH" bun --bun playwright install-deps chromium
+      - name: Every gate that needs neither patience nor Docker
+        run: ./scripts/verify-all.sh --quick
+      - name: Logs of the gates
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gates-${{ matrix.machine }}
+          path: |
+            target/verify
+            apps/dashboard/test-results
+
+  soak:
+    name: 750 unseen days and attacks
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - run: cargo test --release --locked -p kale-sim --test scenarios soak -- --ignored --nocapture
+
+  system:
+    name: Real kernel, real broker, production image
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.5.0
+      - name: nftables, iptables, capture, resolver and MQTT on a real kernel
+        run: ./scripts/linux-integration.sh
+      - name: The production image does what the documentation promises
+        run: ./scripts/docker-smoke.sh

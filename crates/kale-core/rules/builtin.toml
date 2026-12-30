@@ -1,0 +1,561 @@
+# KALE-BRAIN built-in kill-chain rules.
+#
+# Weights are decibans: +10 dB makes the hypothesis ten times more likely, -10 dB ten times less.
+# A chain fires when every required stage is satisfied, all gates hold and
+#   prior_db + stages + context >= fire_db   (10 dB is about 91 % posterior probability).
+
+# ── KC-001 ───────────────────────────────────────────────────────────────────────────────────────
+[[rule]]
+id = "KC-001"
+title = { tr = "Koordineli fiziksel-siber izinsiz giriş", en = "Coordinated cyber-physical intrusion" }
+why = { tr = "Çevre sensörleri kör edildi, kamera susturuldu ve ardından bir giriş noktası zorlandı. Bu üçünün kısa sürede bir araya gelmesi rastlantıyla açıklanamaz.", en = "Perimeter sensors were blinded, a camera was silenced and an entry point was then breached. All three within minutes is not a coincidence." }
+severity = "critical"
+scope = "site"
+window_s = 900
+prior_db = -40.0
+settle_ms = 2000
+break_glass = true
+attack = ["T1498", "T1562", "T1200"]
+supersedes = ["KC-004", "KC-009"]
+
+[[rule.stage]]
+id = "rf_suppression"
+label = { tr = "RF bastırma", en = "RF suppression" }
+cap_db = 30.0
+clause = [
+  # Two nodes are what a microwave oven does to a kitchen. Every further node counts more.
+  { event = "zigbee_lqi_drop", perimeter = true, min_distinct = 2, db = 10.0, extra_db = 5.0 },
+  { event = "zigbee_node_lost", perimeter = true, min_distinct = 2, db = 10.0, extra_db = 5.0 },
+  { event = "rf_jamming", db = 12.0 },
+  { event = "wifi_deauth_burst", db = 14.0 },
+]
+
+[[rule.stage]]
+id = "eyes_blinded"
+label = { tr = "Kameranın körleştirilmesi", en = "Camera blinded" }
+cap_db = 18.0
+clause = [
+  # A camera that announces its own restart was not silenced by anybody.
+  { event = "camera_stream", class = ["ip_camera", "doorbell"], perimeter = true, eq = { online = false }, any = { reason = ["timeout", "refused", "wifi_loss"] }, db = 12.0, extra_db = 4.0 },
+]
+
+[[rule.stage]]
+id = "breach"
+label = { tr = "Fiziksel ihlal", en = "Physical breach" }
+cap_db = 34.0
+clause = [
+  { event = "contact", perimeter = true, eq = { open = true }, db = 12.0, extra_db = 3.0 },
+  { event = "lock", eq = { state = "forced" }, db = 24.0 },
+  { event = "tamper", perimeter = true, min = { intensity = 0.6 }, db = 10.0 },
+  { event = "camera_detection", eq = { situation = "forced_entry" }, scale_by = "confidence", db = 20.0 },
+  { event = "acoustic", any = { class = ["glass_break", "impact"] }, scale_by = "confidence", db = 14.0 },
+]
+
+[[rule.context]]
+label = { tr = "Gece saatleri", en = "Night hours" }
+db = 6.0
+when = { type = "night" }
+
+[[rule.context]]
+label = { tr = "Evde kimse yok", en = "Nobody is home" }
+db = 18.0
+when = { type = "not", of = { type = "occupied" } }
+
+[[rule.context]]
+label = { tr = "Gündüz ve evde biri var", en = "Daytime and somebody is home" }
+db = -8.0
+when = { type = "all", of = [{ type = "occupied" }, { type = "not", of = { type = "night" } }] }
+
+[[rule.context]]
+label = { tr = "Ev sakini az önce geldi", en = "A resident has just arrived" }
+db = -25.0
+when = { type = "all", of = [
+  { type = "recent", event = "presence", within_s = 300, eq = { home = true } },
+  { type = "not", of = { type = "recent", event = "lock", within_s = 600, eq = { state = "forced" } } },
+] }
+
+[[rule.context]]
+label = { tr = "Kapı geçerli yöntemle açıldı", en = "Door was opened with a valid credential" }
+db = -20.0
+when = { type = "all", of = [
+  { type = "recent", event = "lock", within_s = 180, eq = { state = "unlocked" }, any = { method = ["keypad", "app", "key", "manual"] } },
+  { type = "not", of = { type = "recent", event = "lock", within_s = 600, eq = { state = "forced" } } },
+] }
+
+[[rule.context]]
+label = { tr = "Bakım penceresi", en = "Maintenance window" }
+db = -40.0
+when = { type = "maintenance" }
+
+[[rule.response]]
+action = "capture_clip"
+auto = true
+[[rule.response]]
+action = "lock_doors"
+auto = true
+[[rule.response]]
+action = "sound_siren"
+auto = true
+[[rule.response]]
+action = "isolate_unknown"
+auto = true
+ttl_s = 1800
+[[rule.response]]
+action = "notify"
+auto = true
+
+# ── KC-002 ───────────────────────────────────────────────────────────────────────────────────────
+[[rule]]
+id = "KC-002"
+title = { tr = "Sessiz görüntü sızdırma", en = "Silent video exfiltration" }
+why = { tr = "Evde insanlar varken görüntü veya ses alabilen bir cihaz, daha önce hiç konuşmadığı bir dış sunucuya yüksek hacimli şifreli veri gönderiyor.", en = "While people are home, a device that can see or hear them is sending high-volume encrypted data to an external server it has never talked to." }
+severity = "critical"
+scope = "device"
+window_s = 900
+prior_db = -24.0
+attack = ["T1048", "T1125"]
+supersedes = ["KC-012"]
+gate = [{ type = "sensing" }, { type = "shield_active" }]
+
+[[rule.stage]]
+id = "exfiltration"
+label = { tr = "Bilinmeyen hedefe yükleme", en = "Upload to an unknown destination" }
+clause = [
+  { event = "exfiltration", eq = { known_destination = false }, min = { surprise_db = 20.0 }, db = 26.0 },
+]
+
+[[rule.stage]]
+id = "fingerprint"
+label = { tr = "Davranış sapması", en = "Behavioural deviation" }
+cap_db = 20.0
+clause = [
+  { event = "behavior_deviation", db = 12.0 },
+  { event = "tls_anomaly", db = 8.0 },
+  { event = "dns_anomaly", db = 8.0 },
+  { event = "beaconing", db = 6.0 },
+]
+
+[[rule.context]]
+label = { tr = "Gece saatleri", en = "Night hours" }
+db = 4.0
+when = { type = "night" }
+
+[[rule.context]]
+label = { tr = "Bakım penceresi", en = "Maintenance window" }
+db = -30.0
+when = { type = "maintenance" }
+
+[[rule.response]]
+action = "block_internet"
+auto = true
+ttl_s = 1800
+[[rule.response]]
+action = "notify"
+auto = true
+
+# ── KC-003 ───────────────────────────────────────────────────────────────────────────────────────
+[[rule]]
+id = "KC-003"
+title = { tr = "Ele geçirilmiş IoT cihazından yatay saldırı", en = "Lateral attack from a compromised IoT device" }
+why = { tr = "Sabit işlevli bir cihaz ağ geçidini taklit edip yerel ağdaki sunucuları tarıyor. Bu cihazın böyle bir işi yok.", en = "A fixed-function device is impersonating the gateway and scanning servers on the local network. It has no business doing either." }
+severity = "critical"
+scope = "device"
+window_s = 600
+prior_db = -26.0
+attack = ["T1557.002", "T1046", "T1021.004"]
+supersedes = ["KC-008", "KC-005"]
+gate = [{ type = "any", of = [{ type = "iot" }, { type = "trust", any = ["unknown"] }] }]
+
+[[rule.stage]]
+id = "interception"
+label = { tr = "ARP zehirlemesi", en = "ARP poisoning" }
+cap_db = 26.0
+clause = [
+  { event = "arp_spoof", db = 18.0 },
+  { event = "arp_spoof", eq = { gateway = true }, db = 8.0 },
+]
+
+[[rule.stage]]
+id = "discovery"
+label = { tr = "Yerel ağ keşfi", en = "Internal discovery" }
+cap_db = 30.0
+clause = [
+  { event = "port_scan", db = 18.0 },
+  { event = "honeypot_touch", db = 12.0 },
+]
+
+[[rule.stage]]
+id = "deviation"
+label = { tr = "Davranış sapması", en = "Behavioural deviation" }
+required = false
+cap_db = 10.0
+clause = [{ event = "behavior_deviation", db = 10.0 }]
+
+[[rule.context]]
+label = { tr = "Bakım penceresi", en = "Maintenance window" }
+db = -30.0
+when = { type = "maintenance" }
+
+[[rule.response]]
+action = "quarantine"
+auto = true
+ttl_s = 3600
+[[rule.response]]
+action = "notify"
+auto = true
+
+# ── KC-004 ───────────────────────────────────────────────────────────────────────────────────────
+[[rule]]
+id = "KC-004"
+title = { tr = "RF kuşatması: giriş öncesi hazırlık", en = "RF siege: preparation for entry" }
+why = { tr = "Zigbee ve Wi-Fi aynı anda bastırılıyor. Tek başına parazit bir bandı bozar, ikisini birden hedef almaz.", en = "Zigbee and Wi-Fi are being suppressed at the same time. Ordinary interference degrades one of them, it does not target both." }
+severity = "high"
+scope = "site"
+window_s = 300
+prior_db = -26.0
+settle_ms = 2000
+attack = ["T1498"]
+
+[[rule.stage]]
+id = "zigbee"
+label = { tr = "Zigbee bastırma", en = "Zigbee suppression" }
+cap_db = 24.0
+clause = [
+  { event = "zigbee_lqi_drop", perimeter = true, min_distinct = 3, db = 18.0, extra_db = 2.0 },
+  { event = "zigbee_node_lost", perimeter = true, min_distinct = 3, db = 16.0, extra_db = 2.0 },
+  { event = "rf_jamming", db = 16.0 },
+]
+
+[[rule.stage]]
+id = "wifi"
+label = { tr = "Wi-Fi bastırma", en = "Wi-Fi suppression" }
+cap_db = 18.0
+clause = [
+  { event = "wifi_deauth_burst", db = 16.0 },
+  { event = "camera_stream", class = ["ip_camera", "doorbell"], eq = { online = false, reason = "wifi_loss" }, min_distinct = 2, db = 12.0 },
+]
+
+[[rule.context]]
+label = { tr = "Gece saatleri", en = "Night hours" }
+db = 4.0
+when = { type = "night" }
+
+[[rule.context]]
+label = { tr = "Bakım penceresi", en = "Maintenance window" }
+db = -30.0
+when = { type = "maintenance" }
+
+[[rule.response]]
+action = "capture_clip"
+auto = true
+[[rule.response]]
+action = "lock_doors"
+auto = true
+[[rule.response]]
+action = "notify"
+auto = true
+
+# ── KC-005 ───────────────────────────────────────────────────────────────────────────────────────
+[[rule]]
+id = "KC-005"
+title = { tr = "Botnet komuta-kontrol trafiği", en = "Botnet command-and-control traffic" }
+why = { tr = "Cihaz, komuta sunucusu arayan zararlı yazılımlara özgü alan adı örüntüleri üretiyor ve alıştığı davranışın dışına çıktı.", en = "The device is producing the domain patterns malware uses to find its controller and has left its usual behaviour." }
+severity = "high"
+scope = "device"
+window_s = 3600
+prior_db = -24.0
+attack = ["T1568.002", "T1071.004", "T1573"]
+gate = [{ type = "iot" }]
+
+[[rule.stage]]
+id = "rendezvous"
+label = { tr = "Komuta sunucusu arayışı", en = "Controller rendezvous" }
+cap_db = 28.0
+clause = [
+  { event = "dns_anomaly", any = { threat = ["dga", "tunneling"] }, scale_by = "score", db = 22.0 },
+  { event = "dns_anomaly", eq = { threat = "blocklisted" }, db = 22.0 },
+  { event = "beaconing", db = 14.0 },
+]
+
+[[rule.stage]]
+id = "deviation"
+label = { tr = "Davranış sapması", en = "Behavioural deviation" }
+cap_db = 20.0
+clause = [
+  { event = "behavior_deviation", db = 14.0 },
+  { event = "tls_anomaly", db = 10.0 },
+]
+
+[[rule.context]]
+label = { tr = "Bakım penceresi", en = "Maintenance window" }
+db = -30.0
+when = { type = "maintenance" }
+
+[[rule.response]]
+action = "block_internet"
+auto = true
+ttl_s = 1800
+[[rule.response]]
+action = "dns_sinkhole"
+auto = true
+ttl_s = 3600
+[[rule.response]]
+action = "notify"
+auto = true
+
+# ── KC-006 ───────────────────────────────────────────────────────────────────────────────────────
+[[rule]]
+id = "KC-006"
+title = { tr = "Gizli BLE takip cihazı", en = "Hidden BLE tracker" }
+why = { tr = "Sahibinden ayrı, size ait olmayan bir takip etiketi uzun süredir evin içinde veya çok yakınında.", en = "A tracking tag that is separated from its owner and does not belong to you has been in or right next to the house for a long time." }
+severity = "medium"
+scope = "site"
+window_s = 7200
+prior_db = -12.0
+gate = [{ type = "occupied" }]
+
+[[rule.stage]]
+id = "tracker"
+label = { tr = "Kalıcı yabancı etiket", en = "Persistent foreign tag" }
+clause = [
+  { event = "ble_tracker", eq = { separated = true }, min = { dwell_s = 1800.0 }, db = 26.0 },
+]
+
+[[rule.response]]
+action = "notify"
+auto = true
+
+# ── KC-007 ───────────────────────────────────────────────────────────────────────────────────────
+[[rule]]
+id = "KC-007"
+title = { tr = "Ağa sızan yabancı cihaz", en = "Hostile unknown device on the network" }
+why = { tr = "Daha önce hiç görülmemiş bir cihaz ağa katıldı ve hemen düşmanca davranmaya başladı.", en = "A device that was never seen before joined the network and started acting hostile right away." }
+severity = "high"
+scope = "device"
+window_s = 1800
+prior_db = -20.0
+attack = ["T1200", "T1046"]
+gate = [{ type = "trust", any = ["unknown"] }]
+
+[[rule.stage]]
+id = "newcomer"
+label = { tr = "Tanınmayan cihaz", en = "Unknown device" }
+clause = [{ event = "rogue_device", eq = { inventory = false }, db = 12.0 }]
+
+[[rule.stage]]
+id = "hostility"
+label = { tr = "Düşmanca davranış", en = "Hostile behaviour" }
+cap_db = 34.0
+clause = [
+  { event = "port_scan", db = 20.0 },
+  { event = "honeypot_touch", db = 20.0 },
+  { event = "arp_spoof", db = 20.0 },
+  { event = "rogue_dhcp", db = 24.0 },
+]
+
+[[rule.context]]
+label = { tr = "Bakım penceresi", en = "Maintenance window" }
+db = -30.0
+when = { type = "maintenance" }
+
+[[rule.response]]
+action = "quarantine"
+auto = true
+ttl_s = 3600
+[[rule.response]]
+action = "notify"
+auto = true
+
+# ── KC-008 ───────────────────────────────────────────────────────────────────────────────────────
+[[rule]]
+id = "KC-008"
+title = { tr = "Tuzak servise temas", en = "Decoy service tripwire" }
+why = { tr = "Hiçbir meşru cihazın bilmediği tuzak servisler yoklanıyor.", en = "Decoy services that no legitimate device knows about are being probed." }
+severity = "high"
+scope = "device"
+window_s = 900
+prior_db = -20.0
+attack = ["T1046"]
+
+[[rule.stage]]
+id = "decoy"
+label = { tr = "Tuzak temas", en = "Decoy contact" }
+clause = [{ event = "honeypot_touch", db = 20.0 }]
+
+[[rule.stage]]
+id = "discovery"
+label = { tr = "Ağ keşfi", en = "Network discovery" }
+clause = [
+  { event = "port_scan", db = 16.0 },
+  { event = "behavior_deviation", db = 10.0 },
+]
+
+[[rule.context]]
+label = { tr = "Yönetici cihazı", en = "Administrator device" }
+db = -20.0
+when = { type = "trust", any = ["admin"] }
+
+[[rule.context]]
+label = { tr = "Bakım penceresi", en = "Maintenance window" }
+db = -30.0
+when = { type = "maintenance" }
+
+[[rule.response]]
+action = "quarantine"
+auto = false
+ttl_s = 3600
+[[rule.response]]
+action = "notify"
+auto = true
+
+# ── KC-009 ───────────────────────────────────────────────────────────────────────────────────────
+[[rule]]
+id = "KC-009"
+title = { tr = "Zorla giriş", en = "Forced entry" }
+why = { tr = "Bir giriş noktası zorlandı ve hemen ardından içeride hareket veya açılan bir kapı görüldü.", en = "An entry point was forced and movement or an opening door followed immediately." }
+severity = "critical"
+scope = "site"
+window_s = 300
+prior_db = -30.0
+settle_ms = 2000
+break_glass = true
+
+[[rule.stage]]
+id = "force"
+label = { tr = "Zorlama", en = "Use of force" }
+cap_db = 32.0
+clause = [
+  { event = "lock", eq = { state = "forced" }, db = 22.0 },
+  { event = "acoustic", eq = { class = "glass_break" }, scale_by = "confidence", db = 18.0 },
+  { event = "camera_detection", eq = { situation = "forced_entry" }, scale_by = "confidence", db = 18.0 },
+  { event = "tamper", perimeter = true, min = { intensity = 0.6 }, db = 8.0 },
+]
+
+[[rule.stage]]
+id = "entry"
+label = { tr = "İçeri giriş", en = "Entry" }
+cap_db = 16.0
+clause = [
+  { event = "contact", perimeter = true, eq = { open = true }, db = 10.0 },
+  { event = "motion", indoor = true, eq = { active = true }, db = 6.0 },
+]
+
+[[rule.context]]
+label = { tr = "Gece saatleri", en = "Night hours" }
+db = 6.0
+when = { type = "night" }
+
+[[rule.context]]
+label = { tr = "Evde kimse yok", en = "Nobody is home" }
+db = 10.0
+when = { type = "not", of = { type = "occupied" } }
+
+[[rule.context]]
+label = { tr = "Ev sakini az önce geldi", en = "A resident has just arrived" }
+db = -25.0
+when = { type = "all", of = [
+  { type = "recent", event = "presence", within_s = 300, eq = { home = true } },
+  { type = "not", of = { type = "recent", event = "lock", within_s = 600, eq = { state = "forced" } } },
+] }
+
+[[rule.context]]
+label = { tr = "Kapı geçerli yöntemle açıldı", en = "Door was opened with a valid credential" }
+db = -20.0
+when = { type = "all", of = [
+  { type = "recent", event = "lock", within_s = 180, eq = { state = "unlocked" }, any = { method = ["keypad", "app", "key", "manual"] } },
+  { type = "not", of = { type = "recent", event = "lock", within_s = 600, eq = { state = "forced" } } },
+] }
+
+[[rule.context]]
+label = { tr = "Bakım penceresi", en = "Maintenance window" }
+db = -40.0
+when = { type = "maintenance" }
+
+[[rule.response]]
+action = "capture_clip"
+auto = true
+[[rule.response]]
+action = "lock_doors"
+auto = true
+[[rule.response]]
+action = "sound_siren"
+auto = true
+[[rule.response]]
+action = "isolate_unknown"
+auto = true
+ttl_s = 1800
+[[rule.response]]
+action = "notify"
+auto = true
+
+# ── KC-010 ───────────────────────────────────────────────────────────────────────────────────────
+[[rule]]
+id = "KC-010"
+title = { tr = "Sahte erişim noktası tuzağı", en = "Evil twin access point" }
+why = { tr = "Cihazlar gerçek ağdan düşürülürken aynı adla başka bir erişim noktası yayın yapıyor. Amaç parolanızı ele geçirmektir.", en = "Devices are being knocked off the real network while another access point broadcasts the same name. The goal is to capture your password." }
+severity = "high"
+scope = "site"
+window_s = 1800
+prior_db = -20.0
+attack = ["T1557"]
+
+[[rule.stage]]
+id = "impostor"
+label = { tr = "Taklit erişim noktası", en = "Impostor access point" }
+clause = [{ event = "evil_twin", db = 20.0 }]
+
+[[rule.stage]]
+id = "eviction"
+label = { tr = "Ağdan düşürme", en = "Forced disconnection" }
+clause = [{ event = "wifi_deauth_burst", db = 14.0 }]
+
+[[rule.context]]
+label = { tr = "Bakım penceresi", en = "Maintenance window" }
+db = -30.0
+when = { type = "maintenance" }
+
+[[rule.response]]
+action = "notify"
+auto = true
+
+# ── KC-012 ───────────────────────────────────────────────────────────────────────────────────────
+[[rule]]
+id = "KC-012"
+title = { tr = "Beklenmeyen veri sızıntısı", en = "Unexpected data exfiltration" }
+why = { tr = "Cihaz, geçmişinde hiç bulunmayan bir dış sunucuya alışılmadık hacimde veri gönderiyor.", en = "The device is sending an unusual amount of data to an external server that never appeared in its history." }
+severity = "high"
+scope = "device"
+window_s = 900
+prior_db = -24.0
+attack = ["T1048"]
+gate = [{ type = "any", of = [{ type = "iot" }, { type = "class", any = ["nas", "server"] }] }]
+
+[[rule.stage]]
+id = "exfiltration"
+label = { tr = "Bilinmeyen hedefe yükleme", en = "Upload to an unknown destination" }
+clause = [
+  { event = "exfiltration", eq = { known_destination = false }, min = { surprise_db = 20.0 }, db = 24.0 },
+]
+
+[[rule.stage]]
+id = "deviation"
+label = { tr = "Davranış sapması", en = "Behavioural deviation" }
+cap_db = 18.0
+clause = [
+  { event = "behavior_deviation", db = 12.0 },
+  { event = "tls_anomaly", db = 8.0 },
+  { event = "dns_anomaly", db = 8.0 },
+]
+
+[[rule.context]]
+label = { tr = "Bakım penceresi", en = "Maintenance window" }
+db = -30.0
+when = { type = "maintenance" }
+
+[[rule.response]]
+action = "block_internet"
+auto = false
+ttl_s = 1800
+[[rule.response]]
+action = "notify"
+auto = true

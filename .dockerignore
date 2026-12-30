@@ -1,0 +1,14 @@
+# Only what the images are built from. Keys, ledgers, clips and settings never reach an image.
+**
+!Cargo.toml
+!Cargo.lock
+!rust-toolchain.toml
+!crates/**
+!apps/dashboard/**
+!tools/third-party-notices.ts
+!LICENSE
+apps/dashboard/node_modules
+apps/dashboard/dist
+apps/dashboard/test-results
+apps/dashboard/playwright-report
+**/.DS_Store

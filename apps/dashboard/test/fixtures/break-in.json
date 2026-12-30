@@ -1,0 +1,4000 @@
+{
+ "demo": true,
+ "scenario": {
+  "scenario": "rf_jam_break_in",
+  "phase": "finished",
+  "starts_at": 1798588800000,
+  "ends_at": 1798588970000,
+  "progress": 1,
+  "report": {
+   "scenario": "rf_jam_break_in",
+   "title": {
+    "tr": "RF Boğma ve Zorla Giriş",
+    "en": "RF Jamming and Break-in"
+   },
+   "passed": true,
+   "signals": 8970,
+   "events": 37,
+   "detected_after_s": 41.1,
+   "contained_after_s": 41.1,
+   "incidents": [
+    [
+     "KB-000001",
+     "KC-004",
+     "high"
+    ],
+    [
+     "KB-000002",
+     "KC-001",
+     "critical"
+    ]
+   ],
+   "checks": [
+    {
+     "name": {
+      "tr": "Saldırı zinciri tanındı",
+      "en": "Attack chain recognised"
+     },
+     "passed": true,
+     "detail": "KC-001, 41 s"
+    },
+    {
+     "name": {
+      "tr": "Kritik ve yüksek güvenli",
+      "en": "Critical with high confidence"
+     },
+     "passed": true,
+     "detail": "99.994 %"
+    },
+    {
+     "name": {
+      "tr": "İlgisiz alarm yok",
+      "en": "No unrelated alarm"
+     },
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": {
+      "tr": "Saldırganın dizüstü bilgisayarı ağdan ayrıldı",
+      "en": "The attacker's laptop was isolated"
+     },
+     "passed": true,
+     "detail": "0a:66:13:37:00:01"
+    },
+    {
+     "name": {
+      "tr": "Kapılara kilit komutu gitti",
+      "en": "Doors were told to lock"
+     },
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": {
+      "tr": "Siren çalıştı",
+      "en": "Siren sounded"
+     },
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": {
+      "tr": "Şifreli klip kaydedildi",
+      "en": "Encrypted clip stored"
+     },
+     "passed": true,
+     "detail": "4"
+    },
+    {
+     "name": {
+      "tr": "Ev cihazları etkilenmedi",
+      "en": "Household devices unaffected"
+     },
+     "passed": true,
+     "detail": "{}"
+    },
+    {
+     "name": {
+      "tr": "Olay defteri sağlam",
+      "en": "Ledger intact"
+     },
+     "passed": true,
+     "detail": ""
+    }
+   ]
+  }
+ },
+ "timezone": "Europe/Istanbul",
+ "zones": [
+  {
+   "id": "bedroom",
+   "name": {
+    "tr": "Yatak Odası",
+    "en": "Bedroom"
+   },
+   "kind": "indoor",
+   "polygon": [
+    {
+     "x": 820,
+     "y": 70
+    },
+    {
+     "x": 1120,
+     "y": 70
+    },
+    {
+     "x": 1120,
+     "y": 330
+    },
+    {
+     "x": 820,
+     "y": 330
+    }
+   ],
+   "passages": []
+  },
+  {
+   "id": "garden",
+   "name": {
+    "tr": "Bahçe",
+    "en": "Garden"
+   },
+   "kind": "outdoor",
+   "polygon": [
+    {
+     "x": 20,
+     "y": 20
+    },
+    {
+     "x": 300,
+     "y": 20
+    },
+    {
+     "x": 300,
+     "y": 740
+    },
+    {
+     "x": 20,
+     "y": 740
+    }
+   ],
+   "passages": []
+  },
+  {
+   "id": "hall",
+   "name": {
+    "tr": "Hol",
+    "en": "Hall"
+   },
+   "kind": "indoor",
+   "polygon": [
+    {
+     "x": 640,
+     "y": 330
+    },
+    {
+     "x": 860,
+     "y": 330
+    },
+    {
+     "x": 860,
+     "y": 600
+    },
+    {
+     "x": 640,
+     "y": 600
+    }
+   ],
+   "passages": [
+    {
+     "x": 640,
+     "y": 480
+    },
+    {
+     "x": 720,
+     "y": 330
+    },
+    {
+     "x": 860,
+     "y": 540
+    },
+    {
+     "x": 840,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "id": "kids",
+   "name": {
+    "tr": "Çocuk Odası",
+    "en": "Kids' Room"
+   },
+   "kind": "indoor",
+   "polygon": [
+    {
+     "x": 860,
+     "y": 330
+    },
+    {
+     "x": 1120,
+     "y": 330
+    },
+    {
+     "x": 1120,
+     "y": 600
+    },
+    {
+     "x": 860,
+     "y": 600
+    }
+   ],
+   "passages": []
+  },
+  {
+   "id": "kitchen",
+   "name": {
+    "tr": "Mutfak",
+    "en": "Kitchen"
+   },
+   "kind": "indoor",
+   "polygon": [
+    {
+     "x": 300,
+     "y": 70
+    },
+    {
+     "x": 560,
+     "y": 70
+    },
+    {
+     "x": 560,
+     "y": 330
+    },
+    {
+     "x": 300,
+     "y": 330
+    }
+   ],
+   "passages": [
+    {
+     "x": 440,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "id": "living",
+   "name": {
+    "tr": "Salon",
+    "en": "Living Room"
+   },
+   "kind": "indoor",
+   "polygon": [
+    {
+     "x": 300,
+     "y": 330
+    },
+    {
+     "x": 640,
+     "y": 330
+    },
+    {
+     "x": 640,
+     "y": 600
+    },
+    {
+     "x": 300,
+     "y": 600
+    }
+   ],
+   "passages": []
+  },
+  {
+   "id": "office",
+   "name": {
+    "tr": "Çalışma Odası",
+    "en": "Office"
+   },
+   "kind": "indoor",
+   "polygon": [
+    {
+     "x": 560,
+     "y": 70
+    },
+    {
+     "x": 820,
+     "y": 70
+    },
+    {
+     "x": 820,
+     "y": 330
+    },
+    {
+     "x": 560,
+     "y": 330
+    }
+   ],
+   "passages": []
+  },
+  {
+   "id": "porch",
+   "name": {
+    "tr": "Ön Giriş",
+    "en": "Porch"
+   },
+   "kind": "outdoor",
+   "polygon": [
+    {
+     "x": 300,
+     "y": 600
+    },
+    {
+     "x": 1180,
+     "y": 600
+    },
+    {
+     "x": 1180,
+     "y": 740
+    },
+    {
+     "x": 300,
+     "y": 740
+    }
+   ],
+   "passages": []
+  }
+ ],
+ "rules": [
+  {
+   "id": "KC-001",
+   "title": {
+    "tr": "Koordineli fiziksel-siber izinsiz giriş",
+    "en": "Coordinated cyber-physical intrusion"
+   },
+   "why": {
+    "tr": "Çevre sensörleri kör edildi, kamera susturuldu ve ardından bir giriş noktası zorlandı. Bu üçünün kısa sürede bir araya gelmesi rastlantıyla açıklanamaz.",
+    "en": "Perimeter sensors were blinded, a camera was silenced and an entry point was then breached. All three within minutes is not a coincidence."
+   },
+   "severity": "critical",
+   "attack": [
+    "T1498",
+    "T1562",
+    "T1200"
+   ]
+  },
+  {
+   "id": "KC-002",
+   "title": {
+    "tr": "Sessiz görüntü sızdırma",
+    "en": "Silent video exfiltration"
+   },
+   "why": {
+    "tr": "Evde insanlar varken görüntü veya ses alabilen bir cihaz, daha önce hiç konuşmadığı bir dış sunucuya yüksek hacimli şifreli veri gönderiyor.",
+    "en": "While people are home, a device that can see or hear them is sending high-volume encrypted data to an external server it has never talked to."
+   },
+   "severity": "critical",
+   "attack": [
+    "T1048",
+    "T1125"
+   ]
+  },
+  {
+   "id": "KC-003",
+   "title": {
+    "tr": "Ele geçirilmiş IoT cihazından yatay saldırı",
+    "en": "Lateral attack from a compromised IoT device"
+   },
+   "why": {
+    "tr": "Sabit işlevli bir cihaz ağ geçidini taklit edip yerel ağdaki sunucuları tarıyor. Bu cihazın böyle bir işi yok.",
+    "en": "A fixed-function device is impersonating the gateway and scanning servers on the local network. It has no business doing either."
+   },
+   "severity": "critical",
+   "attack": [
+    "T1557.002",
+    "T1046",
+    "T1021.004"
+   ]
+  },
+  {
+   "id": "KC-004",
+   "title": {
+    "tr": "RF kuşatması: giriş öncesi hazırlık",
+    "en": "RF siege: preparation for entry"
+   },
+   "why": {
+    "tr": "Zigbee ve Wi-Fi aynı anda bastırılıyor. Tek başına parazit bir bandı bozar, ikisini birden hedef almaz.",
+    "en": "Zigbee and Wi-Fi are being suppressed at the same time. Ordinary interference degrades one of them, it does not target both."
+   },
+   "severity": "high",
+   "attack": [
+    "T1498"
+   ]
+  },
+  {
+   "id": "KC-005",
+   "title": {
+    "tr": "Botnet komuta-kontrol trafiği",
+    "en": "Botnet command-and-control traffic"
+   },
+   "why": {
+    "tr": "Cihaz, komuta sunucusu arayan zararlı yazılımlara özgü alan adı örüntüleri üretiyor ve alıştığı davranışın dışına çıktı.",
+    "en": "The device is producing the domain patterns malware uses to find its controller and has left its usual behaviour."
+   },
+   "severity": "high",
+   "attack": [
+    "T1568.002",
+    "T1071.004",
+    "T1573"
+   ]
+  },
+  {
+   "id": "KC-006",
+   "title": {
+    "tr": "Gizli BLE takip cihazı",
+    "en": "Hidden BLE tracker"
+   },
+   "why": {
+    "tr": "Sahibinden ayrı, size ait olmayan bir takip etiketi uzun süredir evin içinde veya çok yakınında.",
+    "en": "A tracking tag that is separated from its owner and does not belong to you has been in or right next to the house for a long time."
+   },
+   "severity": "medium",
+   "attack": []
+  },
+  {
+   "id": "KC-007",
+   "title": {
+    "tr": "Ağa sızan yabancı cihaz",
+    "en": "Hostile unknown device on the network"
+   },
+   "why": {
+    "tr": "Daha önce hiç görülmemiş bir cihaz ağa katıldı ve hemen düşmanca davranmaya başladı.",
+    "en": "A device that was never seen before joined the network and started acting hostile right away."
+   },
+   "severity": "high",
+   "attack": [
+    "T1200",
+    "T1046"
+   ]
+  },
+  {
+   "id": "KC-008",
+   "title": {
+    "tr": "Tuzak servise temas",
+    "en": "Decoy service tripwire"
+   },
+   "why": {
+    "tr": "Hiçbir meşru cihazın bilmediği tuzak servisler yoklanıyor.",
+    "en": "Decoy services that no legitimate device knows about are being probed."
+   },
+   "severity": "high",
+   "attack": [
+    "T1046"
+   ]
+  },
+  {
+   "id": "KC-009",
+   "title": {
+    "tr": "Zorla giriş",
+    "en": "Forced entry"
+   },
+   "why": {
+    "tr": "Bir giriş noktası zorlandı ve hemen ardından içeride hareket veya açılan bir kapı görüldü.",
+    "en": "An entry point was forced and movement or an opening door followed immediately."
+   },
+   "severity": "critical",
+   "attack": []
+  },
+  {
+   "id": "KC-010",
+   "title": {
+    "tr": "Sahte erişim noktası tuzağı",
+    "en": "Evil twin access point"
+   },
+   "why": {
+    "tr": "Cihazlar gerçek ağdan düşürülürken aynı adla başka bir erişim noktası yayın yapıyor. Amaç parolanızı ele geçirmektir.",
+    "en": "Devices are being knocked off the real network while another access point broadcasts the same name. The goal is to capture your password."
+   },
+   "severity": "high",
+   "attack": [
+    "T1557"
+   ]
+  },
+  {
+   "id": "KC-012",
+   "title": {
+    "tr": "Beklenmeyen veri sızıntısı",
+    "en": "Unexpected data exfiltration"
+   },
+   "why": {
+    "tr": "Cihaz, geçmişinde hiç bulunmayan bir dış sunucuya alışılmadık hacimde veri gönderiyor.",
+    "en": "The device is sending an unusual amount of data to an external server that never appeared in its history."
+   },
+   "severity": "high",
+   "attack": [
+    "T1048"
+   ]
+  }
+ ],
+ "drivers": [
+  "digital-twin"
+ ],
+ "events": [
+  {
+   "id": 405,
+   "ts": 1798572337287,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-kitchen",
+   "zone": "kitchen",
+   "kind": {
+    "type": "motion",
+    "active": false
+   },
+   "summary": {
+    "tr": "Hareket sona erdi",
+    "en": "Motion cleared"
+   },
+   "ledger_seq": 410
+  },
+  {
+   "id": 406,
+   "ts": 1798572472287,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-kitchen",
+   "zone": "kitchen",
+   "kind": {
+    "type": "motion",
+    "active": true
+   },
+   "summary": {
+    "tr": "Hareket algılandı",
+    "en": "Motion detected"
+   },
+   "ledger_seq": 411
+  },
+  {
+   "id": 407,
+   "ts": 1798572550287,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-kitchen",
+   "zone": "kitchen",
+   "kind": {
+    "type": "motion",
+    "active": false
+   },
+   "summary": {
+    "tr": "Hareket sona erdi",
+    "en": "Motion cleared"
+   },
+   "ledger_seq": 412
+  },
+  {
+   "id": 408,
+   "ts": 1798572885287,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-kitchen",
+   "zone": "kitchen",
+   "kind": {
+    "type": "motion",
+    "active": true
+   },
+   "summary": {
+    "tr": "Hareket algılandı",
+    "en": "Motion detected"
+   },
+   "ledger_seq": 413
+  },
+  {
+   "id": 409,
+   "ts": 1798572931287,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-kitchen",
+   "zone": "kitchen",
+   "kind": {
+    "type": "motion",
+    "active": false
+   },
+   "summary": {
+    "tr": "Hareket sona erdi",
+    "en": "Motion cleared"
+   },
+   "ledger_seq": 414
+  },
+  {
+   "id": 410,
+   "ts": 1798573239287,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-hall",
+   "zone": "hall",
+   "kind": {
+    "type": "motion",
+    "active": true
+   },
+   "summary": {
+    "tr": "Hareket algılandı",
+    "en": "Motion detected"
+   },
+   "ledger_seq": 415
+  },
+  {
+   "id": 411,
+   "ts": 1798573264287,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-hall",
+   "zone": "hall",
+   "kind": {
+    "type": "motion",
+    "active": false
+   },
+   "summary": {
+    "tr": "Hareket sona erdi",
+    "en": "Motion cleared"
+   },
+   "ledger_seq": 416
+  },
+  {
+   "id": 412,
+   "ts": 1798573397287,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-living",
+   "zone": "living",
+   "kind": {
+    "type": "motion",
+    "active": true
+   },
+   "summary": {
+    "tr": "Hareket algılandı",
+    "en": "Motion detected"
+   },
+   "ledger_seq": 417
+  },
+  {
+   "id": 413,
+   "ts": 1798573468287,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-living",
+   "zone": "living",
+   "kind": {
+    "type": "motion",
+    "active": false
+   },
+   "summary": {
+    "tr": "Hareket sona erdi",
+    "en": "Motion cleared"
+   },
+   "ledger_seq": 418
+  },
+  {
+   "id": 414,
+   "ts": 1798573677287,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-living",
+   "zone": "living",
+   "kind": {
+    "type": "motion",
+    "active": true
+   },
+   "summary": {
+    "tr": "Hareket algılandı",
+    "en": "Motion detected"
+   },
+   "ledger_seq": 419
+  },
+  {
+   "id": 415,
+   "ts": 1798573752287,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-living",
+   "zone": "living",
+   "kind": {
+    "type": "motion",
+    "active": false
+   },
+   "summary": {
+    "tr": "Hareket sona erdi",
+    "en": "Motion cleared"
+   },
+   "ledger_seq": 420
+  },
+  {
+   "id": 416,
+   "ts": 1798573869287,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-hall",
+   "zone": "hall",
+   "kind": {
+    "type": "motion",
+    "active": true
+   },
+   "summary": {
+    "tr": "Hareket algılandı",
+    "en": "Motion detected"
+   },
+   "ledger_seq": 421
+  },
+  {
+   "id": 417,
+   "ts": 1798573947287,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-hall",
+   "zone": "hall",
+   "kind": {
+    "type": "motion",
+    "active": false
+   },
+   "summary": {
+    "tr": "Hareket sona erdi",
+    "en": "Motion cleared"
+   },
+   "ledger_seq": 422
+  },
+  {
+   "id": 418,
+   "ts": 1798574218287,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-living",
+   "zone": "living",
+   "kind": {
+    "type": "motion",
+    "active": true
+   },
+   "summary": {
+    "tr": "Hareket algılandı",
+    "en": "Motion detected"
+   },
+   "ledger_seq": 423
+  },
+  {
+   "id": 419,
+   "ts": 1798574291287,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-living",
+   "zone": "living",
+   "kind": {
+    "type": "motion",
+    "active": false
+   },
+   "summary": {
+    "tr": "Hareket sona erdi",
+    "en": "Motion cleared"
+   },
+   "ledger_seq": 424
+  },
+  {
+   "id": 420,
+   "ts": 1798574558287,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-hall",
+   "zone": "hall",
+   "kind": {
+    "type": "motion",
+    "active": true
+   },
+   "summary": {
+    "tr": "Hareket algılandı",
+    "en": "Motion detected"
+   },
+   "ledger_seq": 425
+  },
+  {
+   "id": 421,
+   "ts": 1798574595287,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-hall",
+   "zone": "hall",
+   "kind": {
+    "type": "motion",
+    "active": false
+   },
+   "summary": {
+    "tr": "Hareket sona erdi",
+    "en": "Motion cleared"
+   },
+   "ledger_seq": 426
+  },
+  {
+   "id": 422,
+   "ts": 1798574846287,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-kitchen",
+   "zone": "kitchen",
+   "kind": {
+    "type": "motion",
+    "active": true
+   },
+   "summary": {
+    "tr": "Hareket algılandı",
+    "en": "Motion detected"
+   },
+   "ledger_seq": 427
+  },
+  {
+   "id": 423,
+   "ts": 1798574886287,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-kitchen",
+   "zone": "kitchen",
+   "kind": {
+    "type": "motion",
+    "active": false
+   },
+   "summary": {
+    "tr": "Hareket sona erdi",
+    "en": "Motion cleared"
+   },
+   "ledger_seq": 428
+  },
+  {
+   "id": 424,
+   "ts": 1798575234728,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "plug-lamp",
+   "zone": "living",
+   "kind": {
+    "type": "relay",
+    "on": false
+   },
+   "summary": {
+    "tr": "Röle kapandı",
+    "en": "Relay off"
+   },
+   "ledger_seq": 429
+  },
+  {
+   "id": 425,
+   "ts": 1798575294728,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "lock-front",
+   "zone": "hall",
+   "kind": {
+    "type": "lock",
+    "state": "locked",
+    "method": "manual",
+    "user": null
+   },
+   "summary": {
+    "tr": "Kilitlendi (içeriden)",
+    "en": "Locked (from inside)"
+   },
+   "ledger_seq": 430
+  },
+  {
+   "id": 426,
+   "ts": 1798575304679,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "lock-front",
+   "zone": "hall",
+   "kind": {
+    "type": "lock",
+    "state": "locked",
+    "method": "unknown",
+    "user": null
+   },
+   "summary": {
+    "tr": "Kilitlendi",
+    "en": "Locked"
+   },
+   "ledger_seq": 431
+  },
+  {
+   "id": 427,
+   "ts": 1798582257999,
+   "source": "vision",
+   "domain": "physical",
+   "severity": "info",
+   "device": "cam-door",
+   "zone": "porch",
+   "kind": {
+    "type": "camera_detection",
+    "label": "animal",
+    "situation": "animal",
+    "confidence": 0.9997739195823669,
+    "rationale": {
+     "tr": "hayvan silueti",
+     "en": "animal silhouette"
+    },
+    "engine": "kale-vision"
+   },
+   "summary": {
+    "tr": "Kamera: hayvan (%100)",
+    "en": "Camera: animal (100%)"
+   },
+   "ledger_seq": 432
+  },
+  {
+   "id": 428,
+   "ts": 1798588730000,
+   "source": "net",
+   "domain": "cyber",
+   "severity": "low",
+   "device": "mac-0a6613370001",
+   "kind": {
+    "type": "rogue_device",
+    "mac": "0a:66:13:37:00:01",
+    "ip": null,
+    "vendor": null,
+    "randomized": true
+   },
+   "summary": {
+    "tr": "Ağda tanınmayan yeni cihaz: 0a:66:13:37:00:01 (MAC*)",
+    "en": "Unknown new device on the network: 0a:66:13:37:00:01 (MAC*)"
+   },
+   "ledger_seq": 433
+  },
+  {
+   "id": 429,
+   "ts": 1798588757000,
+   "source": "vision",
+   "domain": "physical",
+   "severity": "info",
+   "device": "cam-door",
+   "zone": "porch",
+   "kind": {
+    "type": "camera_detection",
+    "label": "person_with_package",
+    "situation": "passerby",
+    "confidence": 0.8005153955363308,
+    "rationale": {
+     "tr": "kapıya yönelmedi",
+     "en": "did not approach the door"
+    },
+    "engine": "kale-vision"
+   },
+   "summary": {
+    "tr": "Kamera: yoldan geçen (%80)",
+    "en": "Camera: passer-by (80%)"
+   },
+   "ledger_seq": 434
+  },
+  {
+   "id": 430,
+   "ts": 1798588783400,
+   "source": "vision",
+   "domain": "physical",
+   "severity": "info",
+   "device": "cam-door",
+   "zone": "porch",
+   "kind": {
+    "type": "camera_detection",
+    "label": "vehicle",
+    "situation": "vehicle",
+    "confidence": 0.3318738639354706,
+    "rationale": {
+     "tr": "araç silueti",
+     "en": "vehicle silhouette"
+    },
+    "engine": "kale-vision"
+   },
+   "summary": {
+    "tr": "Kamera: araç (%33)",
+    "en": "Camera: vehicle (33%)"
+   },
+   "ledger_seq": 435
+  },
+  {
+   "id": 431,
+   "ts": 1798588801800,
+   "source": "rf:zigbee",
+   "domain": "rf",
+   "severity": "low",
+   "device": "door-front",
+   "zone": "hall",
+   "kind": {
+    "type": "zigbee_lqi_drop",
+    "baseline": 151.806131372129,
+    "current": 54,
+    "sigma": 6
+   },
+   "summary": {
+    "tr": "Zigbee sinyal kalitesi çöktü: 152 → 54",
+    "en": "Zigbee link quality collapsed: 152 → 54"
+   },
+   "ledger_seq": 436
+  },
+  {
+   "id": 432,
+   "ts": 1798588803308,
+   "source": "rf:zigbee",
+   "domain": "rf",
+   "severity": "low",
+   "device": "siren",
+   "zone": "hall",
+   "kind": {
+    "type": "zigbee_lqi_drop",
+    "baseline": 182.94946228587295,
+    "current": 43,
+    "sigma": 6
+   },
+   "summary": {
+    "tr": "Zigbee sinyal kalitesi çöktü: 183 → 43",
+    "en": "Zigbee link quality collapsed: 183 → 43"
+   },
+   "ledger_seq": 437
+  },
+  {
+   "id": 433,
+   "ts": 1798588803500,
+   "source": "rf:zigbee",
+   "domain": "rf",
+   "severity": "low",
+   "device": "window-living",
+   "zone": "living",
+   "kind": {
+    "type": "zigbee_lqi_drop",
+    "baseline": 128.0284776607661,
+    "current": 45,
+    "sigma": 6
+   },
+   "summary": {
+    "tr": "Zigbee sinyal kalitesi çöktü: 128 → 45",
+    "en": "Zigbee link quality collapsed: 128 → 45"
+   },
+   "ledger_seq": 438
+  },
+  {
+   "id": 434,
+   "ts": 1798588803818,
+   "source": "rf:zigbee",
+   "domain": "rf",
+   "severity": "low",
+   "device": "door-patio",
+   "zone": "living",
+   "kind": {
+    "type": "zigbee_lqi_drop",
+    "baseline": 124.98543810115713,
+    "current": 43,
+    "sigma": 6.045900212900602
+   },
+   "summary": {
+    "tr": "Zigbee sinyal kalitesi çöktü: 125 → 43",
+    "en": "Zigbee link quality collapsed: 125 → 43"
+   },
+   "ledger_seq": 439
+  },
+  {
+   "id": 435,
+   "ts": 1798588806900,
+   "source": "rf:zigbee",
+   "domain": "rf",
+   "severity": "low",
+   "device": "vibration-front",
+   "zone": "hall",
+   "kind": {
+    "type": "zigbee_lqi_drop",
+    "baseline": 153.89418070508236,
+    "current": 39,
+    "sigma": 6
+   },
+   "summary": {
+    "tr": "Zigbee sinyal kalitesi çöktü: 154 → 39",
+    "en": "Zigbee link quality collapsed: 154 → 39"
+   },
+   "ledger_seq": 440
+  },
+  {
+   "id": 436,
+   "ts": 1798588808600,
+   "source": "rf:zigbee",
+   "domain": "rf",
+   "severity": "low",
+   "device": "window-kitchen",
+   "zone": "kitchen",
+   "kind": {
+    "type": "zigbee_lqi_drop",
+    "baseline": 135.27887079031387,
+    "current": 30,
+    "sigma": 6
+   },
+   "summary": {
+    "tr": "Zigbee sinyal kalitesi çöktü: 135 → 30",
+    "en": "Zigbee link quality collapsed: 135 → 30"
+   },
+   "ledger_seq": 441
+  },
+  {
+   "id": 437,
+   "ts": 1798588808600,
+   "source": "rf:zigbee",
+   "domain": "rf",
+   "severity": "high",
+   "kind": {
+    "type": "rf_jamming",
+    "affected": 6,
+    "total": 12,
+    "mean_drop": 103.65709348588693
+   },
+   "summary": {
+    "tr": "2,4 GHz sinyal boğma belirtisi: 6/12 düğüm, ortalama 104 LQI kayıp",
+    "en": "2.4 GHz jamming pattern: 6/12 nodes, mean loss 104 LQI"
+   },
+   "ledger_seq": 442
+  },
+  {
+   "id": 438,
+   "ts": 1798588810300,
+   "source": "rf:zigbee",
+   "domain": "rf",
+   "severity": "low",
+   "device": "window-kids",
+   "zone": "kids",
+   "kind": {
+    "type": "zigbee_lqi_drop",
+    "baseline": 146.47456761662946,
+    "current": 42,
+    "sigma": 6
+   },
+   "summary": {
+    "tr": "Zigbee sinyal kalitesi çöktü: 146 → 42",
+    "en": "Zigbee link quality collapsed: 146 → 42"
+   },
+   "ledger_seq": 443
+  },
+  {
+   "id": 439,
+   "ts": 1798588812000,
+   "source": "rf:zigbee",
+   "domain": "rf",
+   "severity": "low",
+   "device": "lock-front",
+   "zone": "hall",
+   "kind": {
+    "type": "zigbee_lqi_drop",
+    "baseline": 154.75712655530984,
+    "current": 24,
+    "sigma": 6
+   },
+   "summary": {
+    "tr": "Zigbee sinyal kalitesi çöktü: 155 → 24",
+    "en": "Zigbee link quality collapsed: 155 → 24"
+   },
+   "ledger_seq": 444
+  },
+  {
+   "id": 440,
+   "ts": 1798588818598,
+   "source": "rf:wifi",
+   "domain": "rf",
+   "severity": "medium",
+   "kind": {
+    "type": "wifi_deauth_burst",
+    "bssid": "a0:b1:c2:4b:41:01",
+    "victim": "a0:b1:c2:4b:41:0a",
+    "frames": 24,
+    "window_ms": 598
+   },
+   "summary": {
+    "tr": "Wi-Fi deauth fırtınası: 0.6 sn içinde 24 çerçeve",
+    "en": "Wi-Fi deauth storm: 24 frames in 0.6 s"
+   },
+   "ledger_seq": 445
+  },
+  {
+   "id": 441,
+   "ts": 1798588820543,
+   "source": "rf:zigbee",
+   "domain": "rf",
+   "severity": "low",
+   "device": "motion-hall",
+   "zone": "hall",
+   "kind": {
+    "type": "zigbee_lqi_drop",
+    "baseline": 190.14552803388054,
+    "current": 20,
+    "sigma": 6.167188430358485
+   },
+   "summary": {
+    "tr": "Zigbee sinyal kalitesi çöktü: 190 → 20",
+    "en": "Zigbee link quality collapsed: 190 → 20"
+   },
+   "ledger_seq": 446
+  },
+  {
+   "id": 442,
+   "ts": 1798588822000,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "lock-front",
+   "zone": "hall",
+   "kind": {
+    "type": "lock",
+    "state": "locked",
+    "method": "app",
+    "user": null
+   },
+   "summary": {
+    "tr": "Kilitlendi (uygulama)",
+    "en": "Locked (app)"
+   },
+   "ledger_seq": 455
+  },
+  {
+   "id": 443,
+   "ts": 1798588825700,
+   "source": "camera",
+   "domain": "physical",
+   "severity": "low",
+   "device": "cam-garden",
+   "zone": "garden",
+   "kind": {
+    "type": "camera_stream",
+    "online": false,
+    "reason": "wifi_loss"
+   },
+   "summary": {
+    "tr": "Kamera akışı koptu: Wi-Fi bağlantısı düştü",
+    "en": "Camera stream lost: Wi-Fi link lost"
+   },
+   "ledger_seq": 456
+  },
+  {
+   "id": 444,
+   "ts": 1798588826000,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "lock-front",
+   "zone": "hall",
+   "kind": {
+    "type": "lock",
+    "state": "locked",
+    "method": "unknown",
+    "user": null
+   },
+   "summary": {
+    "tr": "Kilitlendi",
+    "en": "Locked"
+   },
+   "ledger_seq": 458
+  },
+  {
+   "id": 445,
+   "ts": 1798588828363,
+   "source": "rf:zigbee",
+   "domain": "rf",
+   "severity": "low",
+   "device": "motion-living",
+   "zone": "living",
+   "kind": {
+    "type": "zigbee_lqi_drop",
+    "baseline": 178.84328547816332,
+    "current": 26,
+    "sigma": 6
+   },
+   "summary": {
+    "tr": "Zigbee sinyal kalitesi çöktü: 179 → 26",
+    "en": "Zigbee link quality collapsed: 179 → 26"
+   },
+   "ledger_seq": 459
+  },
+  {
+   "id": 446,
+   "ts": 1798588830827,
+   "source": "rf:zigbee",
+   "domain": "rf",
+   "severity": "low",
+   "device": "motion-kitchen",
+   "zone": "kitchen",
+   "kind": {
+    "type": "zigbee_lqi_drop",
+    "baseline": 170.84303690166666,
+    "current": 12,
+    "sigma": 6.0901739457116655
+   },
+   "summary": {
+    "tr": "Zigbee sinyal kalitesi çöktü: 171 → 12",
+    "en": "Zigbee link quality collapsed: 171 → 12"
+   },
+   "ledger_seq": 460
+  },
+  {
+   "id": 447,
+   "ts": 1798588839000,
+   "source": "vision",
+   "domain": "physical",
+   "severity": "high",
+   "device": "cam-door",
+   "zone": "porch",
+   "kind": {
+    "type": "camera_detection",
+    "label": "person",
+    "situation": "forced_entry",
+    "confidence": 0.9255931833711729,
+    "rationale": {
+     "tr": "kilide eğilmiş duruş, kilit bölgesinde sürekli el hareketi, gece",
+     "en": "bent over the lock, constant hand movement at the lock, at night"
+    },
+    "engine": "kale-vision"
+   },
+   "summary": {
+    "tr": "Kamera: kapı zorlanıyor (%93)",
+    "en": "Camera: door being forced (93%)"
+   },
+   "ledger_seq": 465
+  },
+  {
+   "id": 448,
+   "ts": 1798588841800,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "lock-front",
+   "zone": "hall",
+   "kind": {
+    "type": "lock",
+    "state": "locked",
+    "method": "app",
+    "user": null
+   },
+   "summary": {
+    "tr": "Kilitlendi (uygulama)",
+    "en": "Locked (app)"
+   },
+   "ledger_seq": 478
+  },
+  {
+   "id": 449,
+   "ts": 1798588844000,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "medium",
+   "device": "vibration-front",
+   "zone": "hall",
+   "kind": {
+    "type": "tamper",
+    "kind": "vibration",
+    "intensity": 0.83
+   },
+   "summary": {
+    "tr": "Titreşim (şiddet %83)",
+    "en": "Vibration (intensity 83%)"
+   },
+   "ledger_seq": 479
+  },
+  {
+   "id": 450,
+   "ts": 1798588848500,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "medium",
+   "device": "vibration-front",
+   "zone": "hall",
+   "kind": {
+    "type": "tamper",
+    "kind": "vibration",
+    "intensity": 0.66
+   },
+   "summary": {
+    "tr": "Titreşim (şiddet %66)",
+    "en": "Vibration (intensity 66%)"
+   },
+   "ledger_seq": 481
+  },
+  {
+   "id": 451,
+   "ts": 1798588853000,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "medium",
+   "device": "vibration-front",
+   "zone": "hall",
+   "kind": {
+    "type": "tamper",
+    "kind": "vibration",
+    "intensity": 0.815
+   },
+   "summary": {
+    "tr": "Titreşim (şiddet %82)",
+    "en": "Vibration (intensity 82%)"
+   },
+   "ledger_seq": 482
+  },
+  {
+   "id": 452,
+   "ts": 1798588857500,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "medium",
+   "device": "vibration-front",
+   "zone": "hall",
+   "kind": {
+    "type": "tamper",
+    "kind": "vibration",
+    "intensity": 0.935
+   },
+   "summary": {
+    "tr": "Titreşim (şiddet %94)",
+    "en": "Vibration (intensity 94%)"
+   },
+   "ledger_seq": 487
+  },
+  {
+   "id": 453,
+   "ts": 1798588860316,
+   "source": "rf:zigbee",
+   "domain": "rf",
+   "severity": "low",
+   "device": "window-bedroom",
+   "zone": "bedroom",
+   "kind": {
+    "type": "zigbee_lqi_drop",
+    "baseline": 176.55113090985898,
+    "current": 31,
+    "sigma": 6
+   },
+   "summary": {
+    "tr": "Zigbee sinyal kalitesi çöktü: 177 → 31",
+    "en": "Zigbee link quality collapsed: 177 → 31"
+   },
+   "ledger_seq": 488
+  },
+  {
+   "id": 454,
+   "ts": 1798588862000,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "medium",
+   "device": "vibration-front",
+   "zone": "hall",
+   "kind": {
+    "type": "tamper",
+    "kind": "vibration",
+    "intensity": 0.8
+   },
+   "summary": {
+    "tr": "Titreşim (şiddet %80)",
+    "en": "Vibration (intensity 80%)"
+   },
+   "ledger_seq": 490
+  },
+  {
+   "id": 455,
+   "ts": 1798588866000,
+   "source": "acoustic",
+   "domain": "physical",
+   "severity": "medium",
+   "device": "mic-hall",
+   "zone": "hall",
+   "kind": {
+    "type": "acoustic",
+    "class": "impact",
+    "confidence": 0.9900990099009901,
+    "level_db": -5.819237333197366
+   },
+   "summary": {
+    "tr": "Sert darbe sesi (%99)",
+    "en": "Heavy impact sound (99%)"
+   },
+   "ledger_seq": 491
+  },
+  {
+   "id": 456,
+   "ts": 1798588867500,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "high",
+   "device": "lock-front",
+   "zone": "hall",
+   "kind": {
+    "type": "lock",
+    "state": "forced",
+    "method": "unknown",
+    "user": null
+   },
+   "summary": {
+    "tr": "Kilit zorlandı",
+    "en": "Lock forced"
+   },
+   "ledger_seq": 493
+  },
+  {
+   "id": 457,
+   "ts": 1798588869000,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "door-front",
+   "zone": "hall",
+   "kind": {
+    "type": "contact",
+    "open": true
+   },
+   "summary": {
+    "tr": "Açıldı",
+    "en": "Opened"
+   },
+   "ledger_seq": 495
+  },
+  {
+   "id": 458,
+   "ts": 1798588873000,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-hall",
+   "zone": "hall",
+   "kind": {
+    "type": "motion",
+    "active": true
+   },
+   "summary": {
+    "tr": "Hareket algılandı",
+    "en": "Motion detected"
+   },
+   "ledger_seq": 497
+  },
+  {
+   "id": 459,
+   "ts": 1798588878719,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "lock-front",
+   "zone": "hall",
+   "kind": {
+    "type": "lock",
+    "state": "unlocked",
+    "method": "unknown",
+    "user": null
+   },
+   "summary": {
+    "tr": "Kilit açıldı",
+    "en": "Unlocked"
+   },
+   "ledger_seq": 498
+  },
+  {
+   "id": 460,
+   "ts": 1798588913000,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "motion-hall",
+   "zone": "hall",
+   "kind": {
+    "type": "motion",
+    "active": false
+   },
+   "summary": {
+    "tr": "Hareket sona erdi",
+    "en": "Motion cleared"
+   },
+   "ledger_seq": 499
+  },
+  {
+   "id": 461,
+   "ts": 1798588925000,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "door-front",
+   "zone": "hall",
+   "kind": {
+    "type": "contact",
+    "open": false
+   },
+   "summary": {
+    "tr": "Kapandı",
+    "en": "Closed"
+   },
+   "ledger_seq": 500
+  },
+  {
+   "id": 462,
+   "ts": 1798588927000,
+   "source": "camera",
+   "domain": "physical",
+   "severity": "info",
+   "device": "cam-garden",
+   "zone": "garden",
+   "kind": {
+    "type": "camera_stream",
+    "online": true,
+    "reason": "connected"
+   },
+   "summary": {
+    "tr": "Kamera akışı çevrimiçi",
+    "en": "Camera stream online"
+   },
+   "ledger_seq": 501
+  },
+  {
+   "id": 463,
+   "ts": 1798588929000,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "lock-front",
+   "zone": "hall",
+   "kind": {
+    "type": "lock",
+    "state": "locked",
+    "method": "manual",
+    "user": "#1"
+   },
+   "summary": {
+    "tr": "Kilitlendi (içeriden): #1",
+    "en": "Locked (from inside): #1"
+   },
+   "ledger_seq": 502
+  },
+  {
+   "id": 464,
+   "ts": 1798588958464,
+   "source": "zigbee2mqtt",
+   "domain": "physical",
+   "severity": "info",
+   "device": "lock-front",
+   "zone": "hall",
+   "kind": {
+    "type": "lock",
+    "state": "locked",
+    "method": "unknown",
+    "user": null
+   },
+   "summary": {
+    "tr": "Kilitlendi",
+    "en": "Locked"
+   },
+   "ledger_seq": 503
+  }
+ ],
+ "incidents": [
+  {
+   "id": "KB-000001",
+   "rule": "KC-004",
+   "title": {
+    "tr": "RF kuşatması: giriş öncesi hazırlık",
+    "en": "RF siege: preparation for entry"
+   },
+   "why": {
+    "tr": "Zigbee ve Wi-Fi aynı anda bastırılıyor. Tek başına parazit bir bandı bozar, ikisini birden hedef almaz.",
+    "en": "Zigbee and Wi-Fi are being suppressed at the same time. Ordinary interference degrades one of them, it does not target both."
+   },
+   "severity": "high",
+   "status": "merged",
+   "scope": {
+    "type": "site"
+   },
+   "opened_at": 1798588820800,
+   "updated_at": 1798588841100,
+   "closed_at": 1798588841100,
+   "prior_db": -26,
+   "score_db": 18,
+   "confidence": 0.9843983377581704,
+   "stages": [
+    {
+     "id": "zigbee",
+     "label": {
+      "tr": "Zigbee bastırma",
+      "en": "Zigbee suppression"
+     },
+     "required": true,
+     "satisfied": true,
+     "db": 24
+    },
+    {
+     "id": "wifi",
+     "label": {
+      "tr": "Wi-Fi bastırma",
+      "en": "Wi-Fi suppression"
+     },
+     "required": true,
+     "satisfied": true,
+     "db": 16
+    }
+   ],
+   "evidence": [
+    {
+     "event_id": 431,
+     "ledger_seq": 436,
+     "ts": 1798588801800,
+     "domain": "rf",
+     "stage": "zigbee",
+     "device": "door-front",
+     "zone": "hall",
+     "db": 3.4285714285714284,
+     "count": 1,
+     "summary": {
+      "tr": "Zigbee sinyal kalitesi çöktü: 152 → 54",
+      "en": "Zigbee link quality collapsed: 152 → 54"
+     }
+    },
+    {
+     "event_id": 433,
+     "ledger_seq": 438,
+     "ts": 1798588803500,
+     "domain": "rf",
+     "stage": "zigbee",
+     "device": "window-living",
+     "zone": "living",
+     "db": 3.4285714285714284,
+     "count": 1,
+     "summary": {
+      "tr": "Zigbee sinyal kalitesi çöktü: 128 → 45",
+      "en": "Zigbee link quality collapsed: 128 → 45"
+     }
+    },
+    {
+     "event_id": 434,
+     "ledger_seq": 439,
+     "ts": 1798588803818,
+     "domain": "rf",
+     "stage": "zigbee",
+     "device": "door-patio",
+     "zone": "living",
+     "db": 3.4285714285714284,
+     "count": 1,
+     "summary": {
+      "tr": "Zigbee sinyal kalitesi çöktü: 125 → 43",
+      "en": "Zigbee link quality collapsed: 125 → 43"
+     }
+    },
+    {
+     "event_id": 435,
+     "ledger_seq": 440,
+     "ts": 1798588806900,
+     "domain": "rf",
+     "stage": "zigbee",
+     "device": "vibration-front",
+     "zone": "hall",
+     "db": 1.1428571428571428,
+     "count": 1,
+     "summary": {
+      "tr": "Zigbee sinyal kalitesi çöktü: 154 → 39",
+      "en": "Zigbee link quality collapsed: 154 → 39"
+     }
+    },
+    {
+     "event_id": 436,
+     "ledger_seq": 441,
+     "ts": 1798588808600,
+     "domain": "rf",
+     "stage": "zigbee",
+     "device": "window-kitchen",
+     "zone": "kitchen",
+     "db": 1.1428571428571428,
+     "count": 1,
+     "summary": {
+      "tr": "Zigbee sinyal kalitesi çöktü: 135 → 30",
+      "en": "Zigbee link quality collapsed: 135 → 30"
+     }
+    },
+    {
+     "event_id": 437,
+     "ledger_seq": 442,
+     "ts": 1798588808600,
+     "domain": "rf",
+     "stage": "zigbee",
+     "device": null,
+     "zone": null,
+     "db": 9.142857142857142,
+     "count": 1,
+     "summary": {
+      "tr": "2,4 GHz sinyal boğma belirtisi: 6/12 düğüm, ortalama 104 LQI kayıp",
+      "en": "2.4 GHz jamming pattern: 6/12 nodes, mean loss 104 LQI"
+     }
+    },
+    {
+     "event_id": 438,
+     "ledger_seq": 443,
+     "ts": 1798588810300,
+     "domain": "rf",
+     "stage": "zigbee",
+     "device": "window-kids",
+     "zone": "kids",
+     "db": 1.1428571428571428,
+     "count": 1,
+     "summary": {
+      "tr": "Zigbee sinyal kalitesi çöktü: 146 → 42",
+      "en": "Zigbee link quality collapsed: 146 → 42"
+     }
+    },
+    {
+     "event_id": 439,
+     "ledger_seq": 444,
+     "ts": 1798588812000,
+     "domain": "rf",
+     "stage": "zigbee",
+     "device": "lock-front",
+     "zone": "hall",
+     "db": 1.1428571428571428,
+     "count": 1,
+     "summary": {
+      "tr": "Zigbee sinyal kalitesi çöktü: 155 → 24",
+      "en": "Zigbee link quality collapsed: 155 → 24"
+     }
+    },
+    {
+     "event_id": 440,
+     "ledger_seq": 445,
+     "ts": 1798588818598,
+     "domain": "rf",
+     "stage": "wifi",
+     "device": null,
+     "zone": null,
+     "db": 16,
+     "count": 1,
+     "summary": {
+      "tr": "Wi-Fi deauth fırtınası: 0.6 sn içinde 24 çerçeve",
+      "en": "Wi-Fi deauth storm: 24 frames in 0.6 s"
+     }
+    }
+   ],
+   "context": [
+    {
+     "label": {
+      "tr": "Gece saatleri",
+      "en": "Night hours"
+     },
+     "db": 4
+    }
+   ],
+   "attack": [
+    "T1498"
+   ],
+   "actions": [
+    {
+     "request": {
+      "id": "act-000001",
+      "at": 1798588820800,
+      "kind": {
+       "type": "capture_clip"
+      },
+      "target": null,
+      "incident": "KB-000001",
+      "ttl_s": null,
+      "auto": true,
+      "by": "kale",
+      "reason": {
+       "tr": "RF kuşatması: giriş öncesi hazırlık",
+       "en": "RF siege: preparation for entry"
+      }
+     },
+     "status": {
+      "state": "applied",
+      "driver": "recorder",
+      "expires_at": null
+     },
+     "at": 1798588834200,
+     "detail": [
+      "recording cam-door",
+      "recording cam-garden",
+      "clip 3baf9e2382f177a2 (cam-garden, 41 frames)",
+      "clip d8790e0d759241b3 (cam-door, 101 frames)"
+     ]
+    },
+    {
+     "request": {
+      "id": "act-000002",
+      "at": 1798588820800,
+      "kind": {
+       "type": "lock_doors"
+      },
+      "target": null,
+      "incident": "KB-000001",
+      "ttl_s": null,
+      "auto": true,
+      "by": "kale",
+      "reason": {
+       "tr": "RF kuşatması: giriş öncesi hazırlık",
+       "en": "RF siege: preparation for entry"
+      }
+     },
+     "status": {
+      "state": "applied",
+      "driver": "actuator",
+      "expires_at": null
+     },
+     "at": 1798588820800,
+     "detail": [
+      "PUBLISH zigbee2mqtt/Kapı Kilidi/set {\"state\":\"LOCK\"}"
+     ]
+    },
+    {
+     "request": {
+      "id": "act-000003",
+      "at": 1798588820800,
+      "kind": {
+       "type": "notify"
+      },
+      "target": null,
+      "incident": "KB-000001",
+      "ttl_s": null,
+      "auto": true,
+      "by": "kale",
+      "reason": {
+       "tr": "RF kuşatması: giriş öncesi hazırlık",
+       "en": "RF siege: preparation for entry"
+      }
+     },
+     "status": {
+      "state": "applied",
+      "driver": "dashboard",
+      "expires_at": null
+     },
+     "at": 1798588820800
+    }
+   ],
+   "break_glass": false,
+   "merged_into": "KB-000002",
+   "absorbed": []
+  },
+  {
+   "id": "KB-000002",
+   "rule": "KC-001",
+   "title": {
+    "tr": "Koordineli fiziksel-siber izinsiz giriş",
+    "en": "Coordinated cyber-physical intrusion"
+   },
+   "why": {
+    "tr": "Çevre sensörleri kör edildi, kamera susturuldu ve ardından bir giriş noktası zorlandı. Bu üçünün kısa sürede bir araya gelmesi rastlantıyla açıklanamaz.",
+    "en": "Perimeter sensors were blinded, a camera was silenced and an entry point was then breached. All three within minutes is not a coincidence."
+   },
+   "severity": "critical",
+   "status": "open",
+   "scope": {
+    "type": "site"
+   },
+   "opened_at": 1798588841100,
+   "updated_at": 1798588869000,
+   "closed_at": null,
+   "prior_db": -40,
+   "score_db": 42,
+   "confidence": 0.9999369082463725,
+   "stages": [
+    {
+     "id": "rf_suppression",
+     "label": {
+      "tr": "RF bastırma",
+      "en": "RF suppression"
+     },
+     "required": true,
+     "satisfied": true,
+     "db": 30
+    },
+    {
+     "id": "eyes_blinded",
+     "label": {
+      "tr": "Kameranın körleştirilmesi",
+      "en": "Camera blinded"
+     },
+     "required": true,
+     "satisfied": true,
+     "db": 12
+    },
+    {
+     "id": "breach",
+     "label": {
+      "tr": "Fiziksel ihlal",
+      "en": "Physical breach"
+     },
+     "required": true,
+     "satisfied": true,
+     "db": 34
+    }
+   ],
+   "evidence": [
+    {
+     "event_id": 431,
+     "ledger_seq": 436,
+     "ts": 1798588801800,
+     "domain": "rf",
+     "stage": "rf_suppression",
+     "device": "door-front",
+     "zone": "hall",
+     "db": 2.2727272727272725,
+     "count": 1,
+     "summary": {
+      "tr": "Zigbee sinyal kalitesi çöktü: 152 → 54",
+      "en": "Zigbee link quality collapsed: 152 → 54"
+     }
+    },
+    {
+     "event_id": 433,
+     "ledger_seq": 438,
+     "ts": 1798588803500,
+     "domain": "rf",
+     "stage": "rf_suppression",
+     "device": "window-living",
+     "zone": "living",
+     "db": 2.2727272727272725,
+     "count": 1,
+     "summary": {
+      "tr": "Zigbee sinyal kalitesi çöktü: 128 → 45",
+      "en": "Zigbee link quality collapsed: 128 → 45"
+     }
+    },
+    {
+     "event_id": 434,
+     "ledger_seq": 439,
+     "ts": 1798588803818,
+     "domain": "rf",
+     "stage": "rf_suppression",
+     "device": "door-patio",
+     "zone": "living",
+     "db": 2.2727272727272725,
+     "count": 1,
+     "summary": {
+      "tr": "Zigbee sinyal kalitesi çöktü: 125 → 43",
+      "en": "Zigbee link quality collapsed: 125 → 43"
+     }
+    },
+    {
+     "event_id": 435,
+     "ledger_seq": 440,
+     "ts": 1798588806900,
+     "domain": "rf",
+     "stage": "rf_suppression",
+     "device": "vibration-front",
+     "zone": "hall",
+     "db": 2.2727272727272725,
+     "count": 1,
+     "summary": {
+      "tr": "Zigbee sinyal kalitesi çöktü: 154 → 39",
+      "en": "Zigbee link quality collapsed: 154 → 39"
+     }
+    },
+    {
+     "event_id": 436,
+     "ledger_seq": 441,
+     "ts": 1798588808600,
+     "domain": "rf",
+     "stage": "rf_suppression",
+     "device": "window-kitchen",
+     "zone": "kitchen",
+     "db": 2.2727272727272725,
+     "count": 1,
+     "summary": {
+      "tr": "Zigbee sinyal kalitesi çöktü: 135 → 30",
+      "en": "Zigbee link quality collapsed: 135 → 30"
+     }
+    },
+    {
+     "event_id": 437,
+     "ledger_seq": 442,
+     "ts": 1798588808600,
+     "domain": "rf",
+     "stage": "rf_suppression",
+     "device": null,
+     "zone": null,
+     "db": 5.454545454545454,
+     "count": 1,
+     "summary": {
+      "tr": "2,4 GHz sinyal boğma belirtisi: 6/12 düğüm, ortalama 104 LQI kayıp",
+      "en": "2.4 GHz jamming pattern: 6/12 nodes, mean loss 104 LQI"
+     }
+    },
+    {
+     "event_id": 438,
+     "ledger_seq": 443,
+     "ts": 1798588810300,
+     "domain": "rf",
+     "stage": "rf_suppression",
+     "device": "window-kids",
+     "zone": "kids",
+     "db": 2.2727272727272725,
+     "count": 1,
+     "summary": {
+      "tr": "Zigbee sinyal kalitesi çöktü: 146 → 42",
+      "en": "Zigbee link quality collapsed: 146 → 42"
+     }
+    },
+    {
+     "event_id": 439,
+     "ledger_seq": 444,
+     "ts": 1798588812000,
+     "domain": "rf",
+     "stage": "rf_suppression",
+     "device": "lock-front",
+     "zone": "hall",
+     "db": 2.2727272727272725,
+     "count": 1,
+     "summary": {
+      "tr": "Zigbee sinyal kalitesi çöktü: 155 → 24",
+      "en": "Zigbee link quality collapsed: 155 → 24"
+     }
+    },
+    {
+     "event_id": 440,
+     "ledger_seq": 445,
+     "ts": 1798588818598,
+     "domain": "rf",
+     "stage": "rf_suppression",
+     "device": null,
+     "zone": null,
+     "db": 6.363636363636363,
+     "count": 1,
+     "summary": {
+      "tr": "Wi-Fi deauth fırtınası: 0.6 sn içinde 24 çerçeve",
+      "en": "Wi-Fi deauth storm: 24 frames in 0.6 s"
+     }
+    },
+    {
+     "event_id": 443,
+     "ledger_seq": 456,
+     "ts": 1798588825700,
+     "domain": "physical",
+     "stage": "eyes_blinded",
+     "device": "cam-garden",
+     "zone": "garden",
+     "db": 12,
+     "count": 1,
+     "summary": {
+      "tr": "Kamera akışı koptu: Wi-Fi bağlantısı düştü",
+      "en": "Camera stream lost: Wi-Fi link lost"
+     }
+    },
+    {
+     "event_id": 447,
+     "ledger_seq": 465,
+     "ts": 1798588839000,
+     "domain": "physical",
+     "stage": "breach",
+     "device": "cam-door",
+     "zone": "porch",
+     "db": 8.030844277225734,
+     "count": 1,
+     "summary": {
+      "tr": "Kamera: kapı zorlanıyor (%93)",
+      "en": "Camera: door being forced (93%)"
+     }
+    },
+    {
+     "event_id": 449,
+     "ledger_seq": 479,
+     "ts": 1798588844000,
+     "domain": "physical",
+     "stage": "breach",
+     "device": "vibration-front",
+     "zone": "hall",
+     "db": 4.3382148991071805,
+     "count": 5,
+     "summary": {
+      "tr": "Titreşim (şiddet %83)",
+      "en": "Vibration (intensity 83%)"
+     }
+    },
+    {
+     "event_id": 453,
+     "ledger_seq": 488,
+     "ts": 1798588860316,
+     "domain": "rf",
+     "stage": "rf_suppression",
+     "device": "window-bedroom",
+     "zone": "bedroom",
+     "db": 2.2727272727272725,
+     "count": 1,
+     "summary": {
+      "tr": "Zigbee sinyal kalitesi çöktü: 177 → 31",
+      "en": "Zigbee link quality collapsed: 177 → 31"
+     }
+    },
+    {
+     "event_id": 455,
+     "ledger_seq": 491,
+     "ts": 1798588866000,
+     "domain": "physical",
+     "stage": "breach",
+     "device": "mic-hall",
+     "zone": "hall",
+     "db": 6.01336718688124,
+     "count": 1,
+     "summary": {
+      "tr": "Sert darbe sesi (%99)",
+      "en": "Heavy impact sound (99%)"
+     }
+    },
+    {
+     "event_id": 456,
+     "ledger_seq": 493,
+     "ts": 1798588867500,
+     "domain": "physical",
+     "stage": "breach",
+     "device": "lock-front",
+     "zone": "hall",
+     "db": 10.411715757857232,
+     "count": 1,
+     "summary": {
+      "tr": "Kilit zorlandı",
+      "en": "Lock forced"
+     }
+    },
+    {
+     "event_id": 457,
+     "ledger_seq": 495,
+     "ts": 1798588869000,
+     "domain": "physical",
+     "stage": "breach",
+     "device": "door-front",
+     "zone": "hall",
+     "db": 5.205857878928616,
+     "count": 1,
+     "summary": {
+      "tr": "Açıldı",
+      "en": "Opened"
+     }
+    }
+   ],
+   "context": [
+    {
+     "label": {
+      "tr": "Gece saatleri",
+      "en": "Night hours"
+     },
+     "db": 6
+    }
+   ],
+   "attack": [
+    "T1498",
+    "T1562",
+    "T1200"
+   ],
+   "actions": [
+    {
+     "request": {
+      "id": "act-000004",
+      "at": 1798588841100,
+      "kind": {
+       "type": "capture_clip"
+      },
+      "target": null,
+      "incident": "KB-000002",
+      "ttl_s": null,
+      "auto": true,
+      "by": "kale",
+      "reason": {
+       "tr": "Koordineli fiziksel-siber izinsiz giriş",
+       "en": "Coordinated cyber-physical intrusion"
+      }
+     },
+     "status": {
+      "state": "applied",
+      "driver": "recorder",
+      "expires_at": null
+     },
+     "at": 1798588854000,
+     "detail": [
+      "recording cam-door",
+      "recording cam-garden",
+      "clip d9a5ac5a3f03fbf6 (cam-garden, 41 frames)",
+      "clip f98e457072b740dd (cam-door, 101 frames)"
+     ]
+    },
+    {
+     "request": {
+      "id": "act-000007",
+      "at": 1798588841100,
+      "kind": {
+       "type": "isolate_unknown"
+      },
+      "target": null,
+      "incident": "KB-000002",
+      "ttl_s": 1800,
+      "auto": true,
+      "by": "kale",
+      "reason": {
+       "tr": "Koordineli fiziksel-siber izinsiz giriş",
+       "en": "Coordinated cyber-physical intrusion"
+      }
+     },
+     "status": {
+      "state": "applied",
+      "driver": "digital-twin",
+      "expires_at": 1798590641100
+     },
+     "at": 1798588841100,
+     "detail": [
+      "[twin] nft add element inet kale quarantine_mac { 06:5e:11:90:22:07 }",
+      "[twin] nft delete element inet kale quarantine_mac { 06:5e:11:90:22:07 }",
+      "[twin] nft add element inet kale quarantine_mac { 06:5e:11:90:22:07 timeout 1800s }",
+      "[twin] nft add element inet kale quarantine_mac { 0a:66:13:37:00:01 }",
+      "[twin] nft delete element inet kale quarantine_mac { 0a:66:13:37:00:01 }",
+      "[twin] nft add element inet kale quarantine_mac { 0a:66:13:37:00:01 timeout 1800s }",
+      "[twin] nft add element inet kale quarantine_ip4 { 192.168.1.120 }",
+      "[twin] nft delete element inet kale quarantine_ip4 { 192.168.1.120 }",
+      "[twin] nft add element inet kale quarantine_ip4 { 192.168.1.120 timeout 1800s }",
+      "[twin] nft add element inet kale quarantine_ip4 { 192.168.1.166 }",
+      "[twin] nft delete element inet kale quarantine_ip4 { 192.168.1.166 }",
+      "[twin] nft add element inet kale quarantine_ip4 { 192.168.1.166 timeout 1800s }"
+     ]
+    },
+    {
+     "request": {
+      "id": "act-000005",
+      "at": 1798588841100,
+      "kind": {
+       "type": "lock_doors"
+      },
+      "target": null,
+      "incident": "KB-000002",
+      "ttl_s": null,
+      "auto": true,
+      "by": "kale",
+      "reason": {
+       "tr": "Koordineli fiziksel-siber izinsiz giriş",
+       "en": "Coordinated cyber-physical intrusion"
+      }
+     },
+     "status": {
+      "state": "applied",
+      "driver": "actuator",
+      "expires_at": null
+     },
+     "at": 1798588841100,
+     "detail": [
+      "PUBLISH zigbee2mqtt/Kapı Kilidi/set {\"state\":\"LOCK\"}"
+     ]
+    },
+    {
+     "request": {
+      "id": "act-000006",
+      "at": 1798588841100,
+      "kind": {
+       "type": "sound_siren"
+      },
+      "target": null,
+      "incident": "KB-000002",
+      "ttl_s": null,
+      "auto": true,
+      "by": "kale",
+      "reason": {
+       "tr": "Koordineli fiziksel-siber izinsiz giriş",
+       "en": "Coordinated cyber-physical intrusion"
+      }
+     },
+     "status": {
+      "state": "applied",
+      "driver": "actuator",
+      "expires_at": null
+     },
+     "at": 1798588841100,
+     "detail": [
+      "PUBLISH zigbee2mqtt/Siren/set {\"warning\":{\"mode\":\"burglar\"}}"
+     ]
+    },
+    {
+     "request": {
+      "id": "act-000008",
+      "at": 1798588841100,
+      "kind": {
+       "type": "notify"
+      },
+      "target": null,
+      "incident": "KB-000002",
+      "ttl_s": null,
+      "auto": true,
+      "by": "kale",
+      "reason": {
+       "tr": "Koordineli fiziksel-siber izinsiz giriş",
+       "en": "Coordinated cyber-physical intrusion"
+      }
+     },
+     "status": {
+      "state": "applied",
+      "driver": "dashboard",
+      "expires_at": null
+     },
+     "at": 1798588841100
+    }
+   ],
+   "break_glass": true,
+   "merged_into": null,
+   "absorbed": [
+    "KB-000001"
+   ]
+  }
+ ],
+ "mode": "home",
+ "shield": "auto",
+ "shield_active": true,
+ "glass_broken": true,
+ "residents_home": [
+  "Ada",
+  "Deniz"
+ ],
+ "maintenance_until": null,
+ "devices": [
+  {
+   "id": "ap",
+   "name": {
+    "tr": "Erişim Noktası",
+    "en": "Access Point"
+   },
+   "class": "access_point",
+   "trust": "admin",
+   "zone": "hall",
+   "mac": "a0:b1:c2:4b:41:01",
+   "ip": "192.168.1.2",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 752,
+    "y": 368
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {},
+   "dna": null
+  },
+  {
+   "id": "cam-door",
+   "name": {
+    "tr": "Kapı Kamerası",
+    "en": "Door Camera"
+   },
+   "class": "ip_camera",
+   "trust": "trusted",
+   "zone": "porch",
+   "mac": "a0:b1:c2:4b:41:09",
+   "ip": "192.168.1.41",
+   "aliases": [
+    "event.kapi_zili"
+   ],
+   "vendor": null,
+   "perimeter": true,
+   "position": {
+    "x": 838,
+    "y": 628
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": false,
+   "state": {
+    "last_event": 1798588839000,
+    "last_alert": 1798588839000
+   },
+   "dna": [
+    "active",
+    1
+   ]
+  },
+  {
+   "id": "cam-garden",
+   "name": {
+    "tr": "Bahçe Kamerası",
+    "en": "Garden Camera"
+   },
+   "class": "ip_camera",
+   "trust": "trusted",
+   "zone": "garden",
+   "mac": "a0:b1:c2:4b:41:0a",
+   "ip": "192.168.1.42",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": true,
+   "position": {
+    "x": 274,
+    "y": 120
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": false,
+   "state": {
+    "online": true,
+    "last_event": 1798588927000
+   },
+   "dna": [
+    "active",
+    1
+   ]
+  },
+  {
+   "id": "cam-living",
+   "name": {
+    "tr": "Salon Kamerası",
+    "en": "Living Room Camera"
+   },
+   "class": "ip_camera",
+   "trust": "trusted",
+   "zone": "living",
+   "mac": "a0:b1:c2:4b:41:0b",
+   "ip": "192.168.1.43",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 330,
+    "y": 362
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {},
+   "dna": [
+    "active",
+    1
+   ]
+  },
+  {
+   "id": "cam-nursery",
+   "name": {
+    "tr": "Bebek Monitörü",
+    "en": "Baby Monitor"
+   },
+   "class": "ip_camera",
+   "trust": "trusted",
+   "zone": "kids",
+   "mac": "a0:b1:c2:4b:41:0c",
+   "ip": "192.168.1.44",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 1088,
+    "y": 362
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {},
+   "dna": [
+    "active",
+    1
+   ]
+  },
+  {
+   "id": "door-front",
+   "name": {
+    "tr": "Giriş Kapısı",
+    "en": "Front Door"
+   },
+   "class": "contact_sensor",
+   "trust": "trusted",
+   "zone": "hall",
+   "mac": null,
+   "ip": null,
+   "aliases": [
+    "Giriş Kapısı"
+   ],
+   "vendor": null,
+   "perimeter": true,
+   "position": {
+    "x": 750,
+    "y": 600
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {
+    "open": false,
+    "last_event": 1798588925000
+   },
+   "dna": null
+  },
+  {
+   "id": "door-patio",
+   "name": {
+    "tr": "Bahçe Kapısı",
+    "en": "Patio Door"
+   },
+   "class": "contact_sensor",
+   "trust": "trusted",
+   "zone": "living",
+   "mac": null,
+   "ip": null,
+   "aliases": [
+    "Bahçe Kapısı"
+   ],
+   "vendor": null,
+   "perimeter": true,
+   "position": {
+    "x": 300,
+    "y": 470
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {
+    "open": false,
+    "last_event": 1798588803818
+   },
+   "dna": null
+  },
+  {
+   "id": "gateway",
+   "name": {
+    "tr": "Ağ Geçidi",
+    "en": "Gateway"
+   },
+   "class": "router",
+   "trust": "admin",
+   "zone": "office",
+   "mac": "a0:b1:c2:4b:41:00",
+   "ip": "192.168.1.1",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 790,
+    "y": 112
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {},
+   "dna": null
+  },
+  {
+   "id": "hub",
+   "name": {
+    "tr": "Zigbee Koordinatörü",
+    "en": "Zigbee Coordinator"
+   },
+   "class": "hub",
+   "trust": "trusted",
+   "zone": "office",
+   "mac": "a0:b1:c2:4b:41:04",
+   "ip": "192.168.1.11",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 790,
+    "y": 214
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {},
+   "dna": null
+  },
+  {
+   "id": "kale",
+   "name": {
+    "tr": "KALE Sunucusu",
+    "en": "KALE Server"
+   },
+   "class": "server",
+   "trust": "admin",
+   "zone": "office",
+   "mac": "a0:b1:c2:4b:41:02",
+   "ip": "192.168.1.5",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 700,
+    "y": 112
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {},
+   "dna": null
+  },
+  {
+   "id": "laptop",
+   "name": {
+    "tr": "Çalışma Bilgisayarı",
+    "en": "Work Laptop"
+   },
+   "class": "laptop",
+   "trust": "admin",
+   "zone": "office",
+   "mac": "a0:b1:c2:4b:41:05",
+   "ip": "192.168.1.21",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 690,
+    "y": 262
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {},
+   "dna": [
+    "active",
+    1
+   ]
+  },
+  {
+   "id": "lock-front",
+   "name": {
+    "tr": "Kapı Kilidi",
+    "en": "Door Lock"
+   },
+   "class": "smart_lock",
+   "trust": "trusted",
+   "zone": "hall",
+   "mac": null,
+   "ip": null,
+   "aliases": [
+    "Kapı Kilidi"
+   ],
+   "vendor": null,
+   "perimeter": true,
+   "position": {
+    "x": 792,
+    "y": 578
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {
+    "lock": "locked",
+    "last_event": 1798588958464,
+    "last_alert": 1798588867500
+   },
+   "dna": null
+  },
+  {
+   "id": "mac-065e11902207",
+   "name": {
+    "tr": "misafir-telefonu",
+    "en": "misafir-telefonu"
+   },
+   "class": "unknown",
+   "trust": "unknown",
+   "zone": null,
+   "mac": "06:5e:11:90:22:07",
+   "ip": "192.168.1.120",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": false,
+   "position": null,
+   "owner": null,
+   "first_seen": 1798558532550,
+   "indoor": false,
+   "state": {
+    "last_event": 1798558532550
+   },
+   "dna": [
+    "active",
+    1
+   ]
+  },
+  {
+   "id": "mac-0a6613370001",
+   "name": {
+    "tr": "DESKTOP-7Q2F",
+    "en": "DESKTOP-7Q2F"
+   },
+   "class": "unknown",
+   "trust": "unknown",
+   "zone": null,
+   "mac": "0a:66:13:37:00:01",
+   "ip": "192.168.1.166",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": false,
+   "position": null,
+   "owner": null,
+   "first_seen": 1798588730000,
+   "indoor": false,
+   "state": {
+    "last_event": 1798588730000
+   },
+   "dna": null
+  },
+  {
+   "id": "mic-hall",
+   "name": {
+    "tr": "Akustik Sensör",
+    "en": "Acoustic Sensor"
+   },
+   "class": "microphone",
+   "trust": "trusted",
+   "zone": "hall",
+   "mac": "a0:b1:c2:4b:41:15",
+   "ip": "192.168.1.64",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 690,
+    "y": 540
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {
+    "last_event": 1798588866000,
+    "last_alert": 1798588866000
+   },
+   "dna": null
+  },
+  {
+   "id": "motion-hall",
+   "name": {
+    "tr": "Hol Hareket Sensörü",
+    "en": "Hall Motion Sensor"
+   },
+   "class": "motion_sensor",
+   "trust": "trusted",
+   "zone": "hall",
+   "mac": null,
+   "ip": null,
+   "aliases": [
+    "Hol Hareket Sensörü"
+   ],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 838,
+    "y": 350
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {
+    "motion": false,
+    "last_event": 1798588913000
+   },
+   "dna": null
+  },
+  {
+   "id": "motion-kitchen",
+   "name": {
+    "tr": "Mutfak Hareket Sensörü",
+    "en": "Kitchen Motion Sensor"
+   },
+   "class": "motion_sensor",
+   "trust": "trusted",
+   "zone": "kitchen",
+   "mac": null,
+   "ip": null,
+   "aliases": [
+    "Mutfak Hareket Sensörü"
+   ],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 540,
+    "y": 310
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {
+    "motion": false,
+    "last_event": 1798588830827
+   },
+   "dna": null
+  },
+  {
+   "id": "motion-living",
+   "name": {
+    "tr": "Salon Hareket Sensörü",
+    "en": "Living Room Motion Sensor"
+   },
+   "class": "motion_sensor",
+   "trust": "trusted",
+   "zone": "living",
+   "mac": null,
+   "ip": null,
+   "aliases": [
+    "Salon Hareket Sensörü"
+   ],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 620,
+    "y": 350
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {
+    "motion": false,
+    "last_event": 1798588828363
+   },
+   "dna": null
+  },
+  {
+   "id": "nas",
+   "name": {
+    "tr": "NAS",
+    "en": "NAS"
+   },
+   "class": "nas",
+   "trust": "trusted",
+   "zone": "office",
+   "mac": "a0:b1:c2:4b:41:03",
+   "ip": "192.168.1.10",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 606,
+    "y": 112
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {},
+   "dna": [
+    "learning",
+    0.8041666666666667
+   ]
+  },
+  {
+   "id": "phone-ada",
+   "name": {
+    "tr": "Ada'nın Telefonu",
+    "en": "Ada's Phone"
+   },
+   "class": "phone",
+   "trust": "trusted",
+   "zone": "bedroom",
+   "mac": "a0:b1:c2:4b:41:07",
+   "ip": "192.168.1.32",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 960,
+    "y": 210
+   },
+   "owner": "Ada",
+   "first_seen": null,
+   "indoor": true,
+   "state": {
+    "last_event": 1798570416351
+   },
+   "dna": [
+    "active",
+    1
+   ]
+  },
+  {
+   "id": "phone-deniz",
+   "name": {
+    "tr": "Deniz'in Telefonu",
+    "en": "Deniz's Phone"
+   },
+   "class": "phone",
+   "trust": "admin",
+   "zone": "living",
+   "mac": "a0:b1:c2:4b:41:06",
+   "ip": "192.168.1.31",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 520,
+    "y": 470
+   },
+   "owner": "Deniz",
+   "first_seen": null,
+   "indoor": true,
+   "state": {
+    "last_event": 1798569710096
+   },
+   "dna": [
+    "active",
+    1
+   ]
+  },
+  {
+   "id": "plug-coffee",
+   "name": {
+    "tr": "Kahve Makinesi Prizi",
+    "en": "Coffee Machine Plug"
+   },
+   "class": "smart_plug",
+   "trust": "trusted",
+   "zone": "kitchen",
+   "mac": "a0:b1:c2:4b:41:12",
+   "ip": "192.168.1.61",
+   "aliases": [
+    "plug-coffee"
+   ],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 512,
+    "y": 104
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {
+    "on": false,
+    "last_event": 1798518375890
+   },
+   "dna": [
+    "active",
+    1
+   ]
+  },
+  {
+   "id": "plug-lamp",
+   "name": {
+    "tr": "Salon Lambası Prizi",
+    "en": "Living Room Lamp Plug"
+   },
+   "class": "smart_plug",
+   "trust": "trusted",
+   "zone": "living",
+   "mac": "a0:b1:c2:4b:41:13",
+   "ip": "192.168.1.62",
+   "aliases": [
+    "plug-lamp"
+   ],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 334,
+    "y": 566
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {
+    "on": false,
+    "last_event": 1798575234728
+   },
+   "dna": [
+    "active",
+    1
+   ]
+  },
+  {
+   "id": "printer",
+   "name": {
+    "tr": "Yazıcı",
+    "en": "Printer"
+   },
+   "class": "printer",
+   "trust": "trusted",
+   "zone": "office",
+   "mac": "a0:b1:c2:4b:41:11",
+   "ip": "192.168.1.55",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 592,
+    "y": 298
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {},
+   "dna": [
+    "learning",
+    0.7666666666666667
+   ]
+  },
+  {
+   "id": "rf-scout",
+   "name": {
+    "tr": "RF Gözcüsü",
+    "en": "RF Scout"
+   },
+   "class": "rf_scanner",
+   "trust": "trusted",
+   "zone": "hall",
+   "mac": "a0:b1:c2:4b:41:14",
+   "ip": "192.168.1.63",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 830,
+    "y": 470
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {},
+   "dna": null
+  },
+  {
+   "id": "siren",
+   "name": {
+    "tr": "Siren",
+    "en": "Siren"
+   },
+   "class": "siren",
+   "trust": "trusted",
+   "zone": "hall",
+   "mac": null,
+   "ip": null,
+   "aliases": [
+    "Siren"
+   ],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 662,
+    "y": 350
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {
+    "last_event": 1798588803308
+   },
+   "dna": null
+  },
+  {
+   "id": "speaker",
+   "name": {
+    "tr": "Akıllı Hoparlör",
+    "en": "Smart Speaker"
+   },
+   "class": "smart_speaker",
+   "trust": "trusted",
+   "zone": "kitchen",
+   "mac": "a0:b1:c2:4b:41:0e",
+   "ip": "192.168.1.52",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 338,
+    "y": 104
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {},
+   "dna": [
+    "active",
+    1
+   ]
+  },
+  {
+   "id": "tablet",
+   "name": {
+    "tr": "Çocuk Tableti",
+    "en": "Kids' Tablet"
+   },
+   "class": "tablet",
+   "trust": "trusted",
+   "zone": "kids",
+   "mac": "a0:b1:c2:4b:41:08",
+   "ip": "192.168.1.33",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 960,
+    "y": 530
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {},
+   "dna": [
+    "active",
+    1
+   ]
+  },
+  {
+   "id": "thermostat",
+   "name": {
+    "tr": "Termostat",
+    "en": "Thermostat"
+   },
+   "class": "thermostat",
+   "trust": "trusted",
+   "zone": "hall",
+   "mac": "a0:b1:c2:4b:41:0f",
+   "ip": "192.168.1.53",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 668,
+    "y": 462
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {},
+   "dna": [
+    "active",
+    1
+   ]
+  },
+  {
+   "id": "tv",
+   "name": {
+    "tr": "Akıllı TV",
+    "en": "Smart TV"
+   },
+   "class": "smart_tv",
+   "trust": "trusted",
+   "zone": "living",
+   "mac": "a0:b1:c2:4b:41:0d",
+   "ip": "192.168.1.51",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 520,
+    "y": 570
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {},
+   "dna": [
+    "active",
+    1
+   ]
+  },
+  {
+   "id": "vacuum",
+   "name": {
+    "tr": "Robot Süpürge",
+    "en": "Robot Vacuum"
+   },
+   "class": "vacuum",
+   "trust": "trusted",
+   "zone": "living",
+   "mac": "a0:b1:c2:4b:41:10",
+   "ip": "192.168.1.54",
+   "aliases": [],
+   "vendor": null,
+   "perimeter": false,
+   "position": {
+    "x": 606,
+    "y": 420
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {},
+   "dna": [
+    "active",
+    1
+   ]
+  },
+  {
+   "id": "vibration-front",
+   "name": {
+    "tr": "Kapı Titreşim Sensörü",
+    "en": "Door Vibration Sensor"
+   },
+   "class": "vibration_sensor",
+   "trust": "trusted",
+   "zone": "hall",
+   "mac": null,
+   "ip": null,
+   "aliases": [
+    "Kapı Titreşim Sensörü"
+   ],
+   "vendor": null,
+   "perimeter": true,
+   "position": {
+    "x": 716,
+    "y": 578
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {
+    "last_event": 1798588862000,
+    "last_alert": 1798588862000
+   },
+   "dna": null
+  },
+  {
+   "id": "window-bedroom",
+   "name": {
+    "tr": "Yatak Odası Penceresi",
+    "en": "Bedroom Window"
+   },
+   "class": "contact_sensor",
+   "trust": "trusted",
+   "zone": "bedroom",
+   "mac": null,
+   "ip": null,
+   "aliases": [
+    "Yatak Odası Penceresi"
+   ],
+   "vendor": null,
+   "perimeter": true,
+   "position": {
+    "x": 970,
+    "y": 70
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {
+    "open": false,
+    "last_event": 1798588860316
+   },
+   "dna": null
+  },
+  {
+   "id": "window-kids",
+   "name": {
+    "tr": "Çocuk Odası Penceresi",
+    "en": "Kids' Room Window"
+   },
+   "class": "contact_sensor",
+   "trust": "trusted",
+   "zone": "kids",
+   "mac": null,
+   "ip": null,
+   "aliases": [
+    "Çocuk Odası Penceresi"
+   ],
+   "vendor": null,
+   "perimeter": true,
+   "position": {
+    "x": 1120,
+    "y": 470
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {
+    "open": false,
+    "last_event": 1798588810300
+   },
+   "dna": null
+  },
+  {
+   "id": "window-kitchen",
+   "name": {
+    "tr": "Mutfak Penceresi",
+    "en": "Kitchen Window"
+   },
+   "class": "contact_sensor",
+   "trust": "trusted",
+   "zone": "kitchen",
+   "mac": null,
+   "ip": null,
+   "aliases": [
+    "Mutfak Penceresi"
+   ],
+   "vendor": null,
+   "perimeter": true,
+   "position": {
+    "x": 300,
+    "y": 214
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {
+    "open": false,
+    "last_event": 1798588808600
+   },
+   "dna": null
+  },
+  {
+   "id": "window-living",
+   "name": {
+    "tr": "Salon Penceresi",
+    "en": "Living Room Window"
+   },
+   "class": "contact_sensor",
+   "trust": "trusted",
+   "zone": "living",
+   "mac": null,
+   "ip": null,
+   "aliases": [
+    "Salon Penceresi"
+   ],
+   "vendor": null,
+   "perimeter": true,
+   "position": {
+    "x": 420,
+    "y": 600
+   },
+   "owner": null,
+   "first_seen": null,
+   "indoor": true,
+   "state": {
+    "open": false,
+    "last_event": 1798588803500
+   },
+   "dna": null
+  }
+ ],
+ "blocks": [
+  {
+   "id": "act-000007",
+   "kind": {
+    "type": "isolate_unknown"
+   },
+   "devices": [
+    "mac-065e11902207",
+    "mac-0a6613370001"
+   ],
+   "applied_at": 1798588841100,
+   "expires_at": 1798590641100,
+   "auto": true,
+   "by": "kale",
+   "driver": "digital-twin",
+   "incident": "KB-000002",
+   "stuck": false,
+   "reason": {
+    "tr": "Koordineli fiziksel-siber izinsiz giriş",
+    "en": "Coordinated cyber-physical intrusion"
+   }
+  }
+ ],
+ "trackers": [],
+ "now": 1798588971000,
+ "night": true,
+ "threat": "critical",
+ "states": {
+  "cam-door": {
+   "last_event": 1798588839000,
+   "last_alert": 1798588839000
+  },
+  "cam-garden": {
+   "online": true,
+   "last_event": 1798588927000
+  },
+  "door-front": {
+   "open": false,
+   "last_event": 1798588925000
+  },
+  "door-patio": {
+   "open": false,
+   "last_event": 1798588803818
+  },
+  "lock-front": {
+   "lock": "locked",
+   "last_event": 1798588958464,
+   "last_alert": 1798588867500
+  },
+  "mac-065e11902207": {
+   "last_event": 1798558532550
+  },
+  "mac-0a6613370001": {
+   "last_event": 1798588730000
+  },
+  "mic-hall": {
+   "last_event": 1798588866000,
+   "last_alert": 1798588866000
+  },
+  "motion-hall": {
+   "motion": false,
+   "last_event": 1798588913000
+  },
+  "motion-kitchen": {
+   "motion": false,
+   "last_event": 1798588830827
+  },
+  "motion-living": {
+   "motion": false,
+   "last_event": 1798588828363
+  },
+  "phone-ada": {
+   "last_event": 1798570416351
+  },
+  "phone-deniz": {
+   "last_event": 1798569710096
+  },
+  "plug-coffee": {
+   "on": false,
+   "last_event": 1798518375890
+  },
+  "plug-lamp": {
+   "on": false,
+   "last_event": 1798575234728
+  },
+  "siren": {
+   "last_event": 1798588803308
+  },
+  "vibration-front": {
+   "last_event": 1798588862000,
+   "last_alert": 1798588862000
+  },
+  "window-bedroom": {
+   "open": false,
+   "last_event": 1798588860316
+  },
+  "window-kids": {
+   "open": false,
+   "last_event": 1798588810300
+  },
+  "window-kitchen": {
+   "open": false,
+   "last_event": 1798588808600
+  },
+  "window-living": {
+   "open": false,
+   "last_event": 1798588803500
+  }
+ },
+ "flows": [
+  {
+   "device": "cam-nursery",
+   "peer": {
+    "type": "device",
+    "id": "kale"
+   },
+   "ip": "192.168.1.5",
+   "port": 41003,
+   "bps_out": 1610549,
+   "bps_in": 0,
+   "total_out": 49678282,
+   "total_in": 0,
+   "encrypted": false,
+   "flagged": false
+  },
+  {
+   "device": "cam-door",
+   "peer": {
+    "type": "device",
+    "id": "kale"
+   },
+   "ip": "192.168.1.5",
+   "port": 41000,
+   "bps_out": 1587037,
+   "bps_in": 0,
+   "total_out": 49380018,
+   "total_in": 0,
+   "encrypted": false,
+   "flagged": false
+  },
+  {
+   "device": "cam-living",
+   "peer": {
+    "type": "device",
+    "id": "kale"
+   },
+   "ip": "192.168.1.5",
+   "port": 41002,
+   "bps_out": 1571375,
+   "bps_in": 0,
+   "total_out": 49421060,
+   "total_in": 0,
+   "encrypted": false,
+   "flagged": false
+  },
+  {
+   "device": "cam-garden",
+   "peer": {
+    "type": "device",
+    "id": "kale"
+   },
+   "ip": "192.168.1.5",
+   "port": 41001,
+   "bps_out": 1565759,
+   "bps_in": 0,
+   "total_out": 27867260,
+   "total_in": 0,
+   "encrypted": false,
+   "flagged": false
+  },
+  {
+   "device": "cam-garden",
+   "peer": {
+    "type": "external",
+    "name": "lumacam.example"
+   },
+   "ip": "198.51.100.11",
+   "port": 443,
+   "bps_out": 1280,
+   "bps_in": 605,
+   "total_out": 2074052,
+   "total_in": 950380,
+   "encrypted": true,
+   "flagged": false
+  },
+  {
+   "device": "plug-coffee",
+   "peer": {
+    "type": "external",
+    "name": "voltbag.example"
+   },
+   "ip": "198.51.100.25",
+   "port": 8883,
+   "bps_out": 340,
+   "bps_in": 150,
+   "total_out": 742441,
+   "total_in": 354198,
+   "encrypted": true,
+   "flagged": false
+  },
+  {
+   "device": "gateway",
+   "peer": {
+    "type": "device",
+    "id": "plug-coffee"
+   },
+   "ip": "192.168.1.61",
+   "port": 49026,
+   "bps_out": 59,
+   "bps_in": 0,
+   "total_out": 34440,
+   "total_in": 0,
+   "encrypted": false,
+   "flagged": false
+  },
+  {
+   "device": "plug-coffee",
+   "peer": {
+    "type": "device",
+    "id": "gateway"
+   },
+   "ip": "192.168.1.1",
+   "port": 53,
+   "bps_out": 48,
+   "bps_in": 0,
+   "total_out": 27720,
+   "total_in": 0,
+   "encrypted": false,
+   "flagged": false
+  }
+ ],
+ "radio": [
+  {
+   "device": "door-front",
+   "lqi": 156,
+   "baseline": 151.81540856979268,
+   "degraded": false,
+   "lost": false,
+   "last_seen": 1798588925620
+  },
+  {
+   "device": "door-patio",
+   "lqi": 125,
+   "baseline": 124.98572933913398,
+   "degraded": false,
+   "lost": false,
+   "last_seen": 1798588945238
+  },
+  {
+   "device": "lock-front",
+   "lqi": 151,
+   "baseline": 154.72594434371956,
+   "degraded": false,
+   "lost": false,
+   "last_seen": 1798588958464
+  },
+  {
+   "device": "motion-hall",
+   "lqi": 24,
+   "baseline": 190.14552803388054,
+   "degraded": true,
+   "lost": false,
+   "last_seen": 1798588913000
+  },
+  {
+   "device": "motion-kitchen",
+   "lqi": 24,
+   "baseline": 170.84303690166666,
+   "degraded": true,
+   "lost": false,
+   "last_seen": 1798588907757
+  },
+  {
+   "device": "motion-living",
+   "lqi": 25,
+   "baseline": 178.84328547816332,
+   "degraded": true,
+   "lost": false,
+   "last_seen": 1798588911786
+  },
+  {
+   "device": "siren",
+   "lqi": 174,
+   "baseline": 182.7704730401555,
+   "degraded": false,
+   "lost": false,
+   "last_seen": 1798588960941
+  },
+  {
+   "device": "vibration-front",
+   "lqi": 23,
+   "baseline": 153.89418070508236,
+   "degraded": true,
+   "lost": false,
+   "last_seen": 1798588900478
+  },
+  {
+   "device": "window-bedroom",
+   "lqi": 166,
+   "baseline": 176.3401082916618,
+   "degraded": false,
+   "lost": false,
+   "last_seen": 1798588935605
+  },
+  {
+   "device": "window-kids",
+   "lqi": 145,
+   "baseline": 146.44507626429686,
+   "degraded": false,
+   "lost": false,
+   "last_seen": 1798588928259
+  },
+  {
+   "device": "window-kitchen",
+   "lqi": 130,
+   "baseline": 135.1732933745076,
+   "degraded": false,
+   "lost": false,
+   "last_seen": 1798588936630
+  },
+  {
+   "device": "window-living",
+   "lqi": 16,
+   "baseline": 128.0284776607661,
+   "degraded": true,
+   "lost": false,
+   "last_seen": 1798588908426
+  }
+ ],
+ "chains": [
+  {
+   "rule": "KC-001",
+   "title": {
+    "tr": "Koordineli fiziksel-siber izinsiz giriş",
+    "en": "Coordinated cyber-physical intrusion"
+   },
+   "scope": {
+    "type": "site"
+   },
+   "score_db": 42,
+   "fire_db": 10,
+   "fired": true,
+   "stages": [
+    {
+     "id": "rf_suppression",
+     "label": {
+      "tr": "RF bastırma",
+      "en": "RF suppression"
+     },
+     "required": true,
+     "satisfied": true,
+     "db": 30
+    },
+    {
+     "id": "eyes_blinded",
+     "label": {
+      "tr": "Kameranın körleştirilmesi",
+      "en": "Camera blinded"
+     },
+     "required": true,
+     "satisfied": true,
+     "db": 12
+    },
+    {
+     "id": "breach",
+     "label": {
+      "tr": "Fiziksel ihlal",
+      "en": "Physical breach"
+     },
+     "required": true,
+     "satisfied": true,
+     "db": 34
+    }
+   ]
+  },
+  {
+   "rule": "KC-009",
+   "title": {
+    "tr": "Zorla giriş",
+    "en": "Forced entry"
+   },
+   "scope": {
+    "type": "site"
+   },
+   "score_db": 24,
+   "fire_db": 10,
+   "fired": true,
+   "stages": [
+    {
+     "id": "force",
+     "label": {
+      "tr": "Zorlama",
+      "en": "Use of force"
+     },
+     "required": true,
+     "satisfied": true,
+     "db": 32
+    },
+    {
+     "id": "entry",
+     "label": {
+      "tr": "İçeri giriş",
+      "en": "Entry"
+     },
+     "required": true,
+     "satisfied": true,
+     "db": 16
+    }
+   ]
+  },
+  {
+   "rule": "KC-004",
+   "title": {
+    "tr": "RF kuşatması: giriş öncesi hazırlık",
+    "en": "RF siege: preparation for entry"
+   },
+   "scope": {
+    "type": "site"
+   },
+   "score_db": 18,
+   "fire_db": 10,
+   "fired": true,
+   "stages": [
+    {
+     "id": "zigbee",
+     "label": {
+      "tr": "Zigbee bastırma",
+      "en": "Zigbee suppression"
+     },
+     "required": true,
+     "satisfied": true,
+     "db": 24
+    },
+    {
+     "id": "wifi",
+     "label": {
+      "tr": "Wi-Fi bastırma",
+      "en": "Wi-Fi suppression"
+     },
+     "required": true,
+     "satisfied": true,
+     "db": 16
+    }
+   ]
+  },
+  {
+   "rule": "KC-010",
+   "title": {
+    "tr": "Sahte erişim noktası tuzağı",
+    "en": "Evil twin access point"
+   },
+   "scope": {
+    "type": "site"
+   },
+   "score_db": -6,
+   "fire_db": 10,
+   "fired": false,
+   "stages": [
+    {
+     "id": "impostor",
+     "label": {
+      "tr": "Taklit erişim noktası",
+      "en": "Impostor access point"
+     },
+     "required": true,
+     "satisfied": false,
+     "db": 0
+    },
+    {
+     "id": "eviction",
+     "label": {
+      "tr": "Ağdan düşürme",
+      "en": "Forced disconnection"
+     },
+     "required": true,
+     "satisfied": true,
+     "db": 14
+    }
+   ]
+  },
+  {
+   "rule": "KC-007",
+   "title": {
+    "tr": "Ağa sızan yabancı cihaz",
+    "en": "Hostile unknown device on the network"
+   },
+   "scope": {
+    "type": "device",
+    "id": "mac-0a6613370001"
+   },
+   "score_db": -8,
+   "fire_db": 10,
+   "fired": false,
+   "stages": [
+    {
+     "id": "newcomer",
+     "label": {
+      "tr": "Tanınmayan cihaz",
+      "en": "Unknown device"
+     },
+     "required": true,
+     "satisfied": true,
+     "db": 12
+    },
+    {
+     "id": "hostility",
+     "label": {
+      "tr": "Düşmanca davranış",
+      "en": "Hostile behaviour"
+     },
+     "required": true,
+     "satisfied": false,
+     "db": 0
+    }
+   ]
+  }
+ ],
+ "cameras": [
+  {
+   "device": "cam-door",
+   "online": true,
+   "disposition": "clear",
+   "people": 0,
+   "last_frame": 1798588971000
+  },
+  {
+   "device": "cam-garden",
+   "online": true,
+   "disposition": "clear",
+   "people": 0,
+   "last_frame": 1798588971000
+  },
+  {
+   "device": "cam-living",
+   "online": true,
+   "disposition": "clear",
+   "people": 0,
+   "last_frame": 1798588971000
+  },
+  {
+   "device": "cam-nursery",
+   "online": true,
+   "disposition": "clear",
+   "people": 0,
+   "last_frame": 1798588971000
+  }
+ ],
+ "siren_until": 1798589021100,
+ "ledger": {
+  "entries": 504,
+  "head": "7b869ea497650c544c819a57c4bc3c7b8f0e28c5bc59558d9242568854859aa9",
+  "public_key": "89d6ddbcb19ef3a3cf351c35323bc438b733a6ceb95563ce9e43a113e5509979"
+ },
+ "traffic": {
+  "frames": 126081,
+  "bytes": 2966912752,
+  "malformed": 0
+ }
+}
