@@ -180,7 +180,9 @@ Ollama kuruluysa `[vision.ollama]` ile bir görüntü modeli ikinci görüş ver
 
 ## 6. Müdahaleyi açma
 
-KALE `driver = "dry-run"` ile başlar: ne yapacağını gösterir, hiçbir şeyi engellemez. Panel bunu açıkça yazar.
+KALE `driver = "dry-run"` ile başlar: ne yapacağını gösterir, hiçbir şeyi değiştirmez. Bu bütün ev için geçerlidir: hiçbir cihaz engellenmez, hiçbir kapı kilitlenmez, siren çalmaz, bölümleri dolu olsa bile AdGuard Home ve Unbound'a dokunulmaz. Panel ve bildirimler bunun bir deneme olduğunu yazar.
+
+`driver = "none"` ağa dokunmaz ama kapıları kilitler ve sireni çalar.
 
 1. **En az bir hafta böyle çalıştırın.** Davranış DNA'sı bir cihazı en az 24 saat ve 240 dakikalık trafikten sonra tanımaya başlar.
 2. Yanlış alarm varsa panelden "Yanlış alarm" olarak kapatın; aynı zincir bir dahaki sefere daha güçlü kanıt ister.

@@ -2,7 +2,7 @@
 import { useHouse } from "../api/store.ts";
 import type { ActionRecord, Block } from "../api/types.ts";
 import { useLang } from "../i18n.ts";
-import { actionReason, actionText, deviceName } from "../lib/describe.ts";
+import { actionReason, actionText, deviceName, isRehearsal } from "../lib/describe.ts";
 import { useFormat } from "../lib/format.ts";
 import { useCommand } from "../lib/notices.ts";
 import { Section } from "./controls.tsx";
@@ -11,6 +11,7 @@ import { Glyph, type GlyphName } from "./icons.tsx";
 const MARK: Record<ActionRecord["status"]["state"], GlyphName> = {
   proposed: "pencil",
   applied: "check",
+  rehearsed: "pencil",
   denied: "close",
   failed: "close",
   rolled_back: "back",
@@ -28,7 +29,7 @@ export function ActionList({ records }: { records: ActionRecord[] }) {
     <ul className="actions">
       {records.map((record) => {
         const { request, status } = record;
-        const block = house.blocks.find((b) => b.id === request.id);
+        const block = house.blocks.find((b) => b.id === request.id && !isRehearsal(b));
         const target = deviceName(house, request.target, language);
         const reason = actionReason(record, language);
         return (
@@ -81,6 +82,7 @@ function BlockRow({ block }: { block: Block }) {
         <span className="meta">
           {names.length > 0 && <span>{actionText(block.kind, language)}</span>}
           <span>{t(block.auto ? "blocks.auto" : "blocks.manual")}</span>
+          {isRehearsal(block) && <span>{t("state.rehearsed")}</span>}
           <span>
             {block.stuck
               ? t("blocks.stuck")
@@ -94,7 +96,7 @@ function BlockRow({ block }: { block: Block }) {
         <button type="button" className="button" onClick={() => run({ type: "release", action: block.id })}>
           {t("blocks.release")}
         </button>
-        {block.expires_at && (
+        {block.expires_at && !isRehearsal(block) && (
           <button
             type="button"
             className="button button-quiet"

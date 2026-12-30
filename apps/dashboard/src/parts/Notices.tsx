@@ -28,6 +28,8 @@ export function Notices() {
         switch (status.state) {
           case "applied":
             return announce("good", what);
+          case "rehearsed":
+            return announce("good", t("toast.rehearsed", { what }));
           case "rolled_back":
             return announce("good", t("toast.released", { what }));
           case "skipped":

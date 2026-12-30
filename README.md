@@ -23,7 +23,7 @@ When all three happen within three minutes, it is a burglary. I wanted something
 
 KALE-BRAIN listens to raw network packets, Zigbee2MQTT, Home Assistant, cameras and Wi-Fi/Bluetooth frames. It adds up the evidence, tells you what it thinks is going on and why, and can react for a limited time: take unknown devices off the network, lock the doors, sound the siren. *Kale* is Turkish for castle.
 
-**Status:** 0.1.0, the first public release. Nearly all testing happened on a simulated house; it has only just started to watch a real network. So it starts in dry-run: it tells you what it would have done and changes nothing.
+**Status:** 0.1, the first public version. Nearly all testing happened on a simulated house; it has only just started to watch a real network. So it starts in dry-run: it tells you what it would have done and changes nothing.
 
 ## Try it
 

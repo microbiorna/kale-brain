@@ -489,19 +489,14 @@ async fn a_real_house_is_connected_and_remembered_across_a_restart() {
     broker.publish("kale/rf/ble", r#"{"address":"da:01:02:03:04:05","rssi":-55,"data":"1eff4c0012191000000000000000000000000000000000000000000000000000"}"#);
     kale.until("tracker", |s| s["trackers"][0]["kind"] == "find_my").await;
 
-    // Commands reach the house, and the firewall driver only pretends.
-    assert_eq!(
-        kale.command(json!({ "type": "enforce", "action": { "type": "lock_doors" } })).await,
-        StatusCode::NO_CONTENT
-    );
-    eventually("lock command", || {
-        broker
-            .received()
-            .iter()
-            .any(|(t, p)| t == "zigbee2mqtt/Kilit/set" && p == b"{\"state\":\"LOCK\"}")
-            .then_some(())
-    })
-    .await;
+    // Without a driver this is a trial: whatever is decided, no command reaches the house.
+    let lock_doors = json!({ "type": "enforce", "action": { "type": "lock_doors" } });
+    let locked = |broker: &Broker| {
+        let command =
+            |(t, p): &(String, Vec<u8>)| t == "zigbee2mqtt/Kilit/set" && p == b"{\"state\":\"LOCK\"}";
+        broker.received().iter().any(command)
+    };
+    assert_eq!(kale.command(lock_doors.clone()).await, StatusCode::NO_CONTENT);
     let cut =
         json!({ "type": "enforce", "action": { "type": "block_internet" }, "device": "tv", "ttl_s": 3600 });
     kale.command(cut).await;
@@ -510,6 +505,7 @@ async fn a_real_house_is_connected_and_remembered_across_a_restart() {
     kale.command(json!({ "type": "set_trust", "device": "tv", "trust": "unknown" })).await;
     let before = s["ledger"]["entries"].as_u64().unwrap();
     kale.service.stop().await.unwrap();
+    assert!(!locked(&broker), "a trial locks no door");
 
     let ledger = Command::new(env!("CARGO_BIN_EXE_kaled"))
         .args(["verify", "--data"])
@@ -522,7 +518,7 @@ async fn a_real_house_is_connected_and_remembered_across_a_restart() {
     assert!(kale.service.first_token.is_none(), "the token stays the same");
     kale.post("/api/session", json!({ "token": token })).await;
     let s = kale.snapshot().await;
-    assert_eq!(s["blocks"][0]["devices"], json!(["tv"]), "the block is still in force");
+    assert_eq!(s["blocks"][0]["devices"], json!(["tv"]), "the rehearsal goes on");
     assert_eq!(s["shield"], "off");
     assert_eq!(
         s["devices"].as_array().unwrap().iter().find(|d| d["id"] == "tv").unwrap()["trust"],
@@ -530,6 +526,15 @@ async fn a_real_house_is_connected_and_remembered_across_a_restart() {
     );
     assert!(has(&s, "contact", "door"), "the timeline is not empty");
     assert!(s["ledger"]["entries"].as_u64().unwrap() >= before);
+    kale.service.stop().await.unwrap();
+
+    // The trial is over. What was rehearsed is forgotten, and from now on commands do arrive.
+    let kale = start(dir.path(), &format!("{text}\n[enforcement]\ndriver = \"none\"\n"), LIVE).await;
+    kale.post("/api/session", json!({ "token": token })).await;
+    assert_eq!(kale.snapshot().await["blocks"], json!([]));
+    eventually("mqtt connection", || (broker.subscriptions().len() >= 6).then_some(())).await;
+    kale.command(lock_doors).await;
+    eventually("lock command", || locked(&broker).then_some(())).await;
     kale.service.stop().await.unwrap();
 }
 

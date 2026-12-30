@@ -1767,7 +1767,7 @@ dependencies = [
 
 [[package]]
 name = "kale-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "blake3",
  "ed25519-dalek",
@@ -1786,7 +1786,7 @@ dependencies = [
 
 [[package]]
 name = "kale-egress"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "axum",
  "reqwest",
@@ -1800,7 +1800,7 @@ dependencies = [
 
 [[package]]
 name = "kale-engine"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "bytes",
  "hex",
@@ -1817,7 +1817,7 @@ dependencies = [
 
 [[package]]
 name = "kale-net"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "aes",
  "aes-gcm",
@@ -1847,7 +1847,7 @@ dependencies = [
 
 [[package]]
 name = "kale-physical"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "argon2",
  "async-trait",
@@ -1892,7 +1892,7 @@ dependencies = [
 
 [[package]]
 name = "kale-server"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "axum",
@@ -1931,7 +1931,7 @@ dependencies = [
 
 [[package]]
 name = "kale-sim"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "axum",
@@ -1952,7 +1952,7 @@ dependencies = [
 
 [[package]]
 name = "kale-testkit"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "axum",
  "base64 0.23.1",

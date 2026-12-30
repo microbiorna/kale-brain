@@ -50,6 +50,10 @@ impl Switch {
     pub fn dropped(&self, mac: MacAddr) -> u64 {
         self.dropped.get(&mac).copied().unwrap_or(0)
     }
+    /// Commands to locks and sirens that the house has not carried out yet.
+    pub fn commands(&self) -> &[HouseCommand] {
+        &self.commands
+    }
     pub fn siren_is_on(&self) -> bool {
         self.siren
     }

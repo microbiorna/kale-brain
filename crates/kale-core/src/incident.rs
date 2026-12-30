@@ -136,10 +136,16 @@ impl Incident {
             out.tr.push_str(&format!("\n{time} · {}{sep}{}", name.tr, item.summary.tr));
             out.en.push_str(&format!("\n{time} · {}{sep}{}", name.en, item.summary.en));
         }
-        for action in self.actions.iter().filter(|a| matches!(a.status, ActionStatus::Applied { .. })) {
+        for action in &self.actions {
+            // Whoever reads this at night must not believe that something was done.
+            let (tr, en) = match action.status {
+                ActionStatus::Applied { .. } => ("", ""),
+                ActionStatus::Rehearsed { .. } => ("Deneme, uygulanmadı: ", "Rehearsal, not carried out: "),
+                _ => continue,
+            };
             let label = action.request.kind.label();
-            out.tr.push_str(&format!("\n→ {}", label.tr));
-            out.en.push_str(&format!("\n→ {}", label.en));
+            out.tr.push_str(&format!("\n→ {tr}{}", label.tr));
+            out.en.push_str(&format!("\n→ {en}{}", label.en));
         }
         out
     }

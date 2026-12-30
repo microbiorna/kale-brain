@@ -39,8 +39,11 @@ export function stateKey(device: Device, state: DeviceState | undefined): Key | 
 }
 
 /** The strongest block on a device. */
+/** A block that was only recorded. The device is as free as before. */
+export const isRehearsal = (block: Block): boolean => block.driver === "dry-run";
+
 export function blockOf(house: Snapshot, device: string): Block | undefined {
-  const blocks = house.blocks.filter((b) => b.devices.includes(device));
+  const blocks = house.blocks.filter((b) => b.devices.includes(device) && !isRehearsal(b));
   return blocks.find((b) => b.kind.type !== "block_internet") ?? blocks[0];
 }
 

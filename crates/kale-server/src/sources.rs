@@ -171,7 +171,13 @@ fn enforcers(cfg: &Config, policy: &Arc<EgressPolicy>) -> anyhow::Result<Vec<Arc
     let e = &cfg.enforcement;
     let runner = CommandRunner::new(e.command_prefix.clone());
     let mut out: Vec<Arc<dyn Enforcer>> = match e.driver {
-        Driver::DryRun => vec![Arc::new(DryRun)],
+        // On its own, whatever else is filled in: a dry-run changes nothing at all.
+        Driver::DryRun => {
+            if e.adguard.is_some() || e.unbound.is_some() {
+                tracing::info!("dry-run: AdGuard Home and Unbound stay as they are");
+            }
+            return Ok(vec![Arc::new(DryRun)]);
+        }
         Driver::Nftables => vec![Arc::new(Nftables::new(runner))],
         Driver::Iptables => vec![Arc::new(Iptables::new(runner))],
         Driver::None => Vec::new(),
@@ -404,4 +410,28 @@ pub fn replay(cfg: &Config, path: &Path) -> anyhow::Result<Replay> {
     };
     let events = events.iter().map(|e| (e.ts, name(e), e.kind.clone())).collect();
     Ok(Replay { frames, events })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Somebody prepares AdGuard Home while KALE is still on trial.
+    #[test]
+    fn a_dry_run_leaves_every_other_driver_out() {
+        let filled = |driver: &str| {
+            format!(
+                "[enforcement]\ndriver = \"{driver}\"\n[enforcement.adguard]\nurl = \"http://192.168.1.5\"\n\
+                 user = \"kale\"\npassword = \"x\"\n[[devices]]\nid = \"laptop\"\n\
+                 name = {{ tr = \"x\", en = \"x\" }}\nclass = \"laptop\"\ntrust = \"admin\"\n"
+            )
+        };
+        let policy = Arc::new(EgressPolicy::default());
+        let names = |driver: &str| {
+            let config = Config::parse(&filled(driver)).unwrap();
+            enforcers(&config, &policy).unwrap().iter().map(|e| e.name()).collect::<Vec<_>>()
+        };
+        assert_eq!(names("dry-run"), ["dry-run"]);
+        assert_eq!(names("none"), ["adguard-home"]);
+    }
 }

@@ -210,6 +210,20 @@ async fn a_block_never_reaches_a_protected_device_through_a_shared_address() {
     assert_eq!(dry.active()[0].order.targets[0].mac, None, "the server stays reachable");
 }
 
+/// In a new house nothing has a type yet. The emergency lock has to work all the same.
+#[tokio::test]
+async fn the_emergency_lock_also_cuts_off_what_nobody_knows() {
+    let (_, manager, _) = setup(QuarantinePolicy::default());
+    let mut admin = stranger(1, Some(1));
+    admin.trust = TrustLevel::Admin;
+    let mut phone = stranger(2, Some(2));
+    (phone.trust, phone.class) = (TrustLevel::Trusted, DeviceClass::Phone);
+    let unknown = stranger(3, Some(3));
+    let registry = DeviceRegistry::new([admin, phone, unknown.clone()], []);
+    let targets = manager.lockdown_targets(&registry);
+    assert_eq!(targets.iter().map(|t| t.mac).collect::<Vec<_>>(), [unknown.mac]);
+}
+
 #[tokio::test]
 async fn protection_that_comes_later_ends_a_running_block() {
     let (firewall, mut manager, mut registry) = setup(QuarantinePolicy::default());
@@ -230,7 +244,8 @@ async fn protection_that_comes_later_ends_a_running_block() {
     assert_eq!(records.len(), 1);
     assert_eq!(records[0].status, ActionStatus::RolledBack { cause: RollbackCause::Protected });
     assert!(!firewall.blocked.lock().iter().any(|key| key.ends_with("04:0a")), "{:?}", firewall.blocked);
-    assert_eq!(firewall.blocked.lock().iter().filter(|key| key.starts_with("Internet")).count(), 9);
+    // Nine plugs and the stranger.
+    assert_eq!(firewall.blocked.lock().iter().filter(|key| key.starts_with("Internet")).count(), 10);
 
     // A line in the configuration: after the restart the stranger is the owner's phone.
     let mut phone = Device::new("my-phone", LocalizedText::same("My phone"), DeviceClass::Phone);
@@ -406,6 +421,24 @@ async fn blocks_survive_a_restart_with_the_remaining_time() {
     assert!(fresh.tick(T.plus_secs(1_000_000)).await.is_empty());
 }
 
+/// After a week of watching, somebody gives KALE the firewall. What was rehearsed stays a rehearsal.
+#[tokio::test]
+async fn a_rehearsed_block_does_not_become_real_when_the_driver_changes() {
+    let mut trial = QuarantineManager::new(vec![Arc::new(DryRun)], QuarantinePolicy::default());
+    trial.execute(request(1, ActionKind::Quarantine, Some("iot-10"), true, None), &registry(), T).await;
+    let saved = serde_json::to_string(&trial.active()).unwrap();
+    assert!(trial.is_dry_run());
+
+    let (firewall, mut real, registry) = setup(QuarantinePolicy::default());
+    assert!(!real.is_dry_run());
+    let records = real.restore(serde_json::from_str(&saved).unwrap(), &registry, T.plus_secs(60)).await;
+    assert!(records.is_empty() && real.active().is_empty() && firewall.blocked.lock().is_empty());
+    // While the trial goes on, a restart changes nothing about it.
+    let mut again = QuarantineManager::new(vec![Arc::new(DryRun)], QuarantinePolicy::default());
+    again.restore(serde_json::from_str(&saved).unwrap(), &registry, T.plus_secs(60)).await;
+    assert_eq!(again.active().len(), 1);
+}
+
 #[tokio::test]
 async fn dry_run_shows_exactly_what_the_firewall_would_do() {
     let mut manager = QuarantineManager::new(vec![Arc::new(DryRun)], QuarantinePolicy::default());
@@ -420,10 +453,11 @@ async fn dry_run_shows_exactly_what_the_firewall_would_do() {
         "{:#?}",
         record.detail
     );
+    assert_eq!(record.status, ActionStatus::Rehearsed { expires_at: Some(T.plus_secs(600)) });
     let sink = ActionKind::DnsSinkhole { domain: "c2.evil.example".into() };
     assert!(matches!(
         manager.execute(request(2, sink, None, false, None), &registry(), T).await.status,
-        ActionStatus::Applied { .. }
+        ActionStatus::Rehearsed { .. }
     ));
     // Values from the network must not be able to smuggle configuration into the resolver.
     for bad in ["evil.example always_transparent", "a\nlocal-data: x", "||x^", "nodots", ""] {

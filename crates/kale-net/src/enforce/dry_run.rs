@@ -3,6 +3,7 @@
 
 use super::{BlockKind, BlockOrder, BlockTarget, EnforceError, Enforcer, Nftables};
 use async_trait::async_trait;
+use kale_core::action::DRY_RUN;
 
 #[derive(Clone, Copy, Debug, Default)]
 pub struct DryRun;
@@ -25,7 +26,7 @@ impl DryRun {
 #[async_trait]
 impl Enforcer for DryRun {
     fn name(&self) -> &'static str {
-        "dry-run"
+        DRY_RUN
     }
     fn supports(&self, _: &BlockKind) -> bool {
         true

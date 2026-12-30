@@ -32,7 +32,7 @@ kaled verify-bundle bundle.json --key <public key>
 |---|---|---|
 | Cut internet access | The device stays on the home network but cannot leave it | One click, or when the time runs out |
 | Quarantine | The device cannot reach anything | One click, or when the time runs out |
-| Lockdown | All smart devices lose the internet and the doors are told to lock. Phones, computers and the router are not affected | "Lift the lockdown" |
+| Lockdown | All smart devices, and those KALE does not know, lose the internet and the doors are told to lock. Phones and computers that you have approved are not affected, nor is the router | "Lift the lockdown" |
 
 The lockdown has to be held down. With the keyboard, press Enter twice.
 

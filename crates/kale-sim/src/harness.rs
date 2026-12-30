@@ -15,7 +15,10 @@ use kale_core::{
     time::{LocalClock, SystemClock},
 };
 use kale_engine::{Completion, Engine, Orchestrator, Responders, SensorInput, SharedVault, Update};
-use kale_net::quarantine::{QuarantineManager, QuarantinePolicy};
+use kale_net::{
+    enforce::{DryRun, Enforcer},
+    quarantine::{QuarantineManager, QuarantinePolicy},
+};
 use kale_physical::{
     notify::NotificationHub,
     vision::{Classifier, vlm::Vlm},
@@ -55,6 +58,8 @@ pub struct HarnessOptions {
     /// The attacker varies the script.
     pub improvise: bool,
     pub unlucky: bool,
+    /// Decide everything, carry out nothing.
+    pub dry_run: bool,
 }
 
 impl HarnessOptions {
@@ -69,6 +74,7 @@ impl HarnessOptions {
             vlm: None,
             improvise: false,
             unlucky: false,
+            dry_run: false,
         }
     }
 }
@@ -142,8 +148,10 @@ pub(crate) fn build(
         protected_ips: vec![House::host("kale").ip.into()],
         ..QuarantinePolicy::default()
     };
+    let enforcer: Arc<dyn Enforcer> =
+        if options.dry_run { Arc::new(DryRun) } else { Arc::new(TwinEnforcer(twin.switch())) };
     let responders = Responders {
-        quarantine: QuarantineManager::new(vec![Arc::new(TwinEnforcer(twin.switch()))], policy),
+        quarantine: QuarantineManager::new(vec![enforcer], policy),
         actuator: Arc::new(TwinActuator(twin.switch())),
         notifications: NotificationHub::default(),
         vault: options.vault.clone(),

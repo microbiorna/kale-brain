@@ -106,9 +106,10 @@ export type ActionKind =
 export type ActionStatus =
   | { state: "proposed" }
   | { state: "applied"; driver: string; expires_at: number | null }
+  | { state: "rehearsed"; expires_at: number | null }
   | { state: "denied"; reason: Text }
   | { state: "failed"; error: string }
-  | { state: "rolled_back"; cause: "ttl_expired" | "operator" | "health_check" | "dead_man" }
+  | { state: "rolled_back"; cause: "ttl_expired" | "operator" | "health_check" | "dead_man" | "protected" }
   | { state: "skipped"; reason: Text };
 
 export interface ActionRecord {

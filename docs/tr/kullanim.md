@@ -32,7 +32,7 @@ kaled verify-bundle paket.json --key <açık anahtar>
 |---|---|---|
 | İnternetini kes | Cihaz evdeki ağda kalır, dışarı çıkamaz | Tek tık ya da sürenin dolması |
 | Karantinaya al | Cihaz hiçbir yere bağlanamaz | Tek tık ya da sürenin dolması |
-| Acil kilit | Bütün akıllı cihazlar internetten kesilir, kapılara kilit komutu gider. Telefonlar, bilgisayarlar ve router etkilenmez | "Acil kilidi kaldır" |
+| Acil kilit | Bütün akıllı cihazlar ve tanınmayanlar internetten kesilir, kapılara kilit komutu gider. Onayladığınız telefon ve bilgisayarlar ile router etkilenmez | "Acil kilidi kaldır" |
 
 Acil kilit basılı tutularak çalışır. Klavyede iki kez Enter.
 

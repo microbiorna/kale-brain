@@ -180,7 +180,9 @@ With Ollama installed, `[vision.ollama]` lets a vision model give a second opini
 
 ## 6. Allowing KALE to act
 
-KALE starts with `driver = "dry-run"`: it shows what it would do and blocks nothing. The panel says so.
+KALE starts with `driver = "dry-run"`: it shows what it would do and changes nothing. That goes for the whole house: no device is blocked, no door is locked, no siren sounds, and AdGuard Home or Unbound are left alone even if they are filled in. The panel and the notifications say that it is a trial.
+
+`driver = "none"` leaves the network alone but does lock doors and sound the siren.
 
 1. **Run it like this for at least a week.** Behavioural DNA starts to know a device after at least 24 hours and 240 minutes with traffic.
 2. Close false alarms as "False alarm" in the panel; the same chain needs stronger evidence next time.

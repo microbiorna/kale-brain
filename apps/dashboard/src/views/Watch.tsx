@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useHouse } from "../api/store.ts";
 import type { Incident } from "../api/types.ts";
 import { useLang } from "../i18n.ts";
-import { activeIncidents, deviceName, isActive } from "../lib/describe.ts";
+import { activeIncidents, deviceName, isActive, isRehearsal } from "../lib/describe.ts";
 import { useFormat } from "../lib/format.ts";
 import { useRemembered } from "../lib/hooks.ts";
 import { useCommand } from "../lib/notices.ts";
@@ -41,6 +41,14 @@ function Calm() {
   if (lockdown) {
     const n = format.number(lockdown.devices.length);
     const { expires_at: end } = lockdown;
+    if (isRehearsal(lockdown)) {
+      return (
+        <header className="situation" data-tone="calm">
+          <h1>{t("kill.trial")}.</h1>
+          <p className="quiet">{t("kill.trial_lead", { n })}</p>
+        </header>
+      );
+    }
     return (
       <header className="situation" data-tone="lockdown">
         <h1>

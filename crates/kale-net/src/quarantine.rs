@@ -11,7 +11,9 @@
 use crate::enforce::{BlockKind, BlockOrder, BlockTarget, EnforceError, Enforcer};
 use kale_core::{
     ActionKind, ActionRecord, ActionRequest, ActionStatus, Device, DeviceRegistry, LocalizedText, Timestamp,
-    TrustLevel, action::RollbackCause, ids::ActionId,
+    TrustLevel,
+    action::{DRY_RUN, RollbackCause},
+    ids::ActionId,
 };
 use kale_egress::EgressPolicy;
 use parking_lot::Mutex;
@@ -99,6 +101,19 @@ impl QuarantineManager {
         self.enforcers.iter().map(|e| e.name()).collect()
     }
 
+    /// Nothing outside KALE may change. This holds for the whole house, not only for the network.
+    pub fn is_dry_run(&self) -> bool {
+        !self.enforcers.is_empty() && self.enforcers.iter().all(|e| e.name() == DRY_RUN)
+    }
+
+    fn done(&self, driver: String, expires_at: Option<Timestamp>) -> ActionStatus {
+        if self.is_dry_run() {
+            ActionStatus::Rehearsed { expires_at }
+        } else {
+            ActionStatus::Applied { driver, expires_at }
+        }
+    }
+
     fn is_protected(&self, device: &Device, registry: &DeviceRegistry) -> bool {
         device.trust == TrustLevel::Admin
             || self.policy.protected_ips.iter().any(|ip| answers_for(device, *ip, registry))
@@ -118,6 +133,12 @@ impl QuarantineManager {
     /// Devices with a network address that nobody has vouched for.
     pub fn unknown_targets(&self, registry: &DeviceRegistry) -> Vec<BlockTarget> {
         self.targets(registry, |d| d.trust == TrustLevel::Unknown)
+    }
+
+    /// What the emergency lock cuts off from the internet: smart devices and everything that nobody
+    /// has vouched for.
+    pub fn lockdown_targets(&self, registry: &DeviceRegistry) -> Vec<BlockTarget> {
+        self.targets(registry, |d| d.class.is_iot() || d.trust == TrustLevel::Unknown)
     }
 
     fn targets(&self, registry: &DeviceRegistry, wanted: impl Fn(&Device) -> bool) -> Vec<BlockTarget> {
@@ -185,7 +206,7 @@ impl QuarantineManager {
                 if let Some(previous) = previous {
                     active.remove(&previous);
                 }
-                let status = ActionStatus::Applied { driver: driver.clone(), expires_at: order.expires_at };
+                let status = self.done(driver.clone(), order.expires_at);
                 let block =
                     ActiveBlock { request: request.clone(), order, applied_at: now, driver, stuck: false };
                 active.insert(request.id.clone(), block);
@@ -211,7 +232,7 @@ impl QuarantineManager {
         };
         let targets = match (&request.kind, &request.target) {
             (ActionKind::DnsSinkhole { .. }, _) => Vec::new(),
-            (ActionKind::Lockdown, _) => self.targets(registry, |d| d.class.is_iot()),
+            (ActionKind::Lockdown, _) => self.lockdown_targets(registry),
             (ActionKind::IsolateUnknown, _) => self.unknown_targets(registry),
             (_, Some(id)) => {
                 let Some(device) = registry.get(id) else {
@@ -353,11 +374,7 @@ impl QuarantineManager {
         block.order.ttl_s = None;
         block.order.expires_at = None;
         Some(self.apply_everywhere(&block.order).await.map(|(driver, detail)| {
-            let mut record = ActionRecord::new(
-                block.request.clone(),
-                ActionStatus::Applied { driver, expires_at: None },
-                now,
-            );
+            let mut record = ActionRecord::new(block.request.clone(), self.done(driver, None), now);
             record.detail = detail;
             self.active.lock().insert(id.clone(), block);
             record
@@ -418,7 +435,9 @@ impl QuarantineManager {
         registry: &DeviceRegistry,
         now: Timestamp,
     ) -> Vec<ActionRecord> {
-        let (over, running): (Vec<_>, Vec<_>) = blocks.into_iter().partition(|b| b.expired(now));
+        // A rehearsed block must not become a real one because the driver has changed.
+        let real = |b: &ActiveBlock| b.driver != DRY_RUN || self.is_dry_run();
+        let (over, running): (Vec<_>, Vec<_>) = blocks.into_iter().filter(real).partition(|b| b.expired(now));
         let mut out = Vec::new();
         for block in over {
             let id = block.request.id.clone();

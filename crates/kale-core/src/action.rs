@@ -98,12 +98,19 @@ pub enum RollbackCause {
     Protected,
 }
 
+/// Name of the driver that changes nothing.
+pub const DRY_RUN: &str = "dry-run";
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "state", rename_all = "snake_case")]
 pub enum ActionStatus {
     Proposed,
     Applied {
         driver: String,
+        expires_at: Option<Timestamp>,
+    },
+    /// Would have been carried out. In a dry-run nothing outside KALE changes.
+    Rehearsed {
         expires_at: Option<Timestamp>,
     },
     Denied {

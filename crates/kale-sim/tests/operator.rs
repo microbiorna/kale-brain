@@ -3,8 +3,8 @@
 
 use axum::{Json, Router, routing::post};
 use kale_core::{
-    ActionKind, ActionRecord, ActionStatus, DeviceId, EventKind, IncidentStatus, LocalizedText, ShieldPolicy,
-    Timestamp, TrustLevel,
+    ActionKind, ActionRecord, ActionStatus, DeviceId, EventKind, IncidentStatus, LocalizedText, MacAddr,
+    ShieldPolicy, Timestamp, TrustLevel,
     action::RollbackCause,
     device::Point,
     event::{AcousticClass, Situation},
@@ -364,6 +364,63 @@ async fn a_line_in_the_file_brings_protection_and_keeps_what_was_learned() {
     assert_eq!(engine.registry().by_mac(laptop).unwrap().id.as_str(), "laptop");
     assert_eq!(engine.net().dna().profile(&"laptop".into()).unwrap().windows, learned);
     assert!(engine.net().dna().profile(&stranger).is_none());
+}
+
+/// The doors do not depend on the network: with nothing to cut off, they are still told to lock.
+#[tokio::test]
+async fn the_emergency_lock_reaches_the_doors_in_any_case() {
+    let mut h = Harness::new(options(1)).unwrap();
+    h.run_until(START.plus_secs(60)).await;
+    let ids: Vec<DeviceId> = h.orchestrator.engine().registry().iter().map(|d| d.id.clone()).collect();
+    for id in &ids {
+        h.orchestrator.engine_mut().brain_mut().registry_mut().set_trust(id, TrustLevel::Admin);
+    }
+    let lockdown = Command::Enforce { action: ActionKind::Lockdown, device: None, ttl_s: None };
+    let mut updates = h.orchestrator.command(lockdown).await.unwrap();
+    updates.extend(h.orchestrator.settle().await);
+    let status = |kind: ActionKind| {
+        updates.iter().find_map(|u| match u {
+            Update::Action(a) if a.request.kind == kind => Some(a.status.clone()),
+            _ => None,
+        })
+    };
+    assert!(matches!(status(ActionKind::Lockdown), Some(ActionStatus::Skipped { .. })));
+    assert!(matches!(status(ActionKind::LockDoors), Some(ActionStatus::Applied { .. })));
+}
+
+/// "Dry-run changes nothing" is a promise about the whole house: no device loses its network, no door
+/// gets a command, no siren sounds, and nobody reads that something was done.
+#[tokio::test]
+async fn a_dry_run_decides_everything_and_changes_nothing() {
+    let mut h = Harness::new(HarnessOptions { dry_run: true, ..options(3) }).unwrap();
+    h.run_scenario(Scenario::RfJamBreakIn).await;
+    let brain = h.orchestrator.engine().brain();
+    let incident = brain.incidents().find(|i| i.rule == "KC-001").expect("the break-in is noticed").clone();
+    let state = |kind: &ActionKind| {
+        &incident.actions.iter().find(|a| &a.request.kind == kind).expect("an answer").status
+    };
+    for kind in [ActionKind::IsolateUnknown, ActionKind::LockDoors, ActionKind::SoundSiren] {
+        assert!(matches!(state(&kind), ActionStatus::Rehearsed { .. }), "{kind:?}: {:?}", state(&kind));
+    }
+    assert_eq!(incident.status, IncidentStatus::Open, "nothing has contained it");
+    let text = incident.narrative(&brain.context().clock, |_| None);
+    assert!(text.en.contains("Rehearsal, not carried out: ") && text.tr.contains("Deneme, uygulanmadı: "));
+    let stranger = MacAddr([0x0a, 0x66, 0x13, 0x37, 0, 1]);
+    let untouched = |h: &Harness| {
+        let switch = h.switch();
+        let switch = switch.lock();
+        !switch.siren_is_on() && !switch.is_offline(stranger) && !switch.is_quarantined(stranger)
+    };
+    assert!(untouched(&h) && h.orchestrator.siren_until().is_none());
+
+    // The same goes for what an operator does by hand, including the kill switch.
+    for action in [ActionKind::SoundSiren, ActionKind::LockDoors, ActionKind::Lockdown] {
+        h.orchestrator.command(Command::Enforce { action, device: None, ttl_s: None }).await.unwrap();
+    }
+    h.orchestrator.command(Command::SilenceSiren).await.unwrap();
+    h.orchestrator.settle().await;
+    assert!(untouched(&h) && !h.switch().lock().is_offline(House::host("tv").mac));
+    assert!(h.switch().lock().commands().is_empty(), "no lock and no siren has heard anything");
 }
 
 /// Trust given in the panel counts at once, also against a block that is already running.

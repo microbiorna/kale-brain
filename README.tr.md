@@ -23,7 +23,7 @@ Sesi kesilen bir kapı sensörü, pili bitmiş gibi görünür. Wi-Fi'dan düşe
 
 KALE-BRAIN ham ağ paketlerini, Zigbee2MQTT'yi, Home Assistant'ı, kameraları ve Wi-Fi/Bluetooth çerçevelerini dinler. Kanıtları toplar, ne olduğunu düşündüğünü ve nedenini söyler, süreli olarak tepki verebilir: tanınmayan cihazları ağdan ayırır, kapıları kilitler, sireni çalar.
 
-**Durum:** 0.1.0, ilk herkese açık sürüm. Testlerin neredeyse tamamı benzetilmiş bir evde yapıldı, gerçek bir ağı izlemeye daha yeni başladı. Bu yüzden deneme kipinde (dry-run) açılır: ne yapacağını söyler, hiçbir şeyi değiştirmez.
+**Durum:** 0.1, herkese açık ilk sürüm. Testlerin neredeyse tamamı benzetilmiş bir evde yapıldı, gerçek bir ağı izlemeye daha yeni başladı. Bu yüzden deneme kipinde (dry-run) açılır: ne yapacağını söyler, hiçbir şeyi değiştirmez.
 
 ## Deneyin
 

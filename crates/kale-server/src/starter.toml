@@ -60,8 +60,10 @@ night_end_hour = 6
 @network@
 
 # ── Müdahale / enforcement ──────────────────────────────────────────────────────────────────────
-# "dry-run" ne yapacağını yazar ve hiçbir şeyi değiştirmez. En az bir hafta böyle bırakın.
-# "dry-run" writes down what it would do and changes nothing. Leave it like this for a week or more.
+# "dry-run" ne yapacağını yazar ve hiçbir şeyi değiştirmez: ne ağı, ne kapı kilidini, ne sireni.
+# En az bir hafta böyle bırakın. Bildirimler yine gelir ve bunun bir deneme olduğunu söyler.
+# "dry-run" writes down what it would do and changes nothing: not the network, not a door lock, not
+# a siren. Leave it like this for a week or more. Notifications still arrive and say that it is a trial.
 [enforcement]
 driver = "dry-run"
 

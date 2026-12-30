@@ -121,3 +121,8 @@ D-028'deki ön sürümün yerini alır. İmaj `ghcr.io` üzerinde `0.1.0`, `v0.1
 Yeni kurulan KALE evdeki her cihazı ilk kez görür. "Daha önce görülmemiş" kanıtı o gün hiçbir şey ayırt etmez, ama her cihaz için bir saldırı zinciri başlatıyordu; panel altı yedi "Ağa sızan yabancı cihaz" satırıyla açılıyordu. İlk 24 saatte bulunan cihazlar günlüğe yine yazılır, "tanınmayan" olarak listelenir, ama kanıt sayılmaz. Port taraması veya tuzağa dokunma gibi davranışlar o gün de tam ağırlığıyla sayılır.
 
 Kabul edilen bedel: ilk gün gelen bir saldırgan, yeni olduğu için ek puan almaz.
+
+## D-039 — Deneme kipi bütün ev için geçerlidir
+0.1.0'da `dry-run` yalnızca ağ sürücüsüydü. Belge "hiçbir şeyi değiştirmez" diyordu, ama Home Assistant bağlıysa bir alarm kapıları gerçekten kilitliyor ve sireni çalıyordu; panel ve bildirim de yapılmamış engelleri "yapıldı" diye yazıyordu. Karar tek yerde, müdahaleyi yürüten katmanda verilir: sürücü `dry-run` ise dışarıya hiçbir komut çıkmaz, kayıt `rehearsed` durumunu alır ve olay açık kalır. AdGuard Home ve Unbound sürücüleri de kurulmaz. Denemeden kalan engel, sonradan gerçek sürücü seçilince uygulanmaz.
+
+Ağa dokunmadan kilit ve siren isteyen için `driver = "none"` vardır. Vazgeçilen: kilit ve siren için ayrı bir deneme anahtarı. "Hiçbir şeyi değiştirmez" sözü istisnasız olmalı.

@@ -197,7 +197,8 @@ zigbee_topic = "zigbee2mqtt"
 url = "http://192.168.1.6:8123"
 token = "file:/run/secrets/ha_token"
 
-# ── Müdahale / enforcement ── "dry-run" hiçbir şeyi değiştirmez, yalnızca ne yapacağını gösterir.
+# ── Müdahale / enforcement ── "dry-run" hiçbir şeyi değiştirmez (ağ, kilit, siren), yalnızca ne
+# yapacağını gösterir. "none" ağa dokunmaz ama kapıları kilitler ve sireni çalar.
 # Önce birkaç gün böyle çalıştırın / run like this for a few days first.
 [enforcement]
 driver = "dry-run"          # "nftables" | "iptables" | "none"

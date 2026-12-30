@@ -11,6 +11,7 @@ use crate::{
 use kale_core::{
     ActionKind, ActionRecord, ActionRequest, ActionStatus, Device, DeviceClass, DeviceId, Event, Incident,
     LocalizedText, MacAddr, Timestamp,
+    action::DRY_RUN,
     brain::BrainState,
     dna::DnaProfile,
     ids::{ActionId, IncidentId},
@@ -208,25 +209,34 @@ impl Orchestrator {
                 );
                 ActionRecord::new(request, ActionStatus::Skipped { reason }, now)
             }
-            kind if kind.is_enforcement() => {
-                let lockdown = *kind == ActionKind::Lockdown;
-                let record = self.responders.quarantine.execute(request, self.engine.registry(), now).await;
-                if lockdown && matches!(record.status, ActionStatus::Applied { .. }) {
-                    // The kill switch covers the doors as well.
-                    let reason = record.request.reason.clone();
-                    let by = record.request.by.clone();
-                    let doors = self.engine.brain_mut().request(
-                        ActionKind::LockDoors,
-                        None,
-                        None,
-                        false,
-                        &by,
-                        reason,
-                        None,
+            ActionKind::Lockdown => {
+                // The kill switch covers the doors as well, whatever becomes of the network: a router
+                // that cannot be reached must not leave them open.
+                let (reason, by) = (request.reason.clone(), request.by.clone());
+                let registry = self.engine.registry();
+                let record = if self.responders.quarantine.lockdown_targets(registry).is_empty() {
+                    let reason = LocalizedText::new(
+                        "İnterneti kesilecek cihaz yok",
+                        "There is no device to cut off from the internet",
                     );
-                    self.operate_house(doors, now, updates).await;
-                }
+                    ActionRecord::new(request, ActionStatus::Skipped { reason }, now)
+                } else {
+                    self.responders.quarantine.execute(request, registry, now).await
+                };
+                let doors = self.engine.brain_mut().request(
+                    ActionKind::LockDoors,
+                    None,
+                    None,
+                    false,
+                    &by,
+                    reason,
+                    None,
+                );
+                self.operate_house(doors, now, updates).await;
                 record
+            }
+            kind if kind.is_enforcement() => {
+                self.responders.quarantine.execute(request, self.engine.registry(), now).await
             }
             ActionKind::LockDoors | ActionKind::SoundSiren => {
                 return self.operate_house(request, now, updates).await;
@@ -294,6 +304,12 @@ impl Orchestrator {
             return self
                 .record(ActionRecord::new(request, ActionStatus::Skipped { reason }, now), updates)
                 .await;
+        }
+        if self.responders.quarantine.is_dry_run() {
+            let what = if locking { "lock" } else { "sound" };
+            let mut record = ActionRecord::new(request, ActionStatus::Rehearsed { expires_at: None }, now);
+            record.detail = devices.iter().map(|d| format!("[{DRY_RUN}] {what} {}", d.id)).collect();
+            return self.record(record, updates).await;
         }
         let actuator = self.responders.actuator.clone();
         self.spawn(async move {
@@ -558,7 +574,12 @@ impl Orchestrator {
                 outputs
             }
             Command::SilenceSiren => {
-                for siren in self.devices_of(DeviceClass::Siren) {
+                let sirens = if self.responders.quarantine.is_dry_run() {
+                    Vec::new()
+                } else {
+                    self.devices_of(DeviceClass::Siren)
+                };
+                for siren in sirens {
                     self.responders
                         .actuator
                         .siren(&siren, false)

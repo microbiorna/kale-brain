@@ -31,6 +31,8 @@ describe("descriptions", () => {
     };
     expect(blockOf(house, "tv")?.id).toBe("b");
     expect(blockOf(house, "printer")).toBeUndefined();
+    const trial = { ...breakIn, blocks: [{ ...block("c", "quarantine", ["tv"]), driver: "dry-run" }] };
+    expect(blockOf(trial, "tv"), "a dry-run cuts nobody off").toBeUndefined();
     expect(blockKey(block("a", "lockdown", []))).toBe("plan.offline");
     expect(blockKey(block("a", "isolate_unknown", []))).toBe("plan.quarantined");
   });
